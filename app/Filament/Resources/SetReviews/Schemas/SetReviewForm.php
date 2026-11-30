@@ -37,7 +37,6 @@ class SetReviewForm
                     Textarea::make('who_should_use')->formatStateUsing(fn ($state) => is_array($state) ? json_encode($state, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) : $state)->dehydrateStateUsing(fn ($state) => $state ? json_decode($state, true, 512, JSON_THROW_ON_ERROR) : null)->rules(['nullable', 'json']),
                     Textarea::make('final_verdict')->columnSpanFull(), Textarea::make('product_page_cta'),
                     Textarea::make('review_methodology'), Textarea::make('risk_disclaimer'), Textarea::make('editorial_notes'),
-                    Select::make('status')->options(['draft' => 'Draft', 'generated' => 'Generated', 'published' => 'Published'])->required()->default('draft'),
                 ]),
             ]);
     }

@@ -42,7 +42,6 @@ class ProductPageForm
                 Section::make('CSV output')->columns(2)->schema([
                     TextInput::make('csv_name'), TextInput::make('csv_published'), Textarea::make('csv_short_description'),
                     Textarea::make('csv_description'), Textarea::make('csv_meta_tg_message'), Textarea::make('csv_meta_faq'),
-                    Select::make('status')->options(['draft' => 'Draft', 'generated' => 'Generated', 'published' => 'Published'])->required()->default('draft'),
                 ]),
             ]);
     }

@@ -13,65 +13,108 @@ class PublishSetReviewToStore
     public function __construct(private readonly EaStoreClient $client) {}
 
     /**
-     * Sync the exact AI-generated set review content to the EA Store.
-     * The full generated content object is passed through; only structural transforms
-     * (set_profiles → set_files, load_set_steps object → array, faq normalization)
-     * and manually-uploaded images are applied on top.
+     * Sync the SetReview record's edited content to the EA Store.
+     * SetReview is the source of truth. GeneratedContent is kept loaded only to
+     * supply detailed_parameter_analysis and set_files fallback (fields not on the model).
      *
      * @return array<string, mixed>  The store's response data.
      *
      * @throws RuntimeException
      */
-    public function run(Ea $ea): array
+    public function run(Ea $ea, bool $isPublished = false): array
     {
         $ea->loadMissing([
-            'generatedSetReview',
             'setReview.images',
             'setReview.setFiles',
+            'setReview.faqs',
+            'generatedSetReview', // fallback for set_files and detailed_parameter_analysis
         ]);
 
+        $setReview = $ea->setReview;
+        if (! $setReview) {
+            throw new RuntimeException("No set review found for \"{$ea->name}\". Generate content first.");
+        }
+
+        // Extract generated content once for fallback use.
         $gen = $ea->generatedSetReview;
-        if (! $gen) {
-            throw new RuntimeException("No generated set review found for \"{$ea->name}\". Generate it first.");
+        $genCt = [];
+        if ($gen) {
+            $src   = $gen->content ?? [];
+            $genCt = $src['content'] ?? $src;
         }
 
-        $src = $gen->content ?? [];
-        // Generated content may nest everything under a 'content' key with a sibling 'seo' key,
-        // or everything may be flat at the top level.
-        $ct  = $src['content'] ?? $src;
-        $seo = $src['seo'] ?? [];
+        $content = array_filter([
+            'seo_introduction'             => $setReview->seo_introduction,
+            'specs_table'                  => $setReview->specs_table,
+            'set_comparison_table'         => $setReview->set_comparison_table,
+            'requirements_table'           => $setReview->requirements_table,
+            'customization_guidance'       => $setReview->customization_guidance,
+            'customization_cautions'       => $setReview->customization_cautions,
+            'config_strengths_limitations' => $setReview->config_strengths_limitations,
+            'who_should_use'               => $setReview->who_should_use,
+            'final_verdict'                => $setReview->final_verdict,
+            'product_page_cta'             => $setReview->product_page_cta,
+            'review_methodology'           => $setReview->review_methodology,
+            'risk_disclaimer'              => $setReview->risk_disclaimer,
+            'load_set_steps'               => $this->normalizeLoadSetSteps($setReview->load_set_steps),
+            // detailed_parameter_analysis is not stored on the model; read from generated draft.
+            'detailed_parameter_analysis'  => $genCt['detailed_parameter_analysis'] ?? null,
+            'set_files'                    => $this->resolveSetFiles($setReview, $genCt),
+            'faqs'                         => $this->resolveFaqs($setReview, $genCt),
+            'images'                       => $this->resolveImages($setReview, $ea),
+        ], fn ($v) => $v !== null);
 
-        // ── Pass the full generated content as-is ─────────────────────────────
-        // Start with everything the AI produced so no field is silently dropped.
-        $content = is_array($ct) ? $ct : [];
+        $payload = [
+            'product_slug'     => $ea->slug,
+            'slug'             => $setReview->recommended_slug ?? Str::slug($ea->slug . '-settings-guide'),
+            'h1'               => $setReview->suggested_h1,
+            'meta_title'       => $setReview->recommended_meta_title ?? $setReview->meta_title_1,
+            'meta_description' => $setReview->meta_description,
+            'focus_keyword'    => $setReview->focus_keyword,
+            'is_published'     => $isPublished,
+            'content'          => $content,
+        ];
 
-        // ── Apply structural transforms ────────────────────────────────────────
-        // set_profiles[] → set_files[] (prefer manually-managed set files if present)
-        $content['set_files'] = $this->resolveSetFiles($ea->setReview, $ct);
-        // Remove the raw set_profiles key so the store doesn't get duplicate data
-        unset($content['set_profiles']);
+        return $this->client->syncSetReview($payload);
+    }
 
-        // load_set_steps {mt4, mt5} object → [{platform, steps}] array
-        if (isset($content['load_set_steps'])) {
-            $content['load_set_steps'] = $this->normalizeLoadSetSteps($content['load_set_steps']);
+    // ─── Helpers ───────────────────────────────────────────────────────────────
+
+    private function resolveSetFiles(SetReview $setReview, array $genCt): array
+    {
+        if ($setReview->setFiles->isNotEmpty()) {
+            return $setReview->setFiles
+                ->map(fn ($sf) => ['name' => $sf->name, 'body_md' => $sf->body ?? null])
+                ->all();
         }
 
-        // faq[] → normalized [{question, answer}]
-        if (isset($content['faq'])) {
-            $content['faqs'] = $this->normalizeFaqs($content['faq']);
-            unset($content['faq']);
-        } elseif (isset($content['faqs'])) {
-            $content['faqs'] = $this->normalizeFaqs($content['faqs']);
+        return collect($genCt['set_profiles'] ?? [])
+            ->map(fn ($p) => ['name' => $p['file_name'] ?? '', 'body_md' => $p['body'] ?? null])
+            ->filter(fn ($sf) => ! empty($sf['name']))
+            ->values()
+            ->all();
+    }
+
+    private function resolveFaqs(SetReview $setReview, array $genCt): array
+    {
+        if ($setReview->faqs->isNotEmpty()) {
+            return $setReview->faqs
+                ->map(fn ($f) => ['question' => $f->question, 'answer' => $f->answer])
+                ->all();
         }
 
-        // ── Merge manually-uploaded images ─────────────────────────────────────
-        $reviewImages = $ea->setReview?->images
-            ?->map(fn ($i) => [
+        return $this->normalizeFaqs($genCt['faq'] ?? $genCt['faqs'] ?? []);
+    }
+
+    private function resolveImages(SetReview $setReview, Ea $ea): array
+    {
+        $reviewImages = $setReview->images
+            ->map(fn ($i) => [
                 'url'      => $i->url,
                 'alt_text' => $i->alt_text,
                 'caption'  => $i->caption,
                 'section'  => $i->section,
-            ])->all() ?? [];
+            ])->all();
 
         $setFileMedia = $ea->getMedia('set_file_images')
             ->map(fn ($m) => [
@@ -81,46 +124,7 @@ class PublishSetReviewToStore
                 'section'  => 'set_file',
             ])->all();
 
-        $content['images'] = array_merge($reviewImages, $setFileMedia);
-
-        // ── Build the slug (required by the sync endpoint) ─────────────────────
-        $slug = $seo['recommended_slug'] ?? null;
-        if (! $slug) {
-            // Fall back to "{ea-slug}-settings-guide"
-            $slug = Str::slug($ea->slug . '-settings-guide');
-        }
-
-        $payload = [
-            'product_slug'     => $ea->slug,
-            'slug'             => $slug,
-            'h1'               => $seo['suggested_h1'] ?? null,
-            'meta_title'       => $seo['recommended_meta_title'] ?? $seo['meta_title'] ?? null,
-            'meta_description' => $seo['meta_description'] ?? null,
-            'focus_keyword'    => $seo['focus_keyword'] ?? null,
-            'is_published'     => false,
-            'content'          => $content,
-        ];
-
-        return $this->client->syncSetReview($payload);
-    }
-
-    // ─── Helpers ───────────────────────────────────────────────────────────────
-
-    private function resolveSetFiles(?SetReview $setReview, array $ct): array
-    {
-        // Prefer manually-managed set files from the SetReview relation in EA Hub
-        if ($setReview && $setReview->setFiles->isNotEmpty()) {
-            return $setReview->setFiles
-                ->map(fn ($sf) => ['name' => $sf->name, 'body_md' => $sf->body ?? null])
-                ->all();
-        }
-
-        // Fall back to AI-generated set_profiles
-        return collect($ct['set_profiles'] ?? [])
-            ->map(fn ($p) => ['name' => $p['file_name'] ?? '', 'body_md' => $p['body'] ?? null])
-            ->filter(fn ($sf) => ! empty($sf['name']))
-            ->values()
-            ->all();
+        return array_merge($reviewImages, $setFileMedia);
     }
 
     private function normalizeLoadSetSteps(mixed $steps): ?array

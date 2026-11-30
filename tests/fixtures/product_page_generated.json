@@ -1,0 +1,30 @@
+{
+  "rank_math_title": "QA Test EA 001 v1.0 — Best Gold EA for MT5",
+  "rank_math_description": "QA Test EA 001 is a fully automated gold trading expert advisor for MetaTrader 5 with advanced risk management.",
+  "short_description": "Fully automated gold EA for MT5 with advanced risk management and XAUUSD specialisation.",
+  "description": "## QA Test EA 001\n\nQA Test EA 001 is a sophisticated automated trading system designed for the XAUUSD pair on MetaTrader 5. It combines trend-following logic with dynamic stop-loss management to protect capital in volatile gold markets.",
+  "focus_keyword": "qa test ea 001",
+  "tg_message": {
+    "key_features": [
+      "Automated XAUUSD trading 24/5",
+      "Advanced risk management with dynamic SL",
+      "MT5 compatible — no MT4 version",
+      "Low drawdown design under 20%"
+    ],
+    "description": "Join our Telegram for support, updates and free set files: t.me/qatea001"
+  },
+  "faq": [
+    {
+      "question": "Does this EA work on MT4?",
+      "answer": "No, QA Test EA 001 is designed exclusively for MetaTrader 5."
+    },
+    {
+      "question": "What pairs does it trade?",
+      "answer": "It trades XAUUSD (Gold) exclusively for maximum optimisation."
+    },
+    {
+      "question": "Is a VPS required?",
+      "answer": "A VPS is strongly recommended for 24/5 uninterrupted trading."
+    }
+  ]
+}

@@ -125,7 +125,6 @@ class Ea extends Model implements HasMedia
     {
         return LogOptions::defaults()
             ->logOnly(['name', 'version', 'vendor_url', 'primary_keywords', 'secondary_keywords'])
-            ->logOnlyDirty()
-            ->dontLogEmptyChanges();
+            ->logOnlyDirty();
     }
 }

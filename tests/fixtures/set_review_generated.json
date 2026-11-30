@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "focus_keyword": "qa test ea 001 settings",
+    "recommended_slug": "qa-test-ea-001-settings-guide",
+    "suggested_h1": "QA Test EA 001 Settings Guide — Optimised XAUUSD Configuration",
+    "recommended_meta_title": "QA Test EA 001 Settings Guide — Optimised Set Files for MT5",
+    "meta_description": "Complete settings guide for QA Test EA 001 with optimised set files, parameter explanations and step-by-step load instructions for MT5 XAUUSD trading."
+  },
+  "content": {
+    "seo_introduction": "This guide covers the optimal settings for QA Test EA 001 on MetaTrader 5, including our tested set files for XAUUSD.",
+    "final_verdict": "QA Test EA 001 is a solid choice for XAUUSD traders seeking reliable automation with controlled drawdown.",
+    "specs_table": [
+      {"parameter": "Platform", "value": "MT5"},
+      {"parameter": "Pair", "value": "XAUUSD"},
+      {"parameter": "Timeframe", "value": "M15"},
+      {"parameter": "Min Deposit", "value": "$500"},
+      {"parameter": "Leverage", "value": "1:100"}
+    ],
+    "load_set_steps": [
+      {
+        "platform": "MT5",
+        "steps": "1. Open MT5 and attach the EA to a XAUUSD M15 chart.\n2. Click the gear icon to open EA properties.\n3. Click 'Load' in the Inputs tab.\n4. Navigate to the downloaded set file and click OK."
+      }
+    ],
+    "requirements_table": [
+      {"requirement": "Platform", "detail": "MetaTrader 5 build 3000+"},
+      {"requirement": "Account type", "detail": "ECN or Raw Spread"},
+      {"requirement": "Min balance", "detail": "$500"}
+    ]
+  }
+}

@@ -41,6 +41,15 @@ class SetReview extends Model
         'who_should_use'                  => 'array',
     ];
 
+    protected static function booted(): void
+    {
+        static::updating(function (self $model) {
+            if ($model->getOriginal('status') === 'published' && ! $model->isDirty('status')) {
+                $model->status = 'in_review';
+            }
+        });
+    }
+
     public function ea(): BelongsTo
     {
         return $this->belongsTo(Ea::class);
