@@ -17,7 +17,7 @@ class PublishToStore
      * when no FAQ relation records exist yet.
      *
      * @param  array{price_cents: int, sale_price_cents: int, hue?: int, is_active?: bool}  $overrides
-     * @return array<string, mixed>  The store's response data.
+     * @return array<string, mixed> The store's response data.
      *
      * @throws RuntimeException
      */
@@ -34,25 +34,25 @@ class PublishToStore
         $ea->setRelation('productPage', $productPage);
 
         $payload = [
-            'slug'             => $ea->slug,
-            'name'             => $ea->name,
-            'version'          => $ea->version ?? 'v1.0',
-            'platform'         => $ea->platform ?? 'MT5',
-            'market'           => $this->resolveMarket($ea),
-            'categories'       => $this->resolveCategories($ea),
-            'price_cents'      => $overrides['price_cents'],
+            'slug' => $ea->slug,
+            'name' => $ea->name,
+            'version' => $ea->version ?? 'v1.0',
+            'platform' => $ea->platform ?? 'MT5',
+            'market' => $this->resolveMarket($ea),
+            'categories' => $this->resolveCategories($ea),
+            'price_cents' => $overrides['price_cents'],
             'sale_price_cents' => $overrides['sale_price_cents'],
-            'hue'              => $overrides['hue'] ?? 0,
-            'growth'           => $this->parseGrowth($ea->myfxbook_gain),
-            'drawdown'         => 0,
-            'description'      => $productPage->short_description ?? '',
-            'meta_title'       => $productPage->meta_title_1 ?? $ea->name,
+            'hue' => $overrides['hue'] ?? 0,
+            'growth' => $this->parseGrowth($ea->myfxbook_gain),
+            'drawdown' => 0,
+            'description' => $productPage->short_description ?? '',
+            'meta_title' => $productPage->meta_title_1 ?? $ea->name,
             'meta_description' => $productPage->meta_description ?? '',
-            'features'         => array_values(array_filter((array) ($productPage->key_features ?? []))),
-            'vendor_url'       => $ea->vendor_url ?? '',
-            'myfxbook_link'    => $ea->myfxbook_link ?? '',
-            'is_active'        => $overrides['is_active'] ?? true,
-            'extended'         => $this->buildExtended($productPage, $ea),
+            'features' => array_values(array_filter((array) ($productPage->key_features ?? []))),
+            'vendor_url' => $ea->vendor_url ?? '',
+            'myfxbook_link' => $ea->myfxbook_link ?? '',
+            'is_active' => $overrides['is_active'] ?? true,
+            'extended' => $this->buildExtended($productPage, $ea),
         ];
 
         return $this->client->syncProduct($payload);
@@ -64,20 +64,20 @@ class PublishToStore
     {
         $pageImages = $productPage->images
             ->map(fn ($i) => [
-                'url'      => $i->url,
+                'url' => $i->url,
                 'alt_text' => $i->alt_text,
-                'caption'  => $i->caption,
-                'section'  => $i->section,
+                'caption' => $i->caption,
+                'section' => $i->section,
             ])->all();
 
         $mediaImages = $ea->getMedia('live_signal_images')
             ->merge($ea->getMedia('myfxbook_review_images'))
             ->merge($ea->getMedia('other_result_images'))
             ->map(fn ($m) => [
-                'url'      => $m->getUrl(),
+                'url' => $m->getUrl(),
                 'alt_text' => $m->name,
-                'caption'  => null,
-                'section'  => 'overview',
+                'caption' => null,
+                'section' => 'overview',
             ])->all();
 
         // Use relation records if any have been added; fall back to AI draft FAQs.
@@ -88,11 +88,11 @@ class PublishToStore
             : $this->normalizeFaqs(($ea->generatedProductPage?->content ?? [])['faq'] ?? []);
 
         return [
-            'description_md'        => $productPage->intro ?? null,
-            'short_description'     => $productPage->short_description ?? null,
-            'faqs'                  => $faqs,
+            'description_md' => $productPage->intro ?? null,
+            'short_description' => $productPage->short_description ?? null,
+            'faqs' => $faqs,
             'telegram_support_line' => $productPage->telegram_support_line ?? null,
-            'images'                => array_merge($pageImages, $mediaImages),
+            'images' => array_merge($pageImages, $mediaImages),
         ];
     }
 
@@ -105,7 +105,7 @@ class PublishToStore
 
     private function resolveCategories(Ea $ea): array
     {
-        $cats  = [];
+        $cats = [];
         $pairs = array_map('strtoupper', $ea->supported_pairs ?? []);
 
         if (array_intersect($pairs, ['XAUUSD', 'GOLD'])) {
@@ -132,7 +132,7 @@ class PublishToStore
         return collect($faqs)
             ->map(fn ($f) => [
                 'question' => $f['question'] ?? '',
-                'answer'   => $f['answer'] ?? '',
+                'answer' => $f['answer'] ?? '',
             ])
             ->filter(fn ($f) => ! empty($f['question']))
             ->values()

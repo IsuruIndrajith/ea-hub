@@ -96,9 +96,9 @@ class EaManagementTest extends TestCase
     public function test_json_array_columns_round_trip_through_db(): void
     {
         $ea = Ea::create([
-            'name'               => 'Array EA',
-            'supported_pairs'    => ['EURUSD', 'GBPUSD'],
-            'primary_keywords'   => ['scalper', 'eurusd ea'],
+            'name' => 'Array EA',
+            'supported_pairs' => ['EURUSD', 'GBPUSD'],
+            'primary_keywords' => ['scalper', 'eurusd ea'],
             'secondary_keywords' => ['low drawdown', 'hedging'],
         ]);
 

@@ -29,16 +29,16 @@ class SetReview extends Model
     ];
 
     protected $casts = [
-        'secondary_keywords'              => 'array',
-        'specs_table'                     => 'array',
-        'set_comparison_table'            => 'array',
+        'secondary_keywords' => 'array',
+        'specs_table' => 'array',
+        'set_comparison_table' => 'array',
         'parameter_classification_summary' => 'array',
-        'important_parameters'            => 'array',
-        'requirements_table'              => 'array',
-        'load_set_steps'                  => 'array',
-        'customization_guidance'          => 'array',
-        'customization_cautions'          => 'array',
-        'who_should_use'                  => 'array',
+        'important_parameters' => 'array',
+        'requirements_table' => 'array',
+        'load_set_steps' => 'array',
+        'customization_guidance' => 'array',
+        'customization_cautions' => 'array',
+        'who_should_use' => 'array',
     ];
 
     protected static function booted(): void

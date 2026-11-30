@@ -24,7 +24,7 @@ class DeepSeekClient
             ->timeout($timeoutSeconds)
             ->withoutVerifying()
             ->post(rtrim($this->baseUrl, '/').'/chat/completions', [
-                'model'    => $this->model,
+                'model' => $this->model,
                 'messages' => [
                     ['role' => 'user', 'content' => $prompt],
                 ],

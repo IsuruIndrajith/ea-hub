@@ -17,6 +17,7 @@ class SyncProductToStore implements ShouldQueue
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     public int $tries = 3;
+
     public int $backoff = 30;
 
     public function __construct(
@@ -35,9 +36,9 @@ class SyncProductToStore implements ShouldQueue
     public function failed(\Throwable $e): void
     {
         Log::error('SyncProductToStore failed after retries', [
-            'ea_id'           => $this->eaId,
+            'ea_id' => $this->eaId,
             'product_page_id' => $this->productPageId,
-            'error'           => $e->getMessage(),
+            'error' => $e->getMessage(),
         ]);
         // Reset so the admin can re-attempt from the UI.
         ProductPage::find($this->productPageId)?->update(['status' => 'in_review']);

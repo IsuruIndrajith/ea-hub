@@ -55,6 +55,7 @@ class ViewSetReview extends ViewRecord
                     $ea = $this->record->ea;
                     if (! $ea) {
                         Notification::make()->title('No EA linked')->danger()->send();
+
                         return;
                     }
                     SyncSetReviewToStore::dispatch($ea->id, $this->record->id, true);
@@ -73,6 +74,7 @@ class ViewSetReview extends ViewRecord
                     $ea = $this->record->ea;
                     if (! $ea) {
                         Notification::make()->title('No EA linked')->danger()->send();
+
                         return;
                     }
                     SyncSetReviewToStore::dispatch($ea->id, $this->record->id, false);

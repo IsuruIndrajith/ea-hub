@@ -15,10 +15,10 @@ class SetReviewInfolist
                 TextEntry::make('secondary_keywords')->badge(), TextEntry::make('recommended_meta_title'),
                 TextEntry::make('seo_introduction')->columnSpanFull(), TextEntry::make('final_verdict')->columnSpanFull(),
                 TextEntry::make('status')->badge()->color(fn ($state) => match ($state) {
-                    'generated'  => 'info',
-                    'in_review'  => 'warning',
-                    'published'  => 'success',
-                    default      => 'gray',
+                    'generated' => 'info',
+                    'in_review' => 'warning',
+                    'published' => 'success',
+                    default => 'gray',
                 }), TextEntry::make('updated_at')->dateTime(),
             ]);
     }

@@ -53,7 +53,7 @@ class EditEa extends EditRecord
                         ->label('Content type')
                         ->options([
                             'product_page' => 'Product Page',
-                            'set_review'   => 'Set Review',
+                            'set_review' => 'Set Review',
                         ])
                         ->required(),
                 ])

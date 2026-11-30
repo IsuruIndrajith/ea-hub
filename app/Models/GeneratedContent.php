@@ -11,7 +11,8 @@ class GeneratedContent extends Model
     use HasFactory;
 
     public const TYPE_PRODUCT_PAGE = 'product_page';
-    public const TYPE_SET_REVIEW   = 'set_review';
+
+    public const TYPE_SET_REVIEW = 'set_review';
 
     protected $fillable = ['ea_id', 'type', 'content'];
 

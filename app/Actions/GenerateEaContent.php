@@ -27,7 +27,7 @@ class GenerateEaContent
             throw new RuntimeException("No active prompt template found for type: {$type}.");
         }
 
-        $prompt  = $this->substitute($template->body, $ea);
+        $prompt = $this->substitute($template->body, $ea);
         $rawJson = $this->client->chat($prompt);
 
         // Strip markdown fences if the model wraps the response despite instructions.
@@ -50,8 +50,8 @@ class GenerateEaContent
     {
         match ($type) {
             GeneratedContent::TYPE_PRODUCT_PAGE => $this->applyProductPageDraft($ea, $decoded),
-            GeneratedContent::TYPE_SET_REVIEW   => $this->applySetReviewDraft($ea, $decoded),
-            default                             => null,
+            GeneratedContent::TYPE_SET_REVIEW => $this->applySetReviewDraft($ea, $decoded),
+            default => null,
         };
     }
 
@@ -60,14 +60,14 @@ class GenerateEaContent
         $tg = $content['tg_message'] ?? null;
 
         $fields = array_filter([
-            'short_description'     => $content['short_description'] ?? null,
-            'meta_title_1'          => $content['rank_math_title'] ?? null,
-            'meta_description'      => $content['rank_math_description'] ?? null,
-            'intro'                 => $content['description'] ?? null,
-            'key_features'          => is_array($tg['key_features'] ?? null) ? $tg['key_features'] : null,
+            'short_description' => $content['short_description'] ?? null,
+            'meta_title_1' => $content['rank_math_title'] ?? null,
+            'meta_description' => $content['rank_math_description'] ?? null,
+            'intro' => $content['description'] ?? null,
+            'key_features' => is_array($tg['key_features'] ?? null) ? $tg['key_features'] : null,
             'telegram_support_line' => is_string($tg) ? $tg : ($tg['description'] ?? null),
-            'focus_keyword'         => $content['focus_keyword'] ?? null,
-            'status'                => 'generated',
+            'focus_keyword' => $content['focus_keyword'] ?? null,
+            'status' => 'generated',
         ], fn ($v) => $v !== null);
 
         ProductPage::updateOrCreate(['ea_id' => $ea->id], $fields);
@@ -75,29 +75,29 @@ class GenerateEaContent
 
     private function applySetReviewDraft(Ea $ea, array $decoded): void
     {
-        $ct  = $decoded['content'] ?? $decoded;
+        $ct = $decoded['content'] ?? $decoded;
         $seo = $decoded['seo'] ?? [];
 
         $fields = array_filter([
-            'focus_keyword'                => $seo['focus_keyword'] ?? null,
-            'recommended_slug'             => $seo['recommended_slug'] ?? null,
-            'suggested_h1'                 => $seo['suggested_h1'] ?? null,
-            'recommended_meta_title'       => $seo['recommended_meta_title'] ?? null,
-            'meta_description'             => $seo['meta_description'] ?? null,
-            'seo_introduction'             => $ct['seo_introduction'] ?? null,
-            'specs_table'                  => $ct['specs_table'] ?? null,
-            'set_comparison_table'         => $ct['set_comparison_table'] ?? null,
-            'requirements_table'           => $ct['requirements_table'] ?? null,
-            'customization_guidance'       => $ct['customization_guidance'] ?? null,
-            'customization_cautions'       => $ct['customization_cautions'] ?? null,
+            'focus_keyword' => $seo['focus_keyword'] ?? null,
+            'recommended_slug' => $seo['recommended_slug'] ?? null,
+            'suggested_h1' => $seo['suggested_h1'] ?? null,
+            'recommended_meta_title' => $seo['recommended_meta_title'] ?? null,
+            'meta_description' => $seo['meta_description'] ?? null,
+            'seo_introduction' => $ct['seo_introduction'] ?? null,
+            'specs_table' => $ct['specs_table'] ?? null,
+            'set_comparison_table' => $ct['set_comparison_table'] ?? null,
+            'requirements_table' => $ct['requirements_table'] ?? null,
+            'customization_guidance' => $ct['customization_guidance'] ?? null,
+            'customization_cautions' => $ct['customization_cautions'] ?? null,
             'config_strengths_limitations' => $ct['config_strengths_limitations'] ?? null,
-            'who_should_use'               => $ct['who_should_use'] ?? null,
-            'final_verdict'                => $ct['final_verdict'] ?? null,
-            'product_page_cta'             => $ct['product_page_cta'] ?? null,
-            'review_methodology'           => $ct['review_methodology'] ?? null,
-            'risk_disclaimer'              => $ct['risk_disclaimer'] ?? null,
-            'load_set_steps'               => $ct['load_set_steps'] ?? null,
-            'status'                       => 'generated',
+            'who_should_use' => $ct['who_should_use'] ?? null,
+            'final_verdict' => $ct['final_verdict'] ?? null,
+            'product_page_cta' => $ct['product_page_cta'] ?? null,
+            'review_methodology' => $ct['review_methodology'] ?? null,
+            'risk_disclaimer' => $ct['risk_disclaimer'] ?? null,
+            'load_set_steps' => $ct['load_set_steps'] ?? null,
+            'status' => 'generated',
         ], fn ($v) => $v !== null);
 
         SetReview::updateOrCreate(['ea_id' => $ea->id], $fields);
@@ -132,24 +132,24 @@ class GenerateEaContent
             ->join(', ');
 
         $replacements = [
-            '{{ea_name}}'                => $ea->name,
-            '{{primary_keywords}}'       => implode(', ', $ea->primary_keywords ?? []),
-            '{{secondary_keywords}}'     => implode(', ', $ea->secondary_keywords ?? []),
-            '{{vendor_url}}'             => $ea->vendor_url ?? '',
-            '{{developer_name}}'         => $ea->developer_name ?? '',
+            '{{ea_name}}' => $ea->name,
+            '{{primary_keywords}}' => implode(', ', $ea->primary_keywords ?? []),
+            '{{secondary_keywords}}' => implode(', ', $ea->secondary_keywords ?? []),
+            '{{vendor_url}}' => $ea->vendor_url ?? '',
+            '{{developer_name}}' => $ea->developer_name ?? '',
             '{{developer_profile_link}}' => $ea->developer_profile_link ?? '',
-            '{{developer_background}}'   => $ea->developer_background ?? '',
-            '{{platform}}'               => $ea->platform ?? '',
-            '{{product_page_url}}'       => $ea->product_page_url ?? '',
-            '{{myfxbook_signals}}'       => $myfxbookSignals,
-            '{{mql5_signals}}'           => $mql5Signals,
-            '{{supplied_images}}'        => $suppliedImages,
-            '{{supplied_contents}}'      => '',
-            '{{set_file_screenshots}}'   => $setFileScreenshots,
-            '{{set_file_names}}'         => $setFileNames,
-            '{{set_file_data}}'          => '',
-            '{{vendor_docs}}'            => $ea->setReview?->vendor_docs ?? '',
-            '{{config_notes}}'           => $ea->setReview?->config_notes ?? '',
+            '{{developer_background}}' => $ea->developer_background ?? '',
+            '{{platform}}' => $ea->platform ?? '',
+            '{{product_page_url}}' => $ea->product_page_url ?? '',
+            '{{myfxbook_signals}}' => $myfxbookSignals,
+            '{{mql5_signals}}' => $mql5Signals,
+            '{{supplied_images}}' => $suppliedImages,
+            '{{supplied_contents}}' => '',
+            '{{set_file_screenshots}}' => $setFileScreenshots,
+            '{{set_file_names}}' => $setFileNames,
+            '{{set_file_data}}' => '',
+            '{{vendor_docs}}' => $ea->setReview?->vendor_docs ?? '',
+            '{{config_notes}}' => $ea->setReview?->config_notes ?? '',
         ];
 
         return str_replace(array_keys($replacements), array_values($replacements), $template);

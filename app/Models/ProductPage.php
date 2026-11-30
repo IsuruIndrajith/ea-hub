@@ -30,14 +30,14 @@ class ProductPage extends Model
     ];
 
     protected $casts = [
-        'input_keywords'            => 'array',
-        'secondary_keywords'        => 'array',
-        'key_features'              => 'array',
-        'why_buy_this'              => 'array',
-        'strategy_logic'            => 'array',
-        'risk_controls'             => 'array',
-        'optimized_settings_table'  => 'array',
-        'install_steps'             => 'array',
+        'input_keywords' => 'array',
+        'secondary_keywords' => 'array',
+        'key_features' => 'array',
+        'why_buy_this' => 'array',
+        'strategy_logic' => 'array',
+        'risk_controls' => 'array',
+        'optimized_settings_table' => 'array',
+        'install_steps' => 'array',
     ];
 
     protected static function booted(): void

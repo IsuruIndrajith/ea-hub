@@ -33,7 +33,7 @@ class ViewEa extends ViewRecord
                         ->label('Content type')
                         ->options([
                             'product_page' => 'Product Page',
-                            'set_review'   => 'Set Review',
+                            'set_review' => 'Set Review',
                         ])
                         ->required(),
                 ])
@@ -78,14 +78,14 @@ class ViewEa extends ViewRecord
                     $isActive = (bool) $data['is_active'];
                     try {
                         app(PublishToStore::class)->run($this->record, [
-                            'price_cents'      => (int) $data['price_cents'],
+                            'price_cents' => (int) $data['price_cents'],
                             'sale_price_cents' => (int) $data['sale_price_cents'],
-                            'hue'              => (int) $data['hue'],
-                            'is_active'        => $isActive,
+                            'hue' => (int) $data['hue'],
+                            'is_active' => $isActive,
                         ]);
 
-                        $storeUrl   = rtrim(config('services.ea_store.url', env('STORE_API_URL', '')), '/');
-                        $token      = env('INTERNAL_API_KEY', '');
+                        $storeUrl = rtrim((string) config('services.ea_store.url', ''), '/');
+                        $token = (string) config('services.ea_store.preview_token', '');
                         $previewUrl = "{$storeUrl}/product/{$this->record->slug}?preview_token={$token}";
 
                         Notification::make()
@@ -116,9 +116,9 @@ class ViewEa extends ViewRecord
                     try {
                         $result = app(PublishSetReviewToStore::class)->run($this->record);
 
-                        $storeUrl = rtrim(config('services.ea_store.url', env('STORE_API_URL', '')), '/');
-                        $slug     = $result['data']['slug'] ?? null;
-                        $blogUrl  = $slug ? "{$storeUrl}/blog/{$slug}" : null;
+                        $storeUrl = rtrim((string) config('services.ea_store.url', ''), '/');
+                        $slug = $result['data']['slug'] ?? null;
+                        $blogUrl = $slug ? "{$storeUrl}/blog/{$slug}" : null;
 
                         Notification::make()
                             ->title('Set Review Synced')
@@ -142,8 +142,9 @@ class ViewEa extends ViewRecord
                 ->icon(Heroicon::OutlinedEye)
                 ->color('gray')
                 ->url(function (): string {
-                    $storeUrl = rtrim(config('services.ea_store.url', env('STORE_API_URL', '')), '/');
-                    $token    = env('INTERNAL_API_KEY', '');
+                    $storeUrl = rtrim((string) config('services.ea_store.url', ''), '/');
+                    $token = (string) config('services.ea_store.preview_token', '');
+
                     return "{$storeUrl}/product/{$this->record->slug}?preview_token={$token}";
                 })
                 ->openUrlInNewTab(),

@@ -17,6 +17,7 @@ class SyncSetReviewToStore implements ShouldQueue
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     public int $tries = 3;
+
     public int $backoff = 30;
 
     public function __construct(
@@ -37,10 +38,10 @@ class SyncSetReviewToStore implements ShouldQueue
     public function failed(\Throwable $e): void
     {
         Log::error('SyncSetReviewToStore failed after retries', [
-            'ea_id'         => $this->eaId,
+            'ea_id' => $this->eaId,
             'set_review_id' => $this->setReviewId,
-            'is_published'  => $this->isPublished,
-            'error'         => $e->getMessage(),
+            'is_published' => $this->isPublished,
+            'error' => $e->getMessage(),
         ]);
         // Reset so the admin can re-attempt from the UI.
         SetReview::find($this->setReviewId)?->update(['status' => 'in_review']);

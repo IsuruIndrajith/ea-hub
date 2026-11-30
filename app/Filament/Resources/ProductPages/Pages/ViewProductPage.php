@@ -70,13 +70,14 @@ class ViewProductPage extends ViewRecord
                     $ea = $this->record->ea;
                     if (! $ea) {
                         Notification::make()->title('No EA linked')->danger()->send();
+
                         return;
                     }
                     SyncProductToStore::dispatch($ea->id, $this->record->id, [
-                        'price_cents'      => (int) $data['price_cents'],
+                        'price_cents' => (int) $data['price_cents'],
                         'sale_price_cents' => (int) $data['sale_price_cents'],
-                        'hue'              => (int) $data['hue'],
-                        'is_active'        => (bool) $data['is_active'],
+                        'hue' => (int) $data['hue'],
+                        'is_active' => (bool) $data['is_active'],
                     ]);
                     Notification::make()->title('Queued for publishing')
                         ->body("Syncing \"{$ea->name}\" to the store — refresh in a moment.")

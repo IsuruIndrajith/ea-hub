@@ -36,9 +36,15 @@ return [
     ],
 
     'deepseek' => [
-        'api_key'  => env('DEEPSEEK_API_KEY'),
+        'api_key' => env('DEEPSEEK_API_KEY'),
         'base_url' => env('DEEPSEEK_BASE_URL', 'https://api.deepseek.com'),
-        'model'    => env('DEEPSEEK_MODEL', 'deepseek-chat'),
+        'model' => env('DEEPSEEK_MODEL', 'deepseek-chat'),
+    ],
+
+    'ea_store' => [
+        'url' => env('STORE_API_URL', ''),
+        'token' => env('STORE_API_TOKEN', ''),
+        'preview_token' => env('INTERNAL_API_KEY', ''),
     ],
 
 ];

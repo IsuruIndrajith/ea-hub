@@ -2,19 +2,19 @@
 
 namespace App\Services;
 
-use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
 class EaStoreClient
 {
     private string $baseUrl;
+
     private string $token;
 
     public function __construct()
     {
-        $this->baseUrl = rtrim(config('services.ea_store.url', env('STORE_API_URL', '')), '/');
-        $this->token   = config('services.ea_store.token', env('STORE_API_TOKEN', ''));
+        $this->baseUrl = rtrim(config('services.ea_store.url', ''), '/');
+        $this->token = config('services.ea_store.token', '');
 
         if (! $this->baseUrl) {
             throw new RuntimeException('STORE_API_URL is not configured.');

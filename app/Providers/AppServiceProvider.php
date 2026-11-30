@@ -11,9 +11,9 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton(DeepSeekClient::class, fn () => new DeepSeekClient(
-            apiKey:  config('services.deepseek.api_key', ''),
+            apiKey: config('services.deepseek.api_key', ''),
             baseUrl: config('services.deepseek.base_url', 'https://api.deepseek.com'),
-            model:   config('services.deepseek.model', 'deepseek-chat'),
+            model: config('services.deepseek.model', 'deepseek-chat'),
         ));
     }
 

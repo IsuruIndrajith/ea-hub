@@ -17,8 +17,8 @@ class SetFile extends Model
     ];
 
     protected $casts = [
-        'values'      => 'array',
-        'groups'      => 'array',
+        'values' => 'array',
+        'groups' => 'array',
         'risk_params' => 'array',
     ];
 

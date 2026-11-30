@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use App\Models\Ea;
-use App\Models\ProductPage;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

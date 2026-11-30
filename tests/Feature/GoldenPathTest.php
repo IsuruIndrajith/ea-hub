@@ -12,8 +12,10 @@ use App\Models\GeneratedContent;
 use App\Models\ProductPage;
 use App\Models\PromptTemplate;
 use App\Models\SetReview;
+use App\Models\User;
 use App\Services\DeepSeekClient;
 use App\Services\EaStoreClient;
+use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Log;
@@ -49,10 +51,10 @@ class GoldenPathTest extends TestCase
     public function test_stage1_ea_qa_test_001_is_created_with_correct_slug(): void
     {
         $ea = Ea::create([
-            'name'             => 'QA Test EA 001',
-            'version'          => 'v1.0',
-            'platform'         => 'MT5',
-            'supported_pairs'  => ['XAUUSD'],
+            'name' => 'QA Test EA 001',
+            'version' => 'v1.0',
+            'platform' => 'MT5',
+            'supported_pairs' => ['XAUUSD'],
             'primary_keywords' => ['gold ea', 'qa test'],
         ]);
 
@@ -70,10 +72,10 @@ class GoldenPathTest extends TestCase
     public function test_stage2a_generate_product_page_with_mocked_deepseek(): void
     {
         $ea = Ea::create([
-            'name'             => 'QA Test EA 001',
-            'version'          => 'v1.0',
-            'platform'         => 'MT5',
-            'supported_pairs'  => ['XAUUSD'],
+            'name' => 'QA Test EA 001',
+            'version' => 'v1.0',
+            'platform' => 'MT5',
+            'supported_pairs' => ['XAUUSD'],
             'primary_keywords' => ['gold ea', 'qa test'],
         ]);
 
@@ -85,9 +87,9 @@ class GoldenPathTest extends TestCase
         );
 
         PromptTemplate::create([
-            'type'      => GeneratedContent::TYPE_PRODUCT_PAGE,
-            'name'      => 'default',
-            'body'      => 'Generate content for {{ea_name}}',
+            'type' => GeneratedContent::TYPE_PRODUCT_PAGE,
+            'name' => 'default',
+            'body' => 'Generate content for {{ea_name}}',
             'is_active' => true,
         ]);
 
@@ -117,10 +119,10 @@ class GoldenPathTest extends TestCase
     public function test_stage2b_generate_set_review_with_mocked_deepseek(): void
     {
         $ea = Ea::create([
-            'name'             => 'QA Test EA 001',
-            'version'          => 'v1.0',
-            'platform'         => 'MT5',
-            'supported_pairs'  => ['XAUUSD'],
+            'name' => 'QA Test EA 001',
+            'version' => 'v1.0',
+            'platform' => 'MT5',
+            'supported_pairs' => ['XAUUSD'],
             'primary_keywords' => ['gold ea', 'qa test'],
         ]);
 
@@ -132,9 +134,9 @@ class GoldenPathTest extends TestCase
         );
 
         PromptTemplate::create([
-            'type'      => GeneratedContent::TYPE_SET_REVIEW,
-            'name'      => 'default',
-            'body'      => 'Generate set review for {{ea_name}}',
+            'type' => GeneratedContent::TYPE_SET_REVIEW,
+            'name' => 'default',
+            'body' => 'Generate set review for {{ea_name}}',
             'is_active' => true,
         ]);
 
@@ -156,7 +158,7 @@ class GoldenPathTest extends TestCase
 
     public function test_stage3_product_page_full_status_lifecycle(): void
     {
-        $ea   = Ea::factory()->create();
+        $ea = Ea::factory()->create();
         $page = ProductPage::create(['ea_id' => $ea->id, 'status' => 'generated']);
 
         // generated → in_review
@@ -178,21 +180,21 @@ class GoldenPathTest extends TestCase
     public function test_stage5_sync_product_to_store_calls_client_with_correct_payload(): void
     {
         $ea = Ea::create([
-            'name'             => 'QA Test EA 001',
-            'version'          => 'v1.0',
-            'platform'         => 'MT5',
-            'supported_pairs'  => ['XAUUSD'],
+            'name' => 'QA Test EA 001',
+            'version' => 'v1.0',
+            'platform' => 'MT5',
+            'supported_pairs' => ['XAUUSD'],
             'primary_keywords' => ['gold ea', 'qa test'],
         ]);
 
         $page = ProductPage::create([
-            'ea_id'            => $ea->id,
-            'status'           => 'in_review',
-            'short_description'=> 'Fully automated gold EA for MT5.',
-            'meta_title_1'     => 'QA Test EA 001 — Best Gold EA',
+            'ea_id' => $ea->id,
+            'status' => 'in_review',
+            'short_description' => 'Fully automated gold EA for MT5.',
+            'meta_title_1' => 'QA Test EA 001 — Best Gold EA',
             'meta_description' => 'QA Test EA 001 is a gold EA for MT5.',
-            'key_features'     => ['Automated trading', 'Risk management', 'XAUUSD specialist'],
-            'intro'            => '## QA Test EA 001\n\nGreat EA for gold trading.',
+            'key_features' => ['Automated trading', 'Risk management', 'XAUUSD specialist'],
+            'intro' => '## QA Test EA 001\n\nGreat EA for gold trading.',
         ]);
 
         $capturedPayload = null;
@@ -201,13 +203,14 @@ class GoldenPathTest extends TestCase
             ->once()
             ->andReturnUsing(function (array $payload) use (&$capturedPayload) {
                 $capturedPayload = $payload;
+
                 return ['data' => ['id' => 1, 'slug' => $payload['slug']]];
             });
 
         $job = new SyncProductToStore($ea->id, $page->id, [
-            'price_cents'      => 9900,
+            'price_cents' => 9900,
             'sale_price_cents' => 4900,
-            'is_active'        => true,
+            'is_active' => true,
         ]);
         $job->handle(app(PublishToStore::class));
 
@@ -234,9 +237,9 @@ class GoldenPathTest extends TestCase
         Queue::fake();
 
         $ea = Ea::create([
-            'name'    => 'QA Test EA 001',
+            'name' => 'QA Test EA 001',
             'version' => 'v1.0',
-            'platform'=> 'MT5',
+            'platform' => 'MT5',
         ]);
         $page = ProductPage::create(['ea_id' => $ea->id, 'status' => 'in_review']);
 
@@ -266,7 +269,7 @@ class GoldenPathTest extends TestCase
     {
         Log::spy();
 
-        $ea   = Ea::factory()->create();
+        $ea = Ea::factory()->create();
         $page = ProductPage::create(['ea_id' => $ea->id, 'status' => 'in_review']);
 
         $this->mock(EaStoreClient::class)
@@ -311,9 +314,9 @@ class GoldenPathTest extends TestCase
 
     public function test_negative_editor_role_does_not_have_admin_role(): void
     {
-        $this->seed(\Database\Seeders\RoleSeeder::class);
+        $this->seed(RoleSeeder::class);
 
-        $user = \App\Models\User::factory()->create(['is_active' => true]);
+        $user = User::factory()->create(['is_active' => true]);
         $user->assignRole('editor');
 
         $this->assertFalse($user->hasRole('admin'));
@@ -341,24 +344,24 @@ class GoldenPathTest extends TestCase
         }
 
         $ea = Ea::create([
-            'name'             => 'QA Test EA 001 Live',
-            'version'          => 'v1.0',
-            'platform'         => 'MT5',
-            'supported_pairs'  => ['XAUUSD'],
+            'name' => 'QA Test EA 001 Live',
+            'version' => 'v1.0',
+            'platform' => 'MT5',
+            'supported_pairs' => ['XAUUSD'],
             'primary_keywords' => ['gold ea', 'qa test'],
         ]);
 
         PromptTemplate::create([
-            'type'      => GeneratedContent::TYPE_PRODUCT_PAGE,
-            'name'      => 'default',
-            'body'      => 'Return JSON: {"rank_math_title":"{{ea_name}}","rank_math_description":"desc","short_description":"short","description":"body","tg_message":{"key_features":["feat"],"description":"tg"},"faq":[]}',
+            'type' => GeneratedContent::TYPE_PRODUCT_PAGE,
+            'name' => 'default',
+            'body' => 'Return JSON: {"rank_math_title":"{{ea_name}}","rank_math_description":"desc","short_description":"short","description":"body","tg_message":{"key_features":["feat"],"description":"tg"},"faq":[]}',
             'is_active' => true,
         ]);
 
         try {
             $gen = app(GenerateEaContent::class)->run($ea, GeneratedContent::TYPE_PRODUCT_PAGE);
-        } catch (\Illuminate\Http\Client\ConnectionException|\RuntimeException $e) {
-            $this->markTestSkipped('DeepSeek unavailable: ' . $e->getMessage());
+        } catch (ConnectionException|\RuntimeException $e) {
+            $this->markTestSkipped('DeepSeek unavailable: '.$e->getMessage());
         }
 
         $this->assertNotNull($gen);
@@ -388,9 +391,9 @@ class GoldenPathTest extends TestCase
         $ea = Ea::factory()->create();
 
         PromptTemplate::create([
-            'type'      => GeneratedContent::TYPE_PRODUCT_PAGE,
-            'name'      => 'default',
-            'body'      => 'Generate for {{ea_name}}',
+            'type' => GeneratedContent::TYPE_PRODUCT_PAGE,
+            'name' => 'default',
+            'body' => 'Generate for {{ea_name}}',
             'is_active' => true,
         ]);
 
@@ -412,18 +415,18 @@ class GoldenPathTest extends TestCase
     public function test_placeholder_substitution_replaces_ea_name_and_keywords(): void
     {
         $ea = Ea::create([
-            'name'             => 'Gold Titan EA',
-            'version'          => 'v2.0',
-            'platform'         => 'MT5',
+            'name' => 'Gold Titan EA',
+            'version' => 'v2.0',
+            'platform' => 'MT5',
             'primary_keywords' => ['gold ea', 'xauusd'],
         ]);
 
         $capturedPrompt = null;
 
         PromptTemplate::create([
-            'type'      => GeneratedContent::TYPE_PRODUCT_PAGE,
-            'name'      => 'default',
-            'body'      => 'EA: {{ea_name}}, Keys: {{primary_keywords}}, Platform: {{platform}}',
+            'type' => GeneratedContent::TYPE_PRODUCT_PAGE,
+            'name' => 'default',
+            'body' => 'EA: {{ea_name}}, Keys: {{primary_keywords}}, Platform: {{platform}}',
             'is_active' => true,
         ]);
 
@@ -434,6 +437,7 @@ class GoldenPathTest extends TestCase
             ->once()
             ->andReturnUsing(function (string $prompt) use (&$capturedPrompt, $jsonBody) {
                 $capturedPrompt = $prompt;
+
                 return $jsonBody;
             });
 
@@ -453,9 +457,9 @@ class GoldenPathTest extends TestCase
         $ea = Ea::factory()->create();
 
         PromptTemplate::create([
-            'type'      => GeneratedContent::TYPE_PRODUCT_PAGE,
-            'name'      => 'default',
-            'body'      => 'Generate for {{ea_name}}',
+            'type' => GeneratedContent::TYPE_PRODUCT_PAGE,
+            'name' => 'default',
+            'body' => 'Generate for {{ea_name}}',
             'is_active' => true,
         ]);
 
@@ -476,9 +480,9 @@ class GoldenPathTest extends TestCase
         $ea = Ea::factory()->create();
 
         PromptTemplate::create([
-            'type'      => GeneratedContent::TYPE_PRODUCT_PAGE,
-            'name'      => 'default',
-            'body'      => 'Generate for {{ea_name}}',
+            'type' => GeneratedContent::TYPE_PRODUCT_PAGE,
+            'name' => 'default',
+            'body' => 'Generate for {{ea_name}}',
             'is_active' => true,
         ]);
 
@@ -496,7 +500,7 @@ class GoldenPathTest extends TestCase
 
     public function test_unpublish_action_sets_draft_without_calling_store(): void
     {
-        $ea   = Ea::factory()->create();
+        $ea = Ea::factory()->create();
         $page = ProductPage::create(['ea_id' => $ea->id, 'status' => 'published']);
 
         // EaStoreClient must NOT be called — bind a strict mock
@@ -512,7 +516,7 @@ class GoldenPathTest extends TestCase
 
     public function test_sync_set_review_handle_sets_published_when_is_published_true(): void
     {
-        $ea     = Ea::factory()->create();
+        $ea = Ea::factory()->create();
         $review = SetReview::create(['ea_id' => $ea->id, 'status' => 'in_review']);
 
         $this->mock(EaStoreClient::class)
@@ -530,7 +534,7 @@ class GoldenPathTest extends TestCase
 
     public function test_sync_set_review_handle_sets_draft_when_is_published_false(): void
     {
-        $ea     = Ea::factory()->create();
+        $ea = Ea::factory()->create();
         $review = SetReview::create(['ea_id' => $ea->id, 'status' => 'published']);
 
         $this->mock(EaStoreClient::class)
@@ -550,7 +554,7 @@ class GoldenPathTest extends TestCase
     {
         Log::spy();
 
-        $ea     = Ea::factory()->create();
+        $ea = Ea::factory()->create();
         $review = SetReview::create(['ea_id' => $ea->id, 'status' => 'in_review']);
 
         $this->mock(EaStoreClient::class)
@@ -575,9 +579,9 @@ class GoldenPathTest extends TestCase
     public function test_resolve_categories_includes_gold_ea_for_xauusd(): void
     {
         $ea = Ea::create([
-            'name'            => 'Gold EA',
-            'version'         => 'v1.0',
-            'platform'        => 'MT5',
+            'name' => 'Gold EA',
+            'version' => 'v1.0',
+            'platform' => 'MT5',
             'supported_pairs' => ['XAUUSD'],
         ]);
 
@@ -589,6 +593,7 @@ class GoldenPathTest extends TestCase
             ->once()
             ->andReturnUsing(function (array $p) use (&$capturedPayload) {
                 $capturedPayload = $p;
+
                 return [];
             });
 
@@ -605,10 +610,10 @@ class GoldenPathTest extends TestCase
 
     public function test_normalize_load_set_steps_converts_object_to_array(): void
     {
-        $ea     = Ea::factory()->create();
+        $ea = Ea::factory()->create();
         $review = SetReview::create([
-            'ea_id'          => $ea->id,
-            'status'         => 'in_review',
+            'ea_id' => $ea->id,
+            'status' => 'in_review',
             'load_set_steps' => ['mt4' => 'MT4 steps here', 'mt5' => 'MT5 steps here'],
         ]);
 
@@ -618,6 +623,7 @@ class GoldenPathTest extends TestCase
             ->once()
             ->andReturnUsing(function (array $p) use (&$capturedPayload) {
                 $capturedPayload = $p;
+
                 return [];
             });
 

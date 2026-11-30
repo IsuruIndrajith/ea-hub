@@ -17,7 +17,7 @@ class PublishSetReviewToStore
      * SetReview is the source of truth. GeneratedContent is kept loaded only to
      * supply detailed_parameter_analysis and set_files fallback (fields not on the model).
      *
-     * @return array<string, mixed>  The store's response data.
+     * @return array<string, mixed> The store's response data.
      *
      * @throws RuntimeException
      */
@@ -39,40 +39,40 @@ class PublishSetReviewToStore
         $gen = $ea->generatedSetReview;
         $genCt = [];
         if ($gen) {
-            $src   = $gen->content ?? [];
+            $src = $gen->content ?? [];
             $genCt = $src['content'] ?? $src;
         }
 
         $content = array_filter([
-            'seo_introduction'             => $setReview->seo_introduction,
-            'specs_table'                  => $setReview->specs_table,
-            'set_comparison_table'         => $setReview->set_comparison_table,
-            'requirements_table'           => $setReview->requirements_table,
-            'customization_guidance'       => $setReview->customization_guidance,
-            'customization_cautions'       => $setReview->customization_cautions,
+            'seo_introduction' => $setReview->seo_introduction,
+            'specs_table' => $setReview->specs_table,
+            'set_comparison_table' => $setReview->set_comparison_table,
+            'requirements_table' => $setReview->requirements_table,
+            'customization_guidance' => $setReview->customization_guidance,
+            'customization_cautions' => $setReview->customization_cautions,
             'config_strengths_limitations' => $setReview->config_strengths_limitations,
-            'who_should_use'               => $setReview->who_should_use,
-            'final_verdict'                => $setReview->final_verdict,
-            'product_page_cta'             => $setReview->product_page_cta,
-            'review_methodology'           => $setReview->review_methodology,
-            'risk_disclaimer'              => $setReview->risk_disclaimer,
-            'load_set_steps'               => $this->normalizeLoadSetSteps($setReview->load_set_steps),
+            'who_should_use' => $setReview->who_should_use,
+            'final_verdict' => $setReview->final_verdict,
+            'product_page_cta' => $setReview->product_page_cta,
+            'review_methodology' => $setReview->review_methodology,
+            'risk_disclaimer' => $setReview->risk_disclaimer,
+            'load_set_steps' => $this->normalizeLoadSetSteps($setReview->load_set_steps),
             // detailed_parameter_analysis is not stored on the model; read from generated draft.
-            'detailed_parameter_analysis'  => $genCt['detailed_parameter_analysis'] ?? null,
-            'set_files'                    => $this->resolveSetFiles($setReview, $genCt),
-            'faqs'                         => $this->resolveFaqs($setReview, $genCt),
-            'images'                       => $this->resolveImages($setReview, $ea),
+            'detailed_parameter_analysis' => $genCt['detailed_parameter_analysis'] ?? null,
+            'set_files' => $this->resolveSetFiles($setReview, $genCt),
+            'faqs' => $this->resolveFaqs($setReview, $genCt),
+            'images' => $this->resolveImages($setReview, $ea),
         ], fn ($v) => $v !== null);
 
         $payload = [
-            'product_slug'     => $ea->slug,
-            'slug'             => $setReview->recommended_slug ?? Str::slug($ea->slug . '-settings-guide'),
-            'h1'               => $setReview->suggested_h1,
-            'meta_title'       => $setReview->recommended_meta_title ?? $setReview->meta_title_1,
+            'product_slug' => $ea->slug,
+            'slug' => $setReview->recommended_slug ?? Str::slug($ea->slug.'-settings-guide'),
+            'h1' => $setReview->suggested_h1,
+            'meta_title' => $setReview->recommended_meta_title ?? $setReview->meta_title_1,
             'meta_description' => $setReview->meta_description,
-            'focus_keyword'    => $setReview->focus_keyword,
-            'is_published'     => $isPublished,
-            'content'          => $content,
+            'focus_keyword' => $setReview->focus_keyword,
+            'is_published' => $isPublished,
+            'content' => $content,
         ];
 
         return $this->client->syncSetReview($payload);
@@ -110,18 +110,18 @@ class PublishSetReviewToStore
     {
         $reviewImages = $setReview->images
             ->map(fn ($i) => [
-                'url'      => $i->url,
+                'url' => $i->url,
                 'alt_text' => $i->alt_text,
-                'caption'  => $i->caption,
-                'section'  => $i->section,
+                'caption' => $i->caption,
+                'section' => $i->section,
             ])->all();
 
         $setFileMedia = $ea->getMedia('set_file_images')
             ->map(fn ($m) => [
-                'url'      => $m->getUrl(),
+                'url' => $m->getUrl(),
                 'alt_text' => $m->name,
-                'caption'  => null,
-                'section'  => 'set_file',
+                'caption' => null,
+                'section' => 'set_file',
             ])->all();
 
         return array_merge($reviewImages, $setFileMedia);
