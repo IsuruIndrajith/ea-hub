@@ -31,6 +31,7 @@ class EasTable
                     ->icon(fn ($state) => $state ? Heroicon::OutlinedCheckCircle : Heroicon::OutlinedExclamationTriangle)
                     ->color(fn ($state) => $state ? 'success' : 'warning'),
                 TextColumn::make('signals_count')->counts('signals')->label('Signals')->sortable(),
+                // TODO(BFX-clicks): add click count column once ea-store exposes it via API (see docs/checkout/API_CONTRACT.md)
                 TextColumn::make('creator.name')->label('Created by'),
                 TextColumn::make('created_at')->dateTime()->sortable(),
             ])
