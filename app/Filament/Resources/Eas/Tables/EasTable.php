@@ -9,6 +9,8 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TrashedFilter;
@@ -23,6 +25,11 @@ class EasTable
                 TextColumn::make('name')->searchable()->sortable(),
                 TextColumn::make('version')->searchable(),
                 TextColumn::make('vendor_url')->label('Vendor')->limit(35)->url(fn ($state) => $state)->openUrlInNewTab(),
+                IconColumn::make('checkout_product_id')
+                    ->label('BFX')
+                    ->tooltip(fn ($state) => $state ? 'Checkout ID set' : 'No checkout ID — cannot publish')
+                    ->icon(fn ($state) => $state ? Heroicon::OutlinedCheckCircle : Heroicon::OutlinedExclamationTriangle)
+                    ->color(fn ($state) => $state ? 'success' : 'warning'),
                 TextColumn::make('signals_count')->counts('signals')->label('Signals')->sortable(),
                 TextColumn::make('creator.name')->label('Created by'),
                 TextColumn::make('created_at')->dateTime()->sortable(),
