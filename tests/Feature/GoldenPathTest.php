@@ -185,6 +185,7 @@ class GoldenPathTest extends TestCase
             'platform' => 'MT5',
             'supported_pairs' => ['XAUUSD'],
             'primary_keywords' => ['gold ea', 'qa test'],
+            'checkout_product_id' => '1261',
         ]);
 
         $page = ProductPage::create([
@@ -240,6 +241,7 @@ class GoldenPathTest extends TestCase
             'name' => 'QA Test EA 001',
             'version' => 'v1.0',
             'platform' => 'MT5',
+            'checkout_product_id' => '1261',
         ]);
         $page = ProductPage::create(['ea_id' => $ea->id, 'status' => 'in_review']);
 
@@ -583,6 +585,7 @@ class GoldenPathTest extends TestCase
             'version' => 'v1.0',
             'platform' => 'MT5',
             'supported_pairs' => ['XAUUSD'],
+            'checkout_product_id' => '1261',
         ]);
 
         $page = ProductPage::create(['ea_id' => $ea->id, 'status' => 'in_review']);

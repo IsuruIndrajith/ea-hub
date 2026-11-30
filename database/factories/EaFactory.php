@@ -25,6 +25,7 @@ class EaFactory extends Factory
             'secondary_keywords' => [],
             'platform' => 'MT5',
             'product_type' => 'Expert Advisor',
+            'checkout_product_id' => (string) fake()->numberBetween(100, 9999),
         ];
     }
 }

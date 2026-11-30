@@ -3,15 +3,19 @@
 namespace App\Filament\Resources\Eas\Schemas;
 
 use App\Models\EaSignal;
+use App\Services\CheckoutUrlBuilder;
+use Filament\Actions\Action;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Actions;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Validation\Rule;
 
@@ -62,6 +66,40 @@ class EaForm
                     SpatieMediaLibraryFileUpload::make('myfxbook_review_images')->collection('myfxbook_review_images')->multiple()->reorderable()->deletable(fn () => auth()->user()?->hasRole('admin') ?? false)->image()->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->maxSize(5120),
                     SpatieMediaLibraryFileUpload::make('other_result_images')->collection('other_result_images')->label('Other result images')->multiple()->reorderable()->deletable(fn () => auth()->user()?->hasRole('admin') ?? false)->image()->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->maxSize(5120)->columnSpanFull(),
                 ]),
+                Section::make('Checkout (BestForexTool)')
+                    ->description('Required before publishing. Product IDs are numeric WooCommerce IDs.')
+                    ->columns(2)
+                    ->schema([
+                        TextInput::make('checkout_product_id')
+                            ->label('BestForexTool Product ID')
+                            ->helperText('Find it in WooCommerce → Products → Edit Product → URL (the numeric ID in the address bar). Example: 1261')
+                            ->nullable()
+                            ->rules(['nullable', 'digits_between:1,20']),
+                        TextInput::make('checkout_variation_id')
+                            ->label('Variation ID (optional)')
+                            ->helperText('Only needed for variable products. Leave blank for simple products.')
+                            ->nullable()
+                            ->rules(['nullable', 'digits_between:1,20']),
+                        Textarea::make('checkout_notes')
+                            ->label('Internal notes')
+                            ->helperText('Not shown to customers. Use for tracking which EA maps to which BFX product.')
+                            ->nullable()
+                            ->columnSpanFull(),
+                        Actions::make([
+                            Action::make('test_checkout_link')
+                                ->label('Test checkout link')
+                                ->icon(Heroicon::OutlinedArrowTopRightOnSquare)
+                                ->url(function (Get $get, ?Model $record): ?string {
+                                    return app(CheckoutUrlBuilder::class)->build(
+                                        $get('checkout_product_id'),
+                                        $get('checkout_variation_id'),
+                                        $record?->slug ?? 'preview',
+                                    );
+                                })
+                                ->openUrlInNewTab()
+                                ->color('gray'),
+                        ])->columnSpanFull(),
+                    ]),
                 Section::make('SET file images')
                     ->description('Screenshots of the EA input parameters panel used by the set review content generator.')
                     ->schema([
