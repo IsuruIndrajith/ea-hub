@@ -63,6 +63,8 @@ class PublishToStore
             'vendor_url' => $ea->vendor_url ?? '',
             'myfxbook_link' => $ea->myfxbook_link ?? '',
             'is_active' => $overrides['is_active'] ?? true,
+            'checkout_product_id' => $ea->checkout_product_id,
+            'checkout_variation_id' => $ea->checkout_variation_id,
             'extended' => $this->buildExtended($productPage, $ea),
         ];
 

@@ -226,6 +226,8 @@ class GoldenPathTest extends TestCase
         $this->assertArrayHasKey('description_md', $capturedPayload['extended']);
         $this->assertArrayHasKey('faqs', $capturedPayload['extended']);
         $this->assertSame('## QA Test EA 001\n\nGreat EA for gold trading.', $capturedPayload['extended']['description_md']);
+        $this->assertSame('1261', $capturedPayload['checkout_product_id']);
+        $this->assertNull($capturedPayload['checkout_variation_id']);
 
         // ProductPage status updated to published after handle()
         $this->assertSame('published', $page->fresh()->status);
