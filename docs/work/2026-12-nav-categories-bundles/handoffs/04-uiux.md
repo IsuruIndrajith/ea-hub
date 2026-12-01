@@ -66,3 +66,14 @@ Risks and follow-ups:
 
 NEEDS: dev-frontend: create /tools route (and 301 /shop), category/pair routes, pass breadcrumbs/pagination/state to ListingPage, set noindex on empty, optionally feed `items` from API (set `hidden` for inactive).
 OPEN QUESTIONS: none.
+
+## Fix cycle 1 - shared RiskWarning (P1-AC27)
+Commit: 2b0d411 (ea-store-frontend, feature/2026-12-nav-categories-bundles-ux).
+- New `src/components/RiskWarning.tsx`: exports `RISK_WARNING_TEXT` (footer sentence verbatim, the only copy) and `<RiskWarning className?>` rendering `<p data-testid="risk-warning">`.
+- Used in: BuyButton `primary` (below button), `BuyButtonSticky` (inside the sticky bar block, below the row; the BuyButton `sticky` variant itself no longer renders it because its flex-shrink-0 wrapper would overflow), ListingPage directly ABOVE the grid (old line under the grid removed). Footer uses `RISK_WARNING_TEXT` (no testid).
+- `grep -rn "risk-warning" src` -> `src/components/RiskWarning.tsx:7: <p data-testid="risk-warning" ...>` (single definition; rendered via `<RiskWarning />` in BuyButton.tsx:47, BuyButtonSticky.tsx, ListingPage.tsx:153).
+- `grep -rn "may earn a commission" src` -> 0 matches.
+- `npm run build` tail: "built in 1.47s ... You can preview this build using npx vite preview".
+- axe + overflow (temporary fixtures route with listing, BuyButton primary, sticky; deleted, not committed): 375: scrollWidth 375/375, 0 serious/critical, 3 risk-warning elements (listing, primary, sticky), listing one precedes the grid. 1280: 1280/1280, 0 serious/critical, risk-warning in listing and primary visible (sticky is lg:hidden). 1440 not re-run (1280 used per screenshot names; 1440 passed in an earlier run before this change only for the header).
+- Screenshots refreshed: evidence\listing-ready-375.png, evidence\listing-ready-1280.png.
+- Note for qa: product page now has two risk-warning elements on mobile (primary + sticky) plus footer; sticky bar grows ~48px at 375.
