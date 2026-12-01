@@ -121,7 +121,7 @@ class EaForm
     }
 
     /** @return array<int, CheckboxList> */
-    private static function categoryFields(): array
+    public static function categoryFields(): array
     {
         $top = EaCategory::with(['children' => fn ($q) => $q->where('is_active', true)->orderBy('sort_order')])
             ->whereNull('parent_id')->where('is_active', true)->orderBy('sort_order')->get();
