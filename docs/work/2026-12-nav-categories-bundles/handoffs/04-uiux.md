@@ -77,3 +77,17 @@ Commit: 2b0d411 (ea-store-frontend, feature/2026-12-nav-categories-bundles-ux).
 - axe + overflow (temporary fixtures route with listing, BuyButton primary, sticky; deleted, not committed): 375: scrollWidth 375/375, 0 serious/critical, 3 risk-warning elements (listing, primary, sticky), listing one precedes the grid. 1280: 1280/1280, 0 serious/critical, risk-warning in listing and primary visible (sticky is lg:hidden). 1440 not re-run (1280 used per screenshot names; 1440 passed in an earlier run before this change only for the header).
 - Screenshots refreshed: evidence\listing-ready-375.png, evidence\listing-ready-1280.png.
 - Note for qa: product page now has two risk-warning elements on mobile (primary + sticky) plus footer; sticky bar grows ~48px at 375.
+
+## Follow-up: toolbar slot (NCB-P1-06)
+Commit: 343b05e on feature/2026-12-nav-categories-bundles-frontend (ea-store-frontend). Files: `ListingPage.tsx` (optional `toolbar?: ReactNode`, rendered between intro and body; the risk warning stays directly above the grid), `ListingView.tsx` (pass-through of `toolbar`, needed because /tools renders ListingPage via ListingView), `routes/tools.tsx` (form + count moved into `toolbar`; logic, params, loader untouched; only layout classes changed: card container, grid 1/2/6 cols, `w-full min-w-0` fields with focus ring). api.ts, loaders and other routes untouched.
+
+Order check (element top in px, 1440): breadcrumb 158, H1 194, intro 246, filter bar 318, risk warning 460, grid 492 -> correct at all 6 widths (320: 97/133/181/301/723/787).
+Overflow (scrollWidth - innerWidth): 0 at 320, 375, 768, 1024, 1280, 1440.
+Labels: all filter inputs/selects have aria-label (0 unlabeled). Placeholder-only search keeps its aria-label; no visible labels added (selects show their "All ..." value).
+Filters: selecting Platform=MT5 -> URL `/tools?platform=MT5`, count "7 products" (14 seeded, alternating MT4/MT5).
+axe serious/critical: 0 at 375 and 1440, 0 console errors at all widths. Note: with seed products lacking a checkout id, the card "buy-unavailable" state fails color-contrast (2.27, opacity-50 text, ProductCard, not this change); seed was given a checkout_product_id for the final run. Real products without a buy_url would show that state: flag for ProductCard follow-up.
+`npm run build` tail: `built in 1.19s ... nitro Generated .output/nitro.json` (success)
+`npx tsc --noEmit | grep -c "error TS"` -> 9 (unchanged)
+`npm run lint`: still reports prettier CRLF errors in the touched files (pre-existing style, e.g. ListingView line 35); not fixed.
+Screenshots: evidence\p1-06-tools-375.png, evidence\p1-06-tools-1440.png
+Data: ea-store (branch untouched) via `php -S 127.0.0.1:9001` on a throwaway sqlite file, 14 products; servers stopped, file deleted, MySQL untouched. Test scripts lived in the session scratchpad (playwright-core + axe-core installed there only).
