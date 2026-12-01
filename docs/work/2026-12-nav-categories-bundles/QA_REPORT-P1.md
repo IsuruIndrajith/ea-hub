@@ -263,3 +263,128 @@ Servers 3101, 8101, 9101 stopped (0 listeners, `qa-p1r1-cleanup.txt`). No MariaD
 
 ### Tests to re-run after the BUG-6 fix
 Store-down timing matrix (`qa-p1r1-bug6-store-down.txt` paths, incl. `/`, `/cart`, `/nope`), AC20 `listing` specs, X9 and `header.spec` (root loader/QueryClient changed), vitest/tsc/build/lint, ENV-3.
+
+## Re-run 2 (fix cycle 2) - 2026-12-01
+
+Author: qa (independent). Evidence prefix `evidence\qa-p1r2-*`. Fresh throwaway sqlite stacks (store 9101, hub 8101, web 3101), production build of the frontend with `VITE_API_URL=http://127.0.0.1:9101`, so the same build was used store DOWN and store UP.
+
+### Re-run verdict: PASS (BUG-6 fixed; no regression found)
+
+### Code under test
+| Repo | Branch @ commit |
+|---|---|
+| ea-store-frontend | `feature/2026-12-nav-categories-bundles-frontend` @ 2e8a880 (`src/router.tsx` `shouldRetry` false during SSR, `src/test/retry.test.ts`) |
+| ea-store | `...-backend` @ 3082581 (unchanged) |
+| ea-hub worktree `ea-hub-backend` | @ 6588af3 (unchanged) |
+| QA specs | ea-store-frontend `feature/2026-12-nav-categories-bundles-qa` rebased onto 2e8a880: d1e2b84, 339983b, **0916f59** (new `tests/e2e/p1/rerun2.spec.ts`). Not pushed |
+
+### Result per requested item
+| # | Item | Result | Evidence |
+|---|---|---|---|
+| 1 | BUG-6 store DOWN, 16 paths, parallel + 2 sequential passes | **PASS** | `qa-p1r2-bug6-store-down.txt` (0 listeners on 9101). Parallel pass: slowest `/account` 200 0.0135 s, `/tools` 500 0.0134 s; unknown paths `/nope` 404 0.011 s, `/zzz/yyy` 404 0.007 s, `/wp-login.php` 404 0.006 s, `/forex-ea/mt5/x` 404 0.009 s, `/category/foo` 404 0.012 s. Sequential passes 1 and 2: all 0.002-0.011 s. Status codes identical to re-run 1 for all 16 paths (`/`, `/cart`, `/setting-reviews`, `/tools`, `/forex-ea/mt5`, `/pairs/xauusd`, `/product/nope`, `/blog/foo` 500; `/nope`, `/zzz/yyy`, `/wp-login.php`, `/forex-ea/mt5/x`, `/category/foo` 404; `/account` 200; `/robots.txt` 200; `/sitemap.xml` 503). A first cold parallel pass (output garbled by a shell path-conversion issue, not kept) showed 0.16-0.42 s. Before: 7.0-7.1 s (re-run 1), 10.8 s (run 1) |
+| 2 | Store UP against the real throwaway ea-store | **PASS** | `qa-p1r2-store-up.txt`: `/` 200 (1.15 s), `/tools` 200, `/tools?platform=MT5` 200, `/forex-ea/mt5` 200 (24 distinct seeded products SSR'd), `/forex-ea/mt4` 200 (0 MT5 names, filter works), `/pairs/xauusd` 200 (24 distinct), `/product/qa-baseline-mt5-01` 200 (title "QA Baseline MT5 01 v1.0 - Top10EA"), `/cart` 200, `/sitemap.xml` 200; `/nope`, `/zzz/yyy`, `/wp-login.php`, `/category/foo`, `/forex-ea/mt5/x`, `/product/nope` 404. 500 sequential GETs (100 each on `/`, `/tools`, `/forex-ea/mt5`, `/pairs/xauusd`, product): 0 non-200 (`qa-p1r2-soak.txt`; max 3.01 s once on `/`, others <= 2.05 s) |
+| 3 | Browser still retries transient failures | **PASS** | `rerun2.spec.ts`, `qa-p1r2-retry.txt`: API 503 once on a client-side navigation to `/tools` -> grid renders, no error state, 2 API hits. API 503 always -> error state after 11.3 s with 12 API hits (retries happen; at least 4 expected). 2 passed |
+| 4 | AC20 SSR store-down part | **PASS** | item 1; client states (`listing` AC20 skeleton/error/Try again, AC20a empty) passed again |
+| 5a | Golden path | **PASS** | run stepwise on a freshly reset stack (`qa-p1r2-golden-path.txt`): G0 login, G1+G2 create + tick MT5/XAUUSD, G3 publish (API `ea_categories ["forex-ea-mt5"]`, `currency_pairs ["xauusd"]`), G5 listing, S0/S4 store login + ticks, S6 editor adds MT4 + short description (API `["forex-ea-mt4","forex-ea-mt5"]`), S6b no-change save, G7 hub untick + republish (categories kept by lock, pairs `[]`), S8 locked indicator and MT4+MT5 still ticked, S9 release `ea_categories`, hub republish -> categories `[]`, AC18, S10 thumbnail upload (passed on retry, see flakes), G10 unpublish -> API detail 404, web product 404, sitemap 0 hits, `/tools` 0 hits, G5 with expected `[0,0,0]`: DOM mt5=0 xauusd=0 mt4=0 |
+| 5b | Suites | **PASS** | vitest `Test Files 3 passed, Tests 19 passed`; build ok; tsc 9 errors, same 4 files as main (`qa-p1r2-fe-vitest-tsc.txt`); eslint rule categories `prettier/prettier` and `react-refresh/only-export-components` (warnings: 9 vs 7 on main, the +2 are `ListingView.tsx` from earlier P1 work, not the fix) - no new category (`qa-p1r2-lint.txt`); store `Tests: 93 passed (424 assertions)`, pint passed; hub `Tests: 1 skipped, 64 passed (243 assertions)`, pint passed |
+| 5c | Header, listing, AC27, BUG-8, axe | **PASS** | header 10 passed (`qa-p1r2-pw-all.txt`); `listing` AC19, AC20a, AC20, AC23, AC18, N8, 375 passed (`qa-p1r2-pw-rest.txt`); `rerun1` BUG-8 @320/375/1440 and AC27 related @375/1440 passed; `trust-stability` AC27 @375/@1440, X5 passed; axe 14 of 16 pass, the 2 failures are `/cart` `link-in-text-block` (pre-existing, unchanged) |
+| 5d | X9 20 reloads | **PASS with note** | 21 loads each: `/forex-ea/mt5` @375/@1440 and `/tools` @1440: 0 issues. `/` @375/@1440: only third-party `www.mql5.com` widget 404/ERR_ABORTED 21/21 (BUG-5, known), 0 first-party. `/tools` @375: first run had 1 first-party SSR 500 plus a client "operation was aborted due to timeout" (store request over the 2.5 s SSR cap while the single-threaded `php -S` store was busy); three re-runs of the same test: 0 issues each. See R1 |
+| 5e | ENV-3 real DBs untouched | **PASS** | `qa-p1r2-env3-before-info.txt` vs `-after-info.txt` identical (46 tables, rows and `update_time`); exact `COUNT(*)` of all 46 tables after = identical to the re-run 1 after-snapshot (`qa-p1r2-env3-after-counts.txt` vs `qa-p1r1-env3-after-counts.txt`). The "before" counts file of this run was invalid (CR in table names, kept as `*-INVALID.txt`), so the count baseline is the re-run 1 after-snapshot. Throwaway runs used sqlite env vars for every artisan command (`qa-p1r2-env-migrate-*.txt` show the sqlite path) |
+| 6 | AC1-AC27 | see table | below |
+
+### Status of all P1 acceptance criteria after re-run 2
+| AC | Status | Basis |
+|---|---|---|
+| AC1 | PASS | golden G1-G5 re-run |
+| AC2 | PASS | S6, S6b, G7, S8 re-run |
+| AC3 | PASS | G7 pairs cleared |
+| AC4 | PASS | S9 + hub republish: categories `[]`, text kept |
+| AC5-AC8 | PASS | `header.spec` 10 passed |
+| AC9 | PASS | header axe passed |
+| AC10 | PASS (carried) | hub unchanged, 64 passed |
+| AC11 | PASS (carried) | store/hub code unchanged, Pest 93/64 |
+| AC12 | PASS (carried) | migrations run clean on fresh sqlite |
+| AC13 | PASS (carried, not re-run live) | hub unchanged |
+| AC14 | PASS (limited, as before) | carried |
+| AC15 | PASS (limited, as before) | carried |
+| AC16 | PASS | seed script run twice (idempotent, 32 public products), golden republish keeps state |
+| AC17 | PASS | scalar filters and paging via listing specs |
+| AC18 | PASS | `listing` AC18, G10 |
+| AC19 | PASS | `listing` AC19 |
+| AC20 | **PASS** (was FAIL for SSR store-down) | items 1, 3, 4 |
+| AC21 | PASS (carried) | SEO output unchanged; X9, axe |
+| AC22 | PASS | sitemap contains/omits golden record; store down -> 503 in 0.003 s |
+| AC23 | PASS | `listing` AC23 |
+| AC24 | PASS (carried) | Pest 93 / 64 |
+| AC25 | PASS | 93 / 64+1 / 19 / build ok / tsc 9 identical / lint no new category / pint both |
+| AC26 | PASS (carried) | `listing` N8 |
+| AC27 | PASS | `trust-stability` AC27 and `rerun1` related products |
+
+### Bugs after re-run 2
+| ID | State |
+|---|---|
+| BUG-6 | **closed** (verified, item 1) |
+| BUG-1/2/3/4/7/8 | closed (re-run 1) |
+| BUG-5, BUG-10 | separate tickets, not counted. BUG-5 still seen on `/` (21/21) |
+| BUG-9 | not urgent, not counted |
+| BUG-11+ | none |
+
+### Observations and risks (not bugs)
+- R1 (minor, trade-off already noted by dev): SSR never retries now, so one store response over 2.5 s (SSR timeout) or a blip returns the 500 error page instead of recovering. Seen once in about 1,500 store-up page loads on a single-threaded dev PHP server; not reproducible in 3 reruns plus 500 sequential GETs. Worth watching on staging with a real PHP-FPM store.
+- `/`, `/cart`, `/setting-reviews` still return 500 (not 200) with the store down: main parity, unchanged, open question stays with PM.
+- Test-side flakes (not product): G1+G2 failed once while I ran Pest in parallel (timing on the Filament Delete button; passed on a clean run); S10 timed out once at login (`waitForURL`), passed on retry. An earlier all-in-one Playwright run in file order had order artefacts (S8, G5 after G10) because the golden specs are step-wise; I reset the throwaway DBs and re-ran stepwise (`qa-p1r2-golden-aborted-run-contention.txt` is the aborted attempt).
+
+### Not verified in re-run 2
+Live DeepSeek smoke test; real MySQL 8; AC14/AC15 JSON diffs vs main; old-store rollout order; hung (accept-but-never-answer) API timing; Lighthouse; a 4xx variant of BUG-3 (product decision: stays 200); store-down timing behind a real reverse proxy/PHP-FPM.
+
+### Cleanup (re-run 2)
+Servers stopped: web 3101 (node), hub 8101 (php), store 9101 (php); 0 listeners on 3101/8101/9101. Scratch removed: `_qa_p1r1`, `_qa_p1r2`, worktrees `_qa_wt_fe` and `_qa_wt_main` (`git worktree remove`, then dirs deleted); qa branch kept at 0916f59, unpushed. No MariaDB schemas created. App repos clean (`git status` empty in ea-store, ea-hub-backend, ea-store-frontend).
+
+## Re-check REV-01 (review fix cycle 1) - 2026-12-02
+
+Author: qa (independent). Evidence prefix `evidence\qa-p1rev1-*`. Fresh throwaway stack: real ea-store 3082581 on sqlite (port 9101, migrated by the app's own migrations, 43 products seeded via tinker, all category heading/meta_title null), production build of ea-store-frontend 762dbe7 with `VITE_API_URL=http://127.0.0.1:9101` on 3101. A second build of 2e8a880 on 3102 against the same store was used only for text comparison. Hub not needed (not started).
+
+### Re-check verdict: PASS (REV-01, REV-08, REV-09, REV-10 all fixed; no regression; no new bug)
+
+### Code under test
+| Repo | Branch @ commit |
+|---|---|
+| ea-store-frontend | `feature/2026-12-nav-categories-bundles-frontend` @ 762dbe7 (no edits) |
+| ea-store | @ 3082581 (no edits), ea-hub-backend @ 6588af3 (no edits) |
+| QA specs | ea-store-frontend `feature/2026-12-nav-categories-bundles-qa` rebased onto 762dbe7: 5e7ca88, 7613de9, f552b5c, new **ced1498** (`tests/e2e/p1/rev1.spec.ts`). Not pushed |
+
+### Result per item
+| # | Item | Result | Evidence |
+|---|---|---|---|
+| 1a | REV-01 SSR title / h1 / description / fallback intro on the real store, seed headings null | **PASS** | `qa-p1rev1-ssr-real-store.txt` (section B). `/forex-ea/mt4` "Forex EA - Meta Trader 4 — Top10EA", `/low-drawdown-ea/mt4` "Low Drawdown EA - Meta Trader 4 — Top10EA", `/forex-ea/mt5` "Forex EA - Meta Trader 5 — Top10EA", `/low-drawdown-ea/mt5` "Low Drawdown EA - Meta Trader 5 — Top10EA": 4 distinct titles; h1 equals the heading (one h1 per page); description and fallback intro are both "Browse the published {heading} reviewed on Top10EA." Before the fix (2e8a880, same store) `/forex-ea/mt4` was "Meta Trader 4 — Top10EA" (`qa-p1rev1-rev09-baseline-titles.txt`) |
+| 1b | Top-level leaf keeps its name | **PASS** | `/myfxbook-ea` "Myfxbook EA — Top10EA", h1 "Myfxbook EA"; `/live-signal-ea` "Live Signal EA" |
+| 1c | Explicit heading / meta_title / intro win | **PASS** | `qa-p1rev1-ssr-real-store.txt` section A, `qa-p1rev1-ssr-explicit.txt`: `low-drawdown-ea-mt4` heading "Safer MT4 Low Drawdown Robots", meta_title "Custom Meta Title QA", intro "Custom intro QA." -> h1, title "Custom Meta Title QA — Top10EA", description and intro use them. `forex-ea-mt5` with heading only -> title and h1 "Explicit MT5 Heading", fallback intro built from that heading. Untouched `/forex-ea/mt4` still "Forex EA - Meta Trader 4" |
+| 1d | Pages list the right products | **PASS** | SSR card counts vs API `meta.total`: mt4 3/3, low-drawdown mt4 2/2, mt5 24 on page 1 of 31 (23 "QA REV1" names + "QA Baseline MT5 01"), low-drawdown mt5 4/4, myfxbook 2/2, pairs/xauusd 24 (page cap), live-signal 0. AC19 spec (24 cards, page 2 = total - 24) passed |
+| 1e | New spec `rev1.spec.ts` | **PASS** | 6 passed (`qa-p1rev1-pw-rev1.txt`): exact distinct titles/h1/intro, risk-warning testid count equals text count on 5 paths, axe x4 |
+| 2 | REV-08 /tools intro and fallback intro unchanged vs 2e8a880 | **PASS** | `qa-p1rev1-rev08-intro-compare.txt`: `/tools`, `/myfxbook-ea`, `/live-signal-ea`, `/pairs/xauusd` title, h1, intro and description identical between 762dbe7 (3101) and 2e8a880 (3102). `/tools` intro "Browse every published Expert Advisor and trading tool reviewed on Top10EA. Filter by platform, category or currency pair." |
+| 3 | REV-09 every risk warning has `data-testid="risk-warning"`, footer included | **PASS** | `qa-p1rev1-rev09-rev10.txt`: on 762dbe7 risk text count equals testid count on `/` 2/2, `/tools` 2/2, `/forex-ea/mt5` 2/2, `/nope` 1/1, `/cart` 1/1; on 2e8a880 the footer had none (2/1, 2/1, 2/1, 1/0, 1/0). AC27 @375 and @1440 passed |
+| 4 | REV-10 DESIGN_SYSTEM.md quote equals RISK_WARNING_TEXT | **PASS** | same file: `grep -F` of the exact `RISK_WARNING_TEXT` sentence in `docs/DESIGN_SYSTEM.md` = 1 match; the old wrong sentence = 0 |
+| 5a | vitest / build / tsc / lint | **PASS** | vitest `Test Files 4 passed, Tests 22 passed`; build exit 0; tsc 9 errors in the same 4 files as baseline (`qa-p1rev1-fe-vitest-tsc.txt`); eslint rule categories on 762dbe7 and 2e8a880 are the same two, `prettier/prettier` and `react-refresh/only-export-components`, warnings 9 = 9; error totals differ only by CRLF checkout noise (`qa-p1rev1-lint.txt`) |
+| 5b | Playwright header + listing + trust (+X5, +axe pages) | **PASS** | `qa-p1rev1-pw-specs.txt`: 34 passed, 2 failed. Both failures are `axe /cart @375` and `@1440` `link-in-text-block`, the pre-existing /cart finding from re-run 2 (not in the 762dbe7 diff). Header 10/10, listing 7/7 (AC19, AC20a, AC20, AC23, AC18, N8, 375), AC27 x2, X5 |
+| 5c | BUG-6 store down, 5 paths | **PASS** | `qa-p1rev1-bug6-store-down.txt` (0 listeners on 9101): cold parallel 0.009-0.031 s, warm parallel 0.006-0.017 s, sequential 0.005-0.007 s; status codes same as re-run 2 (`/`, `/forex-ea/mt4`, `/tools`, `/cart` 500; `/nope` 404) |
+| 5d | axe `/forex-ea/mt4` and `/tools` at 375 and 1440 | **PASS** | `qa-p1rev1-pw-rev1.txt`: all four `[none]` (0 violations of any impact) |
+| 5e | ENV-3 real DBs untouched | **PASS** | `qa-p1rev1-env3-result.txt`: information_schema rows and update_time, and exact COUNT(*) of all 46 tables, identical to the re-run 2 snapshot. Queries were read-only (PDO); no artisan command touched the real DBs |
+
+### Test-data notes (not app bugs)
+- The first spec pass on a thin seed gave 3 failures that were all data: AC20a needs `/low-drawdown-ea/mt4` empty (I detached its 2 products for that spec, after capturing item 1), X5 axe landed on the 404 page because `qa-baseline-mt5-01` was missing, and AC9 axe open-menu `color-contrast` hit `buy-unavailable` because seeded products had no `checkout_product_id`. After fixing the data all pass. The AC9 contrast result was identical on 2e8a880.
+- `/forex-ea` (group with children) returns 404 on 762dbe7: the group is breadcrumb text only by design. Not changed by this fix.
+- The dev's `evidence\rev1-titles.txt` used a stub API. This re-check used the real ea-store, so REV-01 is now verified end to end.
+
+### Bugs
+| ID | State |
+|---|---|
+| BUG-1..4, 6..8 | closed |
+| REV-01, 08, 09, 10 | **closed** (verified, items 1-4) |
+| BUG-5, BUG-10 | separate tickets, not counted. BUG-9 deferred |
+| BUG-11+ | none |
+
+### Overall P1 verdict after re-check: PASS
+AC1-AC27 all PASS. AC21 is now clean: the duplicate-title observation is gone, the four sub-category pages have distinct titles. The review verdict was REQUEST CHANGES only for REV-01, now fixed and verified.
+
+Not tested: live DeepSeek, real MySQL app flow, hub (unchanged), Lighthouse, X9 20-reload (not requested, unchanged since re-run 2), store-down behind real PHP-FPM.
+Servers started and stopped: node web 3101 and 3102, php store 9101 (0 listeners on 3101/3102/9101/8101 at end). Scratch removed: `_qa_p1rev1`, worktrees `_qa_wt_fe` and `_qa_wt_base` (`git worktree remove`), temporary node_modules junctions. App repos clean (`git status` empty in ea-store, ea-store-frontend, ea-hub-backend).

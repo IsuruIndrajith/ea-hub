@@ -3,7 +3,7 @@
 Request: Header nav + EA categories/currency pairs with filtered pages (P1),
 Memberships and EA Bundles (P2), Blog/Contact/About (P3). All three apps.
 Pipeline: A (feature) with E (content pipeline golden path) for P1 and P2.
-Current step: P1 qa re-run 1 = FAIL (BUG-6 only). Waiting on user answers (BUG-6 target, BUG-3 200 vs 422, BUG-5/9/10) before fix cycle 2.
+Current step: P1 GATE 3 APPROVED (integration branches only). User merges locally and runs a manual test from the integration branches; FU-06 instruction-file edits by the user before P2.
 
 ## Repos and branches
 | Repo | Branch | Head | Content |
@@ -12,7 +12,8 @@ Current step: P1 qa re-run 1 = FAIL (BUG-6 only). Waiting on user answers (BUG-6
 | ea-hub (worktree ..\ea-hub-backend) | feature/2026-12-nav-categories-bundles-backend | 6588af3 | P1-04, P1-05 |
 | ea-store | feature/2026-12-nav-categories-bundles-backend | 3082581 | P1-01, P1-02, P1-03 |
 | ea-store-frontend | feature/2026-12-nav-categories-bundles-ux | 2b0d411 | P1-06 (+fix 1) |
-| ea-store-frontend | feature/2026-12-nav-categories-bundles-frontend | 62f7ae9 | P1-06 + P1-07 + P1-08 + toolbar slot |
+| ea-store-frontend | feature/2026-12-nav-categories-bundles-frontend | 762dbe7 | P1-06 + P1-07 + P1-08 + toolbar slot + fixes (BUG-6/2/7/8, REV-01/08/09/10) |
+| ea-store-frontend | feature/2026-12-nav-categories-bundles-qa | ced1498 | qa Playwright specs only, not part of the P1 merge, not pushed |
 Integration branches `feature/2026-12-nav-categories-bundles` exist in all three repos (= main), not yet merged into.
 ea-hub-backend worktree: vendor is a real composer install (junction removed), .env copied (points to real DB: never migrate it).
 
@@ -20,7 +21,7 @@ ea-hub-backend worktree: vendor is a real composer install (junction removed), .
 - GATE 1: APPROVED 2026-12-01 (Q1-Q18).
 - GATE 2: APPROVED 2026-12-01 (sync locks plan; Option A; set_review_data out -> FU-02; /tools + 301; disclosure removed; CLAUDE.md updated by user).
 - Test plan P1: pending user approval.
-- GATE 3 P1: pending.
+- GATE 3 P1: APPROVED 2026-12-02 into integration branches only (not main). Answers: REV-07/FU-16 ok as-is; FU-24 500 ok as-is; R1/FU-13 accepted for now; hung-store scope ok for now; FU-06 remove disclosure from ea-store + ea-store-frontend CLAUDE.md, docs/WORKFLOW.md and .claude/agents in all 3 repos before P2; /docs gitignore intended.
 
 ## Tickets P1
 | Ticket | State | Orchestrator verification |
@@ -35,12 +36,19 @@ ea-hub-backend worktree: vendor is a real composer install (junction removed), .
 | P1-FIX1 backend BUG-3/1/4 | done 3082581 (handoff 11) | php artisan test 93 passed, pint passed (re-run) |
 | P1-FIX1 frontend BUG-6/2/7 | done e4bb189 (handoff 12) | vitest 17 passed, tsc 9 (baseline) (re-run); leftover node servers 3198/3199/9998 stopped |
 | P1-FIX1 uiux BUG-8 | done 62f7ae9 (handoff 13) | screenshot fix1-bug8-375.png checked: footer visible |
+| P1-FIX2 frontend BUG-6 | done 2e8a880 (handoff 15) | diff read (shouldRetry false in SSR, +2 tests); fix2-bug6-store-down.txt all paths <= 0.51 s; store-up check used a stub API -> qa to verify on real throwaway store |
+| P1-FIX2 qa re-run 2 | PASS (handoff 16) | checked qa-p1r2-bug6-store-down.txt (all <0.02 s), store-up on real throwaway store 200 with data, ENV-3 counts identical to r1 before (my diff), suites store 93 / hub 64+1 skip / vitest 19. Note: golden log has 2 red steps: S10 login timeout (passed in pw-all:20), final G5 asserted default [1,1,0] but received [0,0,0] = correct post-unpublish state (test-side) |
+| P1 review | REQUEST CHANGES (handoff 17): REV-01 major ($.tsx heading ignores parent fallback, verified vs spec line 115); REV-02..14 minor/nit | read handoff; confirmed $.tsx:41/60 at 2e8a880 |
+| P1-REV1 frontend REV-01/08/09/10 | done 762dbe7 (handoff 18) | diff read (categoryHeading in seo.ts, 7 files +37/-9); rev1-titles.txt distinct titles (stub API); ports free |
+| P1-REV1 qa re-check | PASS (handoff 19) | checked qa-p1rev1-ssr-seed-null.txt (4 distinct titles/h1 on real throwaway store), ENV-3 identical, vitest 22, PW 34 pass + 2 known /cart axe |
+| P1-REV1 reviewer re-check | APPROVE (handoff 20) | read handoff; diff stat matches 762dbe7; new REV-15 nit only |
+| P1 pm sign-off | SIGN-OFF with deploy notes (handoff 21); FU-06, FU-08..FU-25 in TICKETS.md | read handoff |
 | P1-FIX1 qa re-run | FAIL: BUG-6 not fixed; AC27, BUG-1/2/3/4/7/8 PASS, golden path PASS (handoff 14) | checked qa-p1r1-bug6-store-down.txt (/nope 404 7.09 s vs main 0.004 s; / /cart 500 7 s = main parity), qa-p1r1-bug1-max100.txt; ports 9101/8101/3101 free; qa branch 2c86290 on 62f7ae9 |
 
 ## Acceptance criteria
-P1-AC1..27, P2-AC1..13, P3-AC1..8 in 01-spec.md rev 2. None ticked yet (qa pending).
+P1-AC1..27, P2-AC1..13, P3-AC1..8 in 01-spec.md rev 2. P1-AC1..27 PASS per QA_REPORT-P1.md re-run 2 (AC10-15, 21, 24, 26 carried from first run; AC14/15 with limits). P2/P3 not started.
 
-## Fix cycles: 1 (P1-06 RiskWarning, closed). P1 QA failure cycle: 1 of 3 closed with BUG-6 still open; cycle 2 of 3 pending user answers.
+## Fix cycles: 1 (P1-06 RiskWarning, closed). P1 QA failure cycle: 1 of 3 closed with BUG-6 still open; cycle 2 of 3 closed PASS 2026-12-02.
 ACs: AC1-AC26 PASS per QA_REPORT-P1.md (AC14/AC15 with limits); AC27 FAIL (BUG-7).
 Out of fix cycle pending user: BUG-5 (mql5 widget, pre-existing), BUG-9 (store admin brand, pre-existing), BUG-10 (two-editor lost update, pre-existing).
 
@@ -59,3 +67,10 @@ Out of fix cycle pending user: BUG-5 (mql5 widget, pre-existing), BUG-9 (store a
 
 ## QA gate answers (user, 2026-12-01)
 Test plan P1 APPROVED. OQ-1 throwaway MySQL DBs allowed (create/drop new schemas only). OQ-2 Playwright specs may be committed on ea-store-frontend `feature/2026-12-nav-categories-bundles-qa`. OQ-3 baseline "no new errors vs main" accepted. OQ-4 AC2 corrected in spec (unlocked pairs follow ea-hub). OQ-5 group product_count distinct accepted. pm defaults N1 (rel=sponsored kept), N4 (price optional), N5 (published = ProductPage status published), N6 (real Contact/About before P3 merge) accepted. User edits docs/WORKFLOW.md line 109 themselves.
+
+## Fix cycle 2 answers (user, 2026-12-01)
+Q1 BUG-6 target: under 3 s on every page with the store down (option B). Q2 BUG-3: keep 200 + ignore array params. Q3 BUG-9: not urgent, no fix now. BUG-5 and BUG-10: separate tickets (FU, outside P1).
+
+## Notes 2026-12-02
+- ea-hub .gitignore commit b08b542 (user) ignores /docs: handoffs 14-21 and new evidence exist on disk only; tracked docs (STATUS, QA_REPORT, TICKETS) still show as modified.
+- Review fix cycle 1 of 3 (REV-01) closed PASS.
