@@ -1,0 +1,6 @@
+X9 /@375 (21 loads, settle 2.5s before each reload): {"pageerror":0,"consoleErr":0,"consoleWarn":0,"http4xx1p":0,"http4xx3p":"404 www.mql5.com","failed1p":0,"failed3p":21,"hydr":0,"consoleErr3p":21}
+X9 /tools@375 (21 loads, settle 2.5s before each reload): {"pageerror":0,"consoleErr":0,"consoleWarn":0,"http4xx1p":0,"http4xx3p":"","failed1p":0,"failed3p":0,"hydr":0}
+X9 /forex-ea/mt5@375 (21 loads, settle 2.5s before each reload): {"pageerror":0,"consoleErr":0,"consoleWarn":0,"http4xx1p":0,"http4xx3p":"","failed1p":0,"failed3p":0,"hydr":0}
+X9 /@1440 (21 loads, settle 2.5s before each reload): {"pageerror":0,"consoleErr":0,"consoleWarn":0,"http4xx1p":0,"http4xx3p":"404 www.mql5.com","failed1p":0,"failed3p":21,"hydr":0,"consoleErr3p":21}
+X9 /tools@1440 (21 loads, settle 2.5s before each reload): {"pageerror":0,"consoleErr":0,"consoleWarn":0,"http4xx1p":0,"http4xx3p":"","failed1p":0,"failed3p":0,"hydr":0}
+X9 /forex-ea/mt5@1440 (21 loads, settle 2.5s before each reload): {"pageerror":0,"consoleErr":0,"consoleWarn":0,"http4xx1p":0,"http4xx3p":"","failed1p":0,"failed3p":0,"hydr":0}

@@ -1,0 +1,67 @@
+
+Running 64 tests using 1 worker
+
+  ✓   1 tests\e2e\p1\golden-hub.spec.ts:15:1 › G0 hub login: logged-out redirect, wrong password, valid (28.8s)
+EA URL http://127.0.0.1:8101/admin/eas/1
+CHECKED ["Meta Trader 5","XAUUSD"]
+  ✓   2 tests\e2e\p1\golden-hub.spec.ts:25:1 › G1+G2 create QA Test EA 001, tick MT5 + XAUUSD, reload (25.0s)
+  ✓   3 tests\e2e\p1\golden-hub.spec.ts:67:1 › G3 publish product page to store (hub -> store sync) (12.6s)
+  ✓   4 tests\e2e\p1\golden-hub.spec.ts:75:1 › G7 hub: untick MT5 + XAUUSD, save, re-publish (28.3s)
+  ✓   5 tests\e2e\p1\golden-hub.spec.ts:92:1 › G10 hub: re-publish with List as active OFF (unpublish) (10.0s)
+  ✓   6 tests\e2e\p1\golden-hub.spec.ts:99:1 › G9 hub re-publish only (10.3s)
+  ✓   7 tests\e2e\p1\golden-hub.spec.ts:106:1 › G10pre hub: tick MT5 + XAUUSD again and publish active (15.7s)
+  ✓   8 tests\e2e\p1\golden-store.spec.ts:27:1 › S0 store login: logged-out redirect, wrong password, valid editor (12.2s)
+  ✓   9 tests\e2e\p1\golden-store.spec.ts:36:1 › S4 (G4) editor sees MT5 + XAUUSD ticked, no Locked indicator (8.2s)
+INDICATOR: Locked (ea-hub will not overwrite): ea_categories, short_description
+  ✓  10 tests\e2e\p1\golden-store.spec.ts:46:1 › S6 (G6) editor ticks Meta Trader 4 + changes short description, saves (7.2s)
+  ✓  11 tests\e2e\p1\golden-store.spec.ts:60:1 › S6b save with NO change must not add locks (R2) (7.1s)
+  ✘  12 tests\e2e\p1\golden-store.spec.ts:67:1 › S8 locked indicator still shown after re-import (2.5m)
+  ✓  13 tests\e2e\p1\golden-store.spec.ts:77:1 › S9 (G9) release ea_categories only (8.7s)
+  ✓  14 tests\e2e\p1\golden-store.spec.ts:90:1 › S10 thumbnail upload in store persists and image URL is reachable (12.3s)
+  ✓  15 tests\e2e\p1\header.spec.ts:23:3 › desktop header 1440 › AC7 order, labels, hrefs, hidden items, no ? and no /shop (3.6s)
+FOCUS RING {"outline":"none 1px","shadow":"rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0.12 0.03 243) 0px 0px 0px 2px, oklch(0.83 0.18 160) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"}
+OBS menu expanded after keyboard navigation: true
+  ✓  16 tests\e2e\p1\header.spec.ts:45:3 › desktop header 1440 › AC5 keyboard: tab order, Enter/Space open, Esc closes and returns focus, Enter navigates (3.5s)
+  ✓  17 tests\e2e\p1\header.spec.ts:102:3 › desktop header 1440 › hover opens a dropdown with a real pointer (4.0s)
+  ✓  18 tests\e2e\p1\header.spec.ts:112:3 › desktop header 1440 › AC8 active state per page (9.5s)
+AXE home closed: violations=0 serious/critical=0 
+AXE home open: violations=0 serious/critical=0 
+SMALL TARGETS []
+  ✓  19 tests\e2e\p1\header.spec.ts:137:5 › desktop header 1440 › AC9 axe + target size, header closed and open, home (4.5s)
+AXE listing closed: violations=0 serious/critical=0 
+AXE listing open: violations=0 serious/critical=0 
+SMALL TARGETS []
+  ✓  20 tests\e2e\p1\header.spec.ts:137:5 › desktop header 1440 › AC9 axe + target size, header closed and open, listing (4.0s)
+X6 width=1024 headerHeight=110 overflow=0
+X6 width=1100 headerHeight=110 overflow=0
+X6 width=1280 headerHeight=110 overflow=0
+X6 width=1440 headerHeight=110 overflow=0
+X6 focus {"top":158,"headerBottom":110,"pos":"sticky"}
+  ✓  21 tests\e2e\p1\header.spec.ts:164:3 › desktop header 1440 › X6 header height, no overflow, sticky header does not hide focused element (10.4s)
+FOCUS OUTSIDE PANEL 0
+  ✓  22 tests\e2e\p1\header.spec.ts:195:3 › mobile header 375 › AC6 hamburger, expand Currency Pairs, tap XAUUSD, focus trap, Esc returns focus (5.1s)
+  ✓  23 tests\e2e\p1\header.spec.ts:222:3 › mobile header 375 › AC6 no horizontal overflow at 320..1440 on 4 pages, menu open (1.0m)
+AXE mobile closed none
+AXE mobile open (full page) none
+  ✓  24 tests\e2e\p1\header.spec.ts:239:3 › mobile header 375 › AC9 axe mobile header closed and open (5.4s)
+AC19 h1="Meta Trader 5" api total=27 page2 cards=3
+  ✓  25 tests\e2e\p1\listing.spec.ts:21:3 › listing pages › AC19 /forex-ea/mt5 structure, 24 cards, pagination, page 2 count (5.2s)
+G5 DOM card counts mt5=1 xauusd=1 mt4=1
+  ✘  26 tests\e2e\p1\listing.spec.ts:44:3 › listing pages › G5 golden EA on /forex-ea/mt5 and /pairs/xauusd, NOT on /forex-ea/mt4; also /tools (9.1s)
+  ✓  27 tests\e2e\p1\listing.spec.ts:67:3 › listing pages › AC20a empty leaf: message, link to /tools, noindex in SSR (5.9s)
+AC20 skeleton visible during slow API (client nav): true
+  ✓  28 tests\e2e\p1\listing.spec.ts:78:3 › listing pages › AC20 error state and skeleton on client navigation (store down / slow) (17.5s)
+AC23 order tops {"h1":194,"filters":318,"risk":460,"grid":492}
+AC23 after search url= http://127.0.0.1:3101/tools?platform=MT5&currency_pair=xauusd&q=EA+2 count= 0 products
+AC23 totals none=33 MT4=3 MT4+xauusd=0 MT5+xauusd+q=0; url=http://127.0.0.1:3101/tools?platform=MT5&currency_pair=xauusd&q=EA+2
+  ✓  29 tests\e2e\p1\listing.spec.ts:105:3 › listing pages › AC23 /tools filters change URL and result set server-side (19.4s)
+  ✓  30 tests\e2e\p1\listing.spec.ts:159:3 › listing pages › AC18 inactive product hidden everywhere (12.0s)
+N8 {"/pairs/XAUUSD":404,"/pairs/xauusd/":307,"/forex-ea/MT5":404,"/forex-ea/mt5/":307,"/product/does-not-exist":500}
+  ✘  31 tests\e2e\p1\listing.spec.ts:174:3 › listing pages › N8 case and trailing slash variants (4.9s)
+  ✓  32 tests\e2e\p1\listing.spec.ts:186:3 › listing 375 › listing and tools render at 375 without overflow, screenshots (29.4s)
+BUG8 @320 top-of-page bar {"display":"block","position":"sticky","bottom":700,"height":125} vh 700
+BUG8 @320 bottom state {"footerTop":419,"footerBottom":700,"vh":700,"scrollH":3473,"docW":320,"vw":320,"barVisible":true,"barTop":198,"barBottom":323,"overlapsFooter":false,"footerLinks":7,"coveredLinks":[],"riskInBar":true,"riskText":"Trading forex involves significant risk and may not be suita","riskClipped":false,"blankBelowFooter":0}
+  ✓  33 tests\e2e\p1\rerun1.spec.ts:8:3 › BUG-8 sticky bar vs footer @320 (6.0s)
+BUG8 @375 top-of-page bar {"display":"block","position":"sticky","bottom":700,"height":125} vh 700
+BUG8 @375 bottom state {"footerTop":435,"footerBottom":700,"vh":700,"scrollH":3732,"docW":375,"vw":375,"barVisible":true,"barTop":214,"barBottom":339,"overlapsFooter":false,"footerLinks":7,"coveredLinks":[],"riskInBar":true,"riskText":"Trading forex involves significant risk and may not be suita","riskClipped":false,"blankBelowFooter":0}
+  ✓  34 tests\e2e\p1\rerun1.spec.ts:8:3 › BUG-8 sticky bar vs footer @375 (5.0s)

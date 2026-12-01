@@ -1,0 +1,16 @@
+REV-09: SSR instances of risk text vs data-testid=risk-warning (762dbe7 = :3101, baseline 2e8a880 = :3102)
+3101 / riskText=2 testid=2
+3101 /tools riskText=2 testid=2
+3101 /forex-ea/mt5 riskText=2 testid=2
+3101 /nope riskText=1 testid=1
+3101 /cart riskText=1 testid=1
+3102 / riskText=2 testid=1
+3102 /tools riskText=2 testid=1
+3102 /forex-ea/mt5 riskText=2 testid=1
+3102 /nope riskText=1 testid=0
+3102 /cart riskText=1 testid=0
+
+REV-10: RISK_WARNING_TEXT vs DESIGN_SYSTEM.md
+TEXT=Trading forex involves significant risk and may not be suitable for everyone. Past performance does not guarantee future results.
+DESIGN_SYSTEM.md fixed-string matches: 1
+old wrong sentence matches: 0

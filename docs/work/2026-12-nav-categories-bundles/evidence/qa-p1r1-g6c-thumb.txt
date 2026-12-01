@@ -1,0 +1,9 @@
+== thumbnail upload in store
+id|thumbnail_url|locked_fields
+36|/images/eas/qa-test-ea-001-v10/yLRNFpm1ePOdKA6aB0EiD3sBo9XGuWMZr7nqO3Hd.png|["short_description","thumbnail_url"]
+thumbnail_url=http://127.0.0.1:9101/images/eas/qa-test-ea-001-v10/yLRNFpm1ePOdKA6aB0EiD3sBo9XGuWMZr7nqO3Hd.png
+thumbnail GET 200
+ea_categories ["forex-ea-mt5"] pairs ["xauusd"]
+web /forex-ea/mt5 200
+web /pairs/xauusd 200
+web /product/qa-test-ea-001-v10 200

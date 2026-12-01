@@ -1,0 +1,95 @@
+
+Running 16 tests using 1 worker
+
+AXE /@375: total=0 serious/critical=0 []
+  ✓   1 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe / @375 (9.6s)
+AXE /tools@375: total=0 serious/critical=0 []
+  ✓   2 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /tools @375 (6.0s)
+AXE /forex-ea/mt5@375: total=0 serious/critical=0 []
+  ✓   3 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /forex-ea/mt5 @375 (4.6s)
+AXE /pairs/xauusd@375: total=0 serious/critical=0 []
+  ✓   4 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /pairs/xauusd @375 (3.8s)
+AXE /low-drawdown-ea/mt4@375: total=0 serious/critical=0 []
+  ✓   5 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /low-drawdown-ea/mt4 @375 (3.5s)
+AXE /nope-404@375: total=0 serious/critical=0 []
+  ✓   6 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /nope-404 @375 (3.4s)
+AXE /product/qa-baseline-mt5-01@375: total=0 serious/critical=0 []
+  ✓   7 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /product/qa-baseline-mt5-01 @375 (5.3s)
+AXE /cart@375: total=1 serious/critical=1 [link-in-text-block:serious:1]
+  ✘   8 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /cart @375 (4.7s)
+AXE /@1440: total=0 serious/critical=0 []
+  ✓   9 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe / @1440 (8.0s)
+AXE /tools@1440: total=0 serious/critical=0 []
+  ✓  10 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /tools @1440 (4.8s)
+AXE /forex-ea/mt5@1440: total=0 serious/critical=0 []
+  ✓  11 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /forex-ea/mt5 @1440 (5.7s)
+AXE /pairs/xauusd@1440: total=0 serious/critical=0 []
+  ✓  12 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /pairs/xauusd @1440 (4.7s)
+AXE /low-drawdown-ea/mt4@1440: total=0 serious/critical=0 []
+  ✓  13 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /low-drawdown-ea/mt4 @1440 (3.5s)
+AXE /nope-404@1440: total=0 serious/critical=0 []
+  ✓  14 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /nope-404 @1440 (3.6s)
+AXE /product/qa-baseline-mt5-01@1440: total=0 serious/critical=0 []
+  ✓  15 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /product/qa-baseline-mt5-01 @1440 (4.5s)
+AXE /cart@1440: total=1 serious/critical=1 [link-in-text-block:serious:1]
+  ✘  16 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /cart @1440 (4.9s)
+
+
+  1) tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /cart @375 ───────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "link-in-text-block",
+    + ]
+
+      100 |         const bad = r.violations.filter((v) => ["serious", "critical"].includes(v.impact ?? ""));
+      101 |         console.log(`AXE ${path}@${vp.width}: total=${r.violations.length} serious/critical=${bad.length} [${r.violations.map((v) => `${v.id}:${v.impact}:${v.nodes.length}`).join(", ")}]`);
+    > 102 |         expect(bad.map((b) => b.id)).toEqual([]);
+          |                                      ^
+      103 |       });
+      104 |     }
+      105 |   }
+        at D:\EA_FOREX\Development\Top10EA.com\_qa_wt_fe\tests\e2e\p1\trust-stability.spec.ts:102:38
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\trust-stability-FE3-axe-full-pages-axe-cart-375\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\trust-stability-FE3-axe-full-pages-axe-cart-375\error-context.md
+
+  2) tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /cart @1440 ──────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "link-in-text-block",
+    + ]
+
+      100 |         const bad = r.violations.filter((v) => ["serious", "critical"].includes(v.impact ?? ""));
+      101 |         console.log(`AXE ${path}@${vp.width}: total=${r.violations.length} serious/critical=${bad.length} [${r.violations.map((v) => `${v.id}:${v.impact}:${v.nodes.length}`).join(", ")}]`);
+    > 102 |         expect(bad.map((b) => b.id)).toEqual([]);
+          |                                      ^
+      103 |       });
+      104 |     }
+      105 |   }
+        at D:\EA_FOREX\Development\Top10EA.com\_qa_wt_fe\tests\e2e\p1\trust-stability.spec.ts:102:38
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\trust-stability-FE3-axe-full-pages-axe-cart-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\trust-stability-FE3-axe-full-pages-axe-cart-1440\error-context.md
+
+  2 failed
+    tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /cart @375 ────────────────
+    tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /cart @1440 ───────────────
+  14 passed (1.4m)

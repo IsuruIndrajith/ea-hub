@@ -1,0 +1,6 @@
+  [32;1m✓[39;22m[90m [39m[90mnegative wrong password does not throw 500[39m[90m                                                                  [39m [90m0.08s[39m  
+
+  [90mTests:[39m    [33;1m1 skipped[39;22m[90m,[39m[39m [39m[32;1m64 passed[39;22m[90m (243 assertions)[39m
+  [90mDuration:[39m [39m38.52s[39m
+
+{"tool":"pint","result":"passed"}

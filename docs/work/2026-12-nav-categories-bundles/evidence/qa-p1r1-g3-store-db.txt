@@ -1,0 +1,5 @@
+== store product after hub publish
+id|slug|name|version|is_active|locked_fields|price_cents|sale_price_cents|checkout_product_id
+36|qa-test-ea-001-v10|QA Test EA 001|v1.0|1||4900|4900|1261
+== API detail
+{"slug":"qa-test-ea-001-v10","ea_categories":["forex-ea-mt5"],"currency_pairs":["xauusd"],"buy_url":"https://bestforextool.com/checkout/?add-to-cart=1261&utm_source=top10ea&utm_medium=product_page&utm_campaign=qa-test-ea-001-v10","images":[{"url":"http://127.0.0.1:9101/storage/1/GRmVCA1gUH8yvTob2iSlbY87kjdolLRjEPQW5ham.png","alt_text":"qa-gallery","caption":null,"section":"overview"}]}

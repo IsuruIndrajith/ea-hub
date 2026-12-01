@@ -1,0 +1,15 @@
+sync 100 ea_categories (accept)                            201 {"data":{"id":37,"slug":"qa-bug1-probe","name":"QA Bug1 Probe","thumbnail_url":null,"version":"v1","platform":
+sync 100 currency_pairs (accept)                           200 {"data":{"id":37,"slug":"qa-bug1-probe","name":"QA Bug1 Probe","thumbnail_url":null,"version":"v1","platform":
+sync 101 ea_categories (422)                               422 {"message":"The ea categories field must not have more than 100 items.","errors":{"ea_categories":["The ea cat
+sync 101 currency_pairs (422)                              422 {"message":"The currency pairs field must not have more than 100 items.","errors":{"currency_pairs":["The curr
+sync 5000 ea_categories (422)                              422 {"message":"The ea categories field must not have more than 100 items.","errors":{"ea_categories":["The ea cat
+taxonomy 100 ea_categories (accept)                        200 {"data":{"slug":"qa-bug1-probe","ea_categories":[],"currency_pairs":[]},"skipped_locked":[],"created_inactive"
+taxonomy 100 currency_pairs (accept)                       200 {"data":{"slug":"qa-bug1-probe","ea_categories":[],"currency_pairs":[]},"skipped_locked":[],"created_inactive"
+taxonomy 101 ea_categories (422)                           422 {"message":"The ea categories field must not have more than 100 items.","errors":{"ea_categories":["The ea cat
+taxonomy 101 currency_pairs (422)                          422 {"message":"The currency pairs field must not have more than 100 items.","errors":{"currency_pairs":["The curr
+taxonomy 101 both (422)                                    422 {"message":"The ea categories field must not have more than 100 items. (and 1 more error)","errors":{"ea_categ
+== nothing written for rejected calls:
+products qa-bug1-probe-*:|0
+categories over-*/huge-*:|0
+pairs over-*:|0
+bulk-c/bulk-p/bulk-t created:|400

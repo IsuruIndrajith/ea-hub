@@ -1,0 +1,33 @@
+AC27 /@375: risk-warning=1 visible=1 buy buttons (dom)=8
+AC27 /@375 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /@375: ["sponsored noopener noreferrer"]
+AC27 /tools@375: risk-warning=1 visible=1 buy buttons (dom)=24
+AC27 /tools@375 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /tools@375: ["sponsored noopener noreferrer"]
+AC27 /forex-ea/mt5@375: risk-warning=1 visible=1 buy buttons (dom)=24
+AC27 /forex-ea/mt5@375 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /forex-ea/mt5@375: ["sponsored noopener noreferrer"]
+AC27 /pairs/xauusd@375: risk-warning=1 visible=1 buy buttons (dom)=24
+AC27 /pairs/xauusd@375 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /pairs/xauusd@375: ["sponsored noopener noreferrer"]
+AC27 /product/qa-baseline-mt5-01@375: risk-warning=3 visible=3 buy buttons (dom)=7
+AC27 /product/qa-baseline-mt5-01@375 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /product/qa-baseline-mt5-01@375: ["sponsored noopener noreferrer"]
+  ✓  1 tests\e2e\p1\trust-stability.spec.ts:43:5 › AC27 risk warning near every Buy button, no affiliate disclosure › AC27 @375 (20.1s)
+AC27 /@1440: risk-warning=1 visible=1 buy buttons (dom)=8
+AC27 /@1440 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /@1440: ["sponsored noopener noreferrer"]
+AC27 /tools@1440: risk-warning=1 visible=1 buy buttons (dom)=24
+AC27 /tools@1440 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /tools@1440: ["sponsored noopener noreferrer"]
+AC27 /forex-ea/mt5@1440: risk-warning=1 visible=1 buy buttons (dom)=24
+AC27 /forex-ea/mt5@1440 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /forex-ea/mt5@1440: ["sponsored noopener noreferrer"]
+AC27 /pairs/xauusd@1440: risk-warning=1 visible=1 buy buttons (dom)=24
+AC27 /pairs/xauusd@1440 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /pairs/xauusd@1440: ["sponsored noopener noreferrer"]
+AC27 /product/qa-baseline-mt5-01@1440: risk-warning=3 visible=2 buy buttons (dom)=7
+AC27 /product/qa-baseline-mt5-01@1440 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /product/qa-baseline-mt5-01@1440: ["sponsored noopener noreferrer"]
+  ✓  2 tests\e2e\p1\trust-stability.spec.ts:43:5 › AC27 risk warning near every Buy button, no affiliate disclosure › AC27 @1440 (16.8s)
+  2 passed (38.5s)

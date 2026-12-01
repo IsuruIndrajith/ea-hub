@@ -1,0 +1,40 @@
+    - Array []
+    + Array [
+    +   "requestfailed: https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap net::ERR_INTERNET_DISCONNECTED",
+    +   "console.error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    +   "requestfailed: https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap net::ERR_INTERNET_DISCONNECTED",
+    +   "console.error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    +   "requestfailed: https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap net::ERR_INTERNET_DISCONNECTED",
+    +   "console.error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    +   "requestfailed: https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap net::ERR_INTERNET_DISCONNECTED",
+    +   "console.error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    +   "requestfailed: https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap net::ERR_INTERNET_DISCONNECTED",
+    +   "console.error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    +   "requestfailed: https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap net::ERR_NAME_NOT_RESOLVED",
+    +   "console.error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+    +   "requestfailed: https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap net::ERR_NETWORK_CHANGED",
+    +   "console.error: Failed to load resource: net::ERR_NETWORK_CHANGED",
+    + ]
+
+      33 |         }
+      34 |         console.log(`X9 ${path}@${vp.width}: 21 loads, issues=${bad.length} ${bad.slice(0, 3).join(" || ")}`);
+    > 35 |         expect(bad, bad.join("\n")).toEqual([]);
+         |                                     ^
+      36 |       });
+      37 |     }
+      38 |   }
+        at D:\EA_FOREX\Development\Top10EA.com\_qa_wt_fe\tests\e2e\p1\trust-stability.spec.ts:35:37
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\trust-stability-X9-20-relo-c42de-0-reloads-forex-ea-mt5-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\trust-stability-X9-20-relo-c42de-0-reloads-forex-ea-mt5-1440\error-context.md
+
+  6 failed
+    tests\e2e\p1\trust-stability.spec.ts:26:7 › X9 20 reloads, zero console/network errors › 20 reloads / @375 
+    tests\e2e\p1\trust-stability.spec.ts:26:7 › X9 20 reloads, zero console/network errors › 20 reloads /tools @375 
+    tests\e2e\p1\trust-stability.spec.ts:26:7 › X9 20 reloads, zero console/network errors › 20 reloads /forex-ea/mt5 @375 
+    tests\e2e\p1\trust-stability.spec.ts:26:7 › X9 20 reloads, zero console/network errors › 20 reloads / @1440 
+    tests\e2e\p1\trust-stability.spec.ts:26:7 › X9 20 reloads, zero console/network errors › 20 reloads /tools @1440 
+    tests\e2e\p1\trust-stability.spec.ts:26:7 › X9 20 reloads, zero console/network errors › 20 reloads /forex-ea/mt5 @1440 

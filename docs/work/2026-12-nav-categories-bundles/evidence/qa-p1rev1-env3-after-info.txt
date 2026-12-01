@@ -1,0 +1,46 @@
+ea_store	cache	6	2026-12-01 00:27:27
+ea_store	cache_locks	0	NULL
+ea_store	categories	5	NULL
+ea_store	category_product	16	2026-12-01 00:22:20
+ea_store	checkout_clicks	10	2026-12-01 00:02:14
+ea_store	failed_jobs	0	NULL
+ea_store	jobs	0	NULL
+ea_store	job_batches	0	NULL
+ea_store	licenses	0	NULL
+ea_store	migrations	16	2026-11-30 23:59:41
+ea_store	orders	6	NULL
+ea_store	order_items	0	NULL
+ea_store	password_reset_tokens	0	NULL
+ea_store	personal_access_tokens	5	NULL
+ea_store	products	15	2026-12-01 00:30:47
+ea_store	sessions	1	2026-12-01 00:27:54
+ea_store	set_reviews	1	NULL
+ea_store	users	4	NULL
+ea_hub	activity_log	14	2026-12-01 00:29:52
+ea_hub	cache	10	2026-12-01 00:30:48
+ea_hub	cache_locks	0	2026-12-01 00:30:48
+ea_hub	eas	11	2026-12-01 00:29:52
+ea_hub	ea_signals	13	2026-11-30 01:53:54
+ea_hub	failed_jobs	0	NULL
+ea_hub	generated_contents	9	2026-12-01 00:21:42
+ea_hub	images	0	NULL
+ea_hub	internal_links	0	NULL
+ea_hub	jobs	0	NULL
+ea_hub	job_batches	0	NULL
+ea_hub	media	55	2026-12-01 00:19:36
+ea_hub	migrations	21	2026-11-30 23:59:31
+ea_hub	model_has_permissions	0	NULL
+ea_hub	model_has_roles	2	NULL
+ea_hub	password_reset_tokens	0	NULL
+ea_hub	permissions	0	NULL
+ea_hub	product_pages	9	2026-12-01 00:21:42
+ea_hub	product_page_faqs	0	NULL
+ea_hub	prompt_templates	6	NULL
+ea_hub	roles	2	NULL
+ea_hub	role_has_permissions	0	NULL
+ea_hub	sessions	1	2026-12-01 00:30:57
+ea_hub	set_files	0	NULL
+ea_hub	set_parameters	0	NULL
+ea_hub	set_reviews	1	NULL
+ea_hub	set_review_faqs	0	NULL
+ea_hub	users	1	NULL

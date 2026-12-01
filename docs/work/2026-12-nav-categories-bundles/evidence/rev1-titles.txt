@@ -1,0 +1,6 @@
+Source: production build (.output, port 9912, VITE_API_URL=http://localhost:9000) against a STUB API on :9000 (node stub; seed-like categories, heading/meta_title null, products empty). Servers stopped afterwards.
+/forex-ea/mt4 | <title>Forex EA - Meta Trader 4 — Top10EA</title> | Forex EA - Meta Trader 4
+/low-drawdown-ea/mt4 | <title>Low Drawdown EA - Meta Trader 4 — Top10EA</title> | Low Drawdown EA - Meta Trader 4
+/forex-ea/mt5 | <title>Forex EA - Meta Trader 5 — Top10EA</title> | Forex EA - Meta Trader 5
+/low-drawdown-ea/mt5 | <title>Low Drawdown EA - Meta Trader 5 — Top10EA</title> | Low Drawdown EA - Meta Trader 5
+/myfxbook-ea | <title>MyFxBook EA — Top10EA</title> | MyFxBook EA

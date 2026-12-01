@@ -1,0 +1,5 @@
+== G6 store state after editor ticks MT4 + short description (hub gallery present)
+id|slug|locked_fields|short_description
+36|qa-test-ea-001-v10|["ea_categories","short_description"]|QA EDITOR TEXT
+{"description_md":null,"short_description":"QA EDITOR TEXT","faqs":[],"telegram_support_line":null,"images":[{"url":"http:\/\/127.0.0.1:8101\/storage\/1\/GRmVCA1gUH8yvTob2iSlbY87kjdolLRjEPQW5ham.png","alt_text":"qa-gallery","caption":null,"section":"overview"}]}
+API ea_categories ["forex-ea-mt4","forex-ea-mt5"] images 1 short QA EDITOR TEXT

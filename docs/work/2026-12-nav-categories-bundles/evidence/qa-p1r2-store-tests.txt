@@ -1,0 +1,5 @@
+
+  Tests:    93 passed (424 assertions)
+  Duration: 46.20s
+
+{"tool":"pint","result":"passed"}

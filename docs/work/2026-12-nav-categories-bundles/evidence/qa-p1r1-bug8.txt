@@ -1,0 +1,7 @@
+BUG8 @320 top-of-page bar {"display":"block","position":"sticky","bottom":700,"height":125} vh 700
+BUG8 @320 bottom state {"footerTop":419,"footerBottom":700,"vh":700,"scrollH":3473,"docW":320,"vw":320,"barVisible":true,"barTop":198,"barBottom":323,"overlapsFooter":false,"footerLinks":7,"coveredLinks":[],"riskInBar":true,"riskText":"Trading forex involves significant risk and may not be suita","riskClipped":false,"blankBelowFooter":0}
+BUG8 @375 top-of-page bar {"display":"block","position":"sticky","bottom":700,"height":125} vh 700
+BUG8 @375 bottom state {"footerTop":435,"footerBottom":700,"vh":700,"scrollH":3732,"docW":375,"vw":375,"barVisible":true,"barTop":214,"barBottom":339,"overlapsFooter":false,"footerLinks":7,"coveredLinks":[],"riskInBar":true,"riskText":"Trading forex involves significant risk and may not be suita","riskClipped":false,"blankBelowFooter":0}
+BUG8 @1440 top-of-page bar {"display":"none","position":"sticky","bottom":0,"height":0} vh 900
+BUG8 @1440 bottom state {"footerTop":751,"footerBottom":900,"vh":900,"scrollH":1790,"docW":1440,"vw":1440,"barVisible":false,"barTop":0,"barBottom":0,"overlapsFooter":false,"footerLinks":7,"coveredLinks":[],"riskInBar":true,"riskText":"Trading forex involves significant risk and may not be suita","riskClipped":false,"blankBelowFooter":0}
+  3 passed (19.2s)

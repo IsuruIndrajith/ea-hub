@@ -1,0 +1,14 @@
+== G10 after hub re-publish with List-as-active OFF
+id|is_active
+36|0
+api detail: 404
+list  has golden: 0
+list ?ea_category=forex-ea-mt5 has golden: 0
+list ?currency_pair=xauusd has golden: 0
+list ?q=QA%20Test has golden: 0
+list ?platform=MT5 has golden: 0
+web /product/qa-test-ea-001-v10 404
+web /tools contains golden: 0
+web /forex-ea/mt5 contains golden: 0
+web /pairs/xauusd contains golden: 0
+sitemap contains golden: 0

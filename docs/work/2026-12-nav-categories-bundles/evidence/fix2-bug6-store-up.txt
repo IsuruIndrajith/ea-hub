@@ -1,0 +1,6 @@
+== FIX2 store UP: NOTE ea-store backend DB is not migrated here (ea_categories missing), so a minimal node stub API on :9000 served the contract endpoints (ea-categories, currency-pairs, products, products/demo-ea). Build: VITE_API_URL=http://127.0.0.1:9000 npm run build; serve PORT=3101 node .output/server/index.mjs
+/ 200 0.176874s bytes=11431 has_Demo_EA=0 has_MT5_EAs=2
+/tools 200 0.017203s bytes=16447 has_Demo_EA=1 has_MT5_EAs=2
+/forex-ea/mt5 200 0.012662s bytes=16139 has_Demo_EA=1 has_MT5_EAs=3
+/product/demo-ea 200 0.033186s bytes=11610 has_Demo_EA=2 has_MT5_EAs=2
+/nope 404 0.007188s bytes=10625 has_Demo_EA=0 has_MT5_EAs=2

@@ -1,0 +1,46 @@
+ea_hub.activity_log 
+ea_hub.cache 
+ea_hub.cache_locks 
+ea_hub.eas 
+ea_hub.ea_signals 
+ea_hub.failed_jobs 
+ea_hub.generated_contents 
+ea_hub.images 
+ea_hub.internal_links 
+ea_hub.jobs 
+ea_hub.job_batches 
+ea_hub.media 
+ea_hub.migrations 
+ea_hub.model_has_permissions 
+ea_hub.model_has_roles 
+ea_hub.password_reset_tokens 
+ea_hub.permissions 
+ea_hub.product_pages 
+ea_hub.product_page_faqs 
+ea_hub.prompt_templates 
+ea_hub.roles 
+ea_hub.role_has_permissions 
+ea_hub.sessions 
+ea_hub.set_files 
+ea_hub.set_parameters 
+ea_hub.set_reviews 
+ea_hub.set_review_faqs 
+ea_hub.users 2
+ea_store.cache 
+ea_store.cache_locks 
+ea_store.categories 
+ea_store.category_product 
+ea_store.checkout_clicks 
+ea_store.failed_jobs 
+ea_store.jobs 
+ea_store.job_batches 
+ea_store.licenses 
+ea_store.migrations 
+ea_store.orders 
+ea_store.order_items 
+ea_store.password_reset_tokens 
+ea_store.personal_access_tokens 
+ea_store.products 
+ea_store.sessions 
+ea_store.set_reviews 
+ea_store.users 4

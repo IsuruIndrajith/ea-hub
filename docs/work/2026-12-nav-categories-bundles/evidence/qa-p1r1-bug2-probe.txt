@@ -1,0 +1,1 @@
+final url after two quick filter changes (API 2s slow): /tools?platform=MT5&currency_pair=xauusd | platform select = MT5 | pair select = xauusd

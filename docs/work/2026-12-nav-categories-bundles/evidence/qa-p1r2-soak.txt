@@ -1,0 +1,6 @@
+== store-up SSR soak (real throwaway store, php -S single-threaded), 100 sequential GETs per path: non-200 count, max time
+/ non200=0 max=3.010s n=100
+/tools non200=0 max=1.553s n=100
+/forex-ea/mt5 non200=0 max=1.890s n=100
+/pairs/xauusd non200=0 max=1.057s n=100
+/product/qa-baseline-mt5-01 non200=0 max=2.047s n=100

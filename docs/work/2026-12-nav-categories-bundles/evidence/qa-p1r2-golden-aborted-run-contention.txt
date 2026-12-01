@@ -1,0 +1,38 @@
+=== golden-hub :: G0
+  ✓  1 tests\e2e\p1\golden-hub.spec.ts:15:1 › G0 hub login: logged-out redirect, wrong password, valid (21.0s)
+  1 passed (23.0s)
+   API>  list:mt5=0 mt4=0
+=== golden-hub :: G1\+G2
+  ✘  1 tests\e2e\p1\golden-hub.spec.ts:25:1 › G1+G2 create QA Test EA 001, tick MT5 + XAUUSD, reload (26.8s)
+    Error: expect(locator).toHaveCount(expected) failed
+    Expected: 0
+    Received: 1
+           - unexpected value "1"
+    > 40 |   await expect(page.locator('button[title="Delete"]')).toHaveCount(0);
+    test-results\golden-hub-G1-G2-create-QA-74dbc--001-tick-MT5-XAUUSD-reload\test-failed-1.png
+    Error Context: test-results\golden-hub-G1-G2-create-QA-74dbc--001-tick-MT5-XAUUSD-reload\error-context.md
+  1 failed
+   API>  list:mt5=0 mt4=0
+=== golden-hub :: G3
+  ✘  1 tests\e2e\p1\golden-hub.spec.ts:67:1 › G3 publish product page to store (hub -> store sync) (2.5m)
+    Error: locator.click: Test timeout of 150000ms exceeded.
+    test-results\golden-hub-G3-publish-prod-1899a--to-store-hub---store-sync-\test-failed-1.png
+    Error Context: test-results\golden-hub-G3-publish-prod-1899a--to-store-hub---store-sync-\error-context.md
+  1 failed
+   API>  list:mt5=0 mt4=0
+=== listing :: G5
+  ✘  1 tests\e2e\p1\listing.spec.ts:44:3 › listing pages › G5 golden EA on /forex-ea/mt5 and /pairs/xauusd, NOT on /forex-ea/mt4; also /tools (12.3s)
+    Error: expect(received).toEqual(expected) // deep equality
+    - Expected  - 2
+    + Received  + 2
+    > 63 |     expect([mt5, pair, mt4]).toEqual(process.env.QA_G5_EXPECT ? JSON.parse(process.env.QA_G5_EXPECT) : [1, 1, 0]);
+      64 |     expect(bad, bad.join("\n")).toEqual([]);
+    test-results\listing-listing-pages-G5-g-c574f--on-forex-ea-mt4-also-tools\test-failed-1.png
+    Error Context: test-results\listing-listing-pages-G5-g-c574f--on-forex-ea-mt4-also-tools\error-context.md
+  1 failed
+   API>  list:mt5=0 mt4=0
+=== golden-store :: S0
+  ✓  1 tests\e2e\p1\golden-store.spec.ts:27:1 › S0 store login: logged-out redirect, wrong password, valid editor (10.3s)
+  1 passed (11.4s)
+   API>  list:mt5=0 mt4=0
+=== golden-store :: S4

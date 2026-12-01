@@ -1,0 +1,20 @@
+== Store UP: REAL throwaway ea-store (3082581, sqlite, 33 seeded products) on :9101, web 2e8a880 build on :3101. Format: status time bytes path | title | MT5-card-name mentions in SSR HTML
+200 1.153400s 46893B / | <title>Top10EA — Find &amp; Compare the Best Forex Expert Advisors | mentions=18
+200 0.820816s 108941B /tools | <title>All Tools — Top10EA | mentions=132
+200 0.784344s 108994B /tools?platform=MT5 | <title>All Tools — Top10EA | mentions=132
+200 0.795838s 106372B /forex-ea/mt5 | <title>Meta Trader 5 — Top10EA | mentions=144
+200 0.765631s 31641B /forex-ea/mt4 | <title>Meta Trader 4 — Top10EA | mentions=0
+200 0.771962s 106147B /pairs/xauusd | <title>XAUUSD — Top10EA | mentions=144
+200 1.035054s 35880B /product/qa-baseline-mt5-01 | <title>QA Baseline MT5 01 v1.0 — Top10EA | mentions=18
+404 0.751360s 18767B /product/nope | <title>Product — Top10EA | mentions=0
+200 0.773738s 18721B /cart | <title>Your Cart — Top10EA | mentions=0
+200 1.080626s 2757B /sitemap.xml |  | mentions=0
+404 0.495298s 17881B /nope | <title>Top10EA — Find &amp; Compare the Best Forex Expert Advisors | mentions=0
+404 0.507047s 17881B /zzz/yyy | <title>Top10EA — Find &amp; Compare the Best Forex Expert Advisors | mentions=0
+404 0.532085s 17881B /wp-login.php | <title>Top10EA — Find &amp; Compare the Best Forex Expert Advisors | mentions=0
+404 0.763042s 18645B /category/foo | <title>Category — Top10EA | mentions=0
+404 0.528198s 17881B /forex-ea/mt5/x | <title>Top10EA — Find &amp; Compare the Best Forex Expert Advisors | mentions=0
+-- distinct names SSR'd
+/forex-ea/mt5: 24 distinct
+/pairs/xauusd: 24 distinct
+/product/qa-baseline-mt5-01: 3 distinct

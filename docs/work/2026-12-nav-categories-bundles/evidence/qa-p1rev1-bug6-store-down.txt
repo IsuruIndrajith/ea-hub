@@ -1,0 +1,19 @@
+== BUG-6 quick: store DOWN (0 listeners on 9101), web 762dbe7 :3101. status time path
+-- cold-parallel
+500 0.027678s /
+404 0.030901s /nope
+500 0.029400s /forex-ea/mt4
+500 0.008839s /tools
+500 0.009566s /cart
+-- warm-parallel
+500 0.008540s /
+404 0.013221s /nope
+500 0.016731s /forex-ea/mt4
+500 0.012013s /tools
+500 0.006134s /cart
+-- sequential
+500 0.006620s /
+404 0.004844s /nope
+500 0.004801s /forex-ea/mt4
+500 0.005856s /tools
+500 0.005180s /cart
