@@ -1,0 +1,5 @@
+## hub on MariaDB schema
+mysql ncb_qa_hub_20261201145303
+24
+
+cats=12 pairs=6

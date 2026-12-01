@@ -1,0 +1,9 @@
+=== N14 static pages
+/cart 200
+/account 200
+/setting-reviews 200
+/category/forex-ea 200
+/category/foo 404
+/blog/foo 404
+set review slug:
+{"data":[]}

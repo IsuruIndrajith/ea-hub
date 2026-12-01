@@ -1,0 +1,2 @@
+X1 after editor save (changed only categories+short desc): extended.images in API:
+[]

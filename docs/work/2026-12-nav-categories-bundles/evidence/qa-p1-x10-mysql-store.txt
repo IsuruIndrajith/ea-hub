@@ -1,0 +1,5 @@
+## store on MariaDB schema
+mysql ncb_qa_store_20261201145303
+18
+
+cats=12 pairs=6

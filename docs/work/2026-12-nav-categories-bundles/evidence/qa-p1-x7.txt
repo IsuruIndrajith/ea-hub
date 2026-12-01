@@ -1,0 +1,7 @@
+=== X7 distinct group count
+before: {'low-drawdown-ea': 0, 'low-drawdown-ea-mt4': 0, 'low-drawdown-ea-mt5': 0}
+201 201 
+after both+mt5only: {'low-drawdown-ea': 2, 'low-drawdown-ea-mt4': 1, 'low-drawdown-ea-mt5': 2}  (expect group=2 distinct, mt4=1, mt5=2; literal sum would be 3)
+200 
+after deactivating mt5-only: {'low-drawdown-ea': 1, 'low-drawdown-ea-mt4': 1, 'low-drawdown-ea-mt5': 1}
+after deactivating category mt5: ['low-drawdown-ea', 'low-drawdown-ea-mt4']  detail ea_categories: ['low-drawdown-ea-mt4']

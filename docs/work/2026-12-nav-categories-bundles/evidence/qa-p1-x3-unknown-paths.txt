@@ -1,0 +1,24 @@
+=== X3 unknown paths (status time_s)
+/wp-login.php 404 0.609781
+/.env 404 0.626416
+/a/b/c 404 0.592322
+/forex-ea/mt5/extra 404 0.513129
+/xmlrpc.php 404 0.538679
+/%E2%9C%93 404 0.737975
+/..%2f..%2fetc%2fpasswd 404 0.701549
+/pairs/xauusd/extra 404 0.677474
+/robots.txt 200 0.006875
+/favicon.ico 200 0.002452
+/sitemap.xml 200 1.337459
+/tools 200 0.868973
+/cart 200 0.991069
+/account 200 0.572595
+/product/x 404 0.781062
+/category/x 404 0.790280
+/blog/x 404 0.865034
+/setting-reviews 200 0.877527
+/memberships 404 0.646595
+/contact-us 404 0.664109
+/api/products 404 0.616134
+/admin 404 0.604349
+/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 404 0.686860

@@ -1,0 +1,9 @@
+## hub tests on MariaDB
+  ✓ publish payload has empty arrays when nothing ticked                                                         0.09s  
+  ✓ ea form saves and reloads multiple selections and new pair appears                                           0.64s  
+  ✓ reserved segments rejected for slug and path first segment                                                   0.54s  
+  ✓ delete blocked while attached and taxonomy admin only                                                        0.19s  
+
+  Tests:    11 passed (98 assertions)
+  Duration: 8.48s
+

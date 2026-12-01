@@ -1,0 +1,5 @@
+{"id":34,"is_active":1,"locked_fields":"[\"short_description\",\"extended.images\"]","short_description":"QA EDITOR TEXT","platform":"MT5","price_cents":4900,"checkout_product_id":"1261","thumb":null}
+cats=[] pairs=[]
+/forex-ea/mt4 card: 0 0 0 
+/forex-ea/mt5 card: 0 0 0 
+/pairs/xauusd card: 0 0 0 

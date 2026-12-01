@@ -1,0 +1,14 @@
+## ENV-1 store
+sqlite D:/EA_FOREX/Development/Top10EA.com/_qa_p1/store.sqlite
+
+## migrate 2nd run
+
+   INFO  Nothing to migrate.  
+
+cats=12 pairs=6 migrationrow=1
+
+## rename row then migrate
+ok
+   INFO  Nothing to migrate.  
+
+Source Code RENAMED

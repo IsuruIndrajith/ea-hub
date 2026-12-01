@@ -1,0 +1,3 @@
+thumb url status: 200
+{"id":34,"is_active":1,"locked_fields":"[\"short_description\",\"extended.images\",\"thumbnail_url\"]","short_description":"QA EDITOR TEXT","platform":"MT5","price_cents":4900,"checkout_product_id":"1261","thumb":"\/images\/eas\/qa-test-ea-001-v10\/Wv1EwLGtzBQgMSovdFYKvE5sWoTV06fWO0GV6yDR.png"}
+cats=["forex-ea-mt5"] pairs=["xauusd"]

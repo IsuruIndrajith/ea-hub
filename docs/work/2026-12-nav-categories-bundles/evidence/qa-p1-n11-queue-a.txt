@@ -1,0 +1,12 @@
+## N11a worker stopped
+jobs=1 failed=0
+store before worker: 404
+## N11b start worker (once)
+  2026-12-01 09:34:20 App\Jobs\SyncProductToStore ............................................................ RUNNING
+  2026-12-01 09:34:20 App\Jobs\SyncProductToStore ....................................................... 95.96ms FAIL
+store after worker: 404
+jobs=1 failed=0 pp_status=draft
+ready
+  2026-12-01 09:34:29 App\Jobs\SyncProductToStore ...................................................... 576.10ms DONE
+store after worker: 200
+jobs=0 failed=0 pp_status=published

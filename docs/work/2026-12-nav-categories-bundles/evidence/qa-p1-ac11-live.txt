@@ -1,0 +1,4 @@
+header has renamed label: 2  (old label occurrences: 0)
+/pairs/usdjpy: 200 robots: Binary file (standard input) matches
+USDJPY in header links: 1
+api: [('USDJPY', 0), ('XAUUSD', 28), ('BTCUSD', 0), ('EURUSD', 4), ('GBPUSD', 0), ('AUDCAD', 0), ('XAGUSD', 0)]

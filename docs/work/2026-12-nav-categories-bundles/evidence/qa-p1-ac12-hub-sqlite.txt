@@ -1,0 +1,1 @@
+AC12 hub (throwaway sqlite, env override): 1st migrate ... 2026_12_01_120000_create_ea_taxonomy_tables DONE; 2nd migrate: "Nothing to migrate."; RoleSeeder run; counts: cats=12 pairs=6 mig=1

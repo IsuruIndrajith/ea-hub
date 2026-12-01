@@ -1,0 +1,8 @@
+/tools?q=XSS {"img":0,"script":0,"jsLinks":0}
+/forex-ea/mt5?page=2 {"img":0,"script":0,"jsLinks":0}
+/forex-ea/mt5?page=1 {"img":0,"script":0,"jsLinks":0}
+/pairs/xauusd {"img":0,"script":0,"jsLinks":0}
+/product/qa-xss {"img":0,"script":0,"jsLinks":1}
+/tools?q=%3Cscript%3Ealert(9)%3C/script%3E {"img":0,"script":0,"jsLinks":0}
+dialogs fired: 0
+SSR raw "<img src=x onerror" occurrences: 0 | raw "<script>alert(" : 0

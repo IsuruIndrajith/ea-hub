@@ -1,0 +1,16 @@
+HUB editor /admin/ea-categories -> 403 /admin/ea-categories
+HUB editor /admin/ea-categories/create -> 403 /admin/ea-categories/create
+HUB editor /admin/currency-pairs -> 403 /admin/currency-pairs
+HUB editor /admin/currency-pairs/create -> 403 /admin/currency-pairs/create
+HUB editor /admin/users -> 403 /admin/users
+HUB admin  /admin/ea-categories -> 200 /admin/ea-categories
+HUB admin  /admin/ea-categories/create -> 200 /admin/ea-categories/create
+HUB admin  /admin/currency-pairs -> 200 /admin/currency-pairs
+hub pair form inputs: form.symbol,form.slug
+STORE editor /admin/ea-categories -> 200 /admin/ea-categories
+STORE editor /admin/ea-categories/create -> 403 /admin/ea-categories/create
+STORE editor /admin/currency-pairs -> 200 /admin/currency-pairs
+STORE editor /admin/currency-pairs/create -> 403 /admin/currency-pairs/create
+store editor list: create button=0 delete=0
+logged-out http://127.0.0.1:9101/admin/ea-categories -> 200 /admin/login
+logged-out http://127.0.0.1:8101/admin/ea-categories -> 200 /admin/login

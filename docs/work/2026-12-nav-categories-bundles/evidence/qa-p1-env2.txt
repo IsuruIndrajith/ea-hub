@@ -1,0 +1,2 @@
+## ENV-2 hub
+sqlite D:/EA_FOREX/Development/Top10EA.com/_qa_p1/hub.sqlite

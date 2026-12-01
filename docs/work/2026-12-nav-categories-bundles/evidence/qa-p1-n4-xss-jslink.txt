@@ -1,0 +1,3 @@
+[
+  `<a href="javascript:throw new Error('React has blocked a javascript: URL as a security precaution.')" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-1 text-xs text-`
+]

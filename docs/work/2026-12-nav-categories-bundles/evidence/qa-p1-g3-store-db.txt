@@ -1,0 +1,2 @@
+{"id":34,"is_active":1,"locked_fields":null,"short_description":null,"platform":"MT5","price_cents":4900,"checkout_product_id":"1261","thumb":null}
+cats=["forex-ea-mt5"] pairs=["xauusd"]

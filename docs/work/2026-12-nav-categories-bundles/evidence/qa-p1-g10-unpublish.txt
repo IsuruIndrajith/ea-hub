@@ -1,0 +1,10 @@
+{"id":34,"is_active":0,"locked_fields":"[\"short_description\",\"extended.images
+api detail: 404
+api list contains: 0  mt5 filter: 0 xauusd filter: 0
+web /product: 404
+sitemap has: 0
+/tools cards: 0
+/forex-ea/mt5 cards: 0
+/forex-ea/mt5?page=2 cards: 0
+/pairs/xauusd cards: 0
+counts: [('forex-ea', 29), ('forex-ea-mt4', 3), ('forex-ea-mt5', 26)]

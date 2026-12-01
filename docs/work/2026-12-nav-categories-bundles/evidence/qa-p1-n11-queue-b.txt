@@ -1,0 +1,9 @@
+## N11b store DOWN during job
+jobs=1
+2026-12-01 09:49:23 App\Jobs\SyncProductToStore ...................................................... 238.27m
+attempt 1: jobs=1 failed_jobs=0 pp_status=published
+2026-12-01 09:49:25 App\Jobs\SyncProductToStore ....................................................... 53.37m
+attempt 2: jobs=1 failed_jobs=0 pp_status=published
+2026-12-01 09:49:28 App\Jobs\SyncProductToStore ...................................................... 101.30m
+attempt 3: jobs=0 failed_jobs=1 pp_status=in_review
+GuzzleHttp\Exception\ConnectException: cURL error 7: Failed to connect to 127.0.0.1:9101 after 0 ms: Could not connect to server (see https://curl.se/libcurl/c/

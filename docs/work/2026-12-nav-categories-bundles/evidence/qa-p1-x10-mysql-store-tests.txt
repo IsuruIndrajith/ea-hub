@@ -1,0 +1,11 @@
+## store tests on MariaDB
+  ✓ ac18 inactive product is hidden everywhere and not counted                                                   0.13s  
+  ✓ ea categories endpoint shape order and inactive hidden                                                       0.08s  
+  ✓ currency pairs endpoint shape                                                                                0.07s  
+  ✓ inactive taxonomy row is not in product fields or filter                                                     0.09s  
+
+  Tests:    39 passed (235 assertions)
+  Duration: 19.28s
+
+ncb_qa_hub_20261201145303	32
+ncb_qa_store_20261201145303	22

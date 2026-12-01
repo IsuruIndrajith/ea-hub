@@ -1,0 +1,4 @@
+cookie names: XSRF-TOKEN, ncb_qa_hub_session, ncb_qa_store_session
+after both logged in -> hub /admin/eas: /admin/eas | store /admin/products: /admin/products
+reload ok /admin/products
+after hub logout -> hub /admin/eas: /admin/login | store /admin/products: /admin/products

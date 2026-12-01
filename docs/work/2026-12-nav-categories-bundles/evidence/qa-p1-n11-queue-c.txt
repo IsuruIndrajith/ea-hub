@@ -1,0 +1,7 @@
+## N11c retry after store is back
+
+  2026-12-01 09:49:40 App\Jobs\SyncProductToStore ..................................................
+jobs=0 failed=0 pp=published
+store price 39
+{"id":41,"is_active":1,"locked_fields":null,"short_description":null,"platform":
+rows for slug=1

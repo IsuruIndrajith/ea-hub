@@ -1,0 +1,12 @@
+=== N13 forced failure (pivot table renamed on a throwaway copy)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys,json;print(json.load(sys.stdin)['data']['name'])
+                          ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'data'
+before: name=
+sync -> HTTP 500
+{
+    "message": "Server Error"
+}
+QA Baseline MT5 EA 02|v1.0|4900

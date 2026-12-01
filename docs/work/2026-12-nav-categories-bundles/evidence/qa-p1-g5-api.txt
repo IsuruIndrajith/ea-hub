@@ -1,0 +1,13 @@
+ea_category=forex-ea-mt5 -> True
+currency_pair=xauusd -> True
+ea_category=forex-ea-mt4 -> False
+/forex-ea/mt5 cards-with-slug=0
+/forex-ea/mt5?page=2 cards-with-slug=1
+/pairs/xauusd cards-with-slug=0
+/forex-ea/mt4 cards-with-slug=0
+/tools cards-with-slug=0
+<loc>https://top10ea.com/forex-ea/mt4
+<loc>https://top10ea.com/forex-ea/mt5
+<loc>https://top10ea.com/pairs/xauusd
+<loc>https://top10ea.com/pairs/eurusd
+<loc>https://top10ea.com/product/qa-test-ea-001-v10

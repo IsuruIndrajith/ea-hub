@@ -1,0 +1,9 @@
+  ✓ negative filament admin login route returns 200                                                              0.07s  
+  ✓ negative wrong password does not throw 500                                                                   0.07s  
+
+  Tests:    1 skipped, 64 passed (243 assertions)
+  Duration: 8.57s
+
+{"tool":"pint","result":"passed"}
+  Tests:    1 skipped, 64 passed (243 assertions)
+  Duration: 9.84s

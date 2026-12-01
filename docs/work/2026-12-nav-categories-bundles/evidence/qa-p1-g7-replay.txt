@@ -1,0 +1,4 @@
+== replay of hub payload shape against the store (same keys the hub sends), locked product:
+skipped_locked= ['short_description', 'extended.images', 'ea_categories'] created_inactive= [] short= QA EDITOR TEXT cats= ['forex-ea-mt4', 'forex-ea-mt5'] extended keys= ['description_md', 'images', 'short_description']
+{"id":34,"is_active":1,"locked_fields":"[\"ea_categories\",\"short_description\",\"extended.images\"]","short_description":"QA EDITOR TEXT","platform":"MT5","price_cents":4900,"checkout_product_id":"1261","thumb":null}
+cats=["forex-ea-mt5","forex-ea-mt4"] pairs=[]

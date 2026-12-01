@@ -1,0 +1,9 @@
+=== X2 re-publish with [] clears unlocked taxonomy (blast radius), locked is kept
+qa-bulk-a-v1 before: ['source-code'] ['eurusd']
+after [] sync: [] [] skipped []
+qa-bulk-b-v1 (locked ea_categories) after same: ['forex-ea-mt4'] [] skipped ['ea_categories']
+=== N5 big payloads
+10k name: 422
+{"message":"The name field must not be greater than 255 characters.","errors":{"name":["The name field must not be greater than 255 characters."]}}
+2MB description_md: 201 1.667535s
+{"data":{"id":44,"slug":"qa-big2","name":"Big md","thumbnail_url":null,"version":"v1","platform":"MT5","market":"X","cat

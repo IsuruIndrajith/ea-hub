@@ -1,0 +1,6 @@
+ENV-3 information_schema diff (before vs after):
+IDENTICAL
+exact row counts diff:
+IDENTICAL
+tables compared: 46
+schemas now: bid_safe cloud_ims dms_db ea_hub ea_store hr_di11soft ims_admin ims_v02 information_schema ming_ims mysql nihs order-service performance_schema phpmyadmin test 

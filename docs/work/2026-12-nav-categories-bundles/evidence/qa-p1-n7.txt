@@ -1,0 +1,2 @@
+card visible: true | broken img elements in card: 1
+overflow 0 issues []

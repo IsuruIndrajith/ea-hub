@@ -1,0 +1,6 @@
+== N5/N2 101 slugs on sync
+201
+{"data":{"id":32,"slug":"qa-n5-sync101","name":"QA N5","thumbnail_url":null,"version":"v1","platform":"MT5","market":"X","categories":[],"ea_categories":[],"currency_pairs":[],"price":0.01,"sale_price":0.01,"growth":0,"drawdown":0,"rating":0,"reviews":null,"hue":0,"description":null,"short_descripti
+5000 slugs: 201
+{"data":{"id":33,"slug":"qa-n5-sync5000","name":"QA N5","thumbnail_url":null,"version":"v1","platform":"MT5","market":"X","categories":[],"ea_categories":[],"currency_pairs":[],"price":0.01,"sale_pric
+1","ea_categories":["forex-ea-mt5"],"currency_pairs":["xauusd"]},"skipped_locked":[],"created_inactive":[]} restore 200

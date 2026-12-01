@@ -1,0 +1,8 @@
+store category edit fields: data.name,data.slug,data.path,data.heading,data.intro,data.meta_title,data.meta_description
+STORE reserved slug "tools" message: "tools" is a reserved URL segment (the site itself uses it). Choose a different one.
+store usdjpy created url=/admin/currency-pairs/7/edit
+store category create fields: data.name,data.slug,data.path,data.heading,data.intro,data.meta_title,data.meta_description
+STORE path "tools/x" message: "tools" is a reserved URL segment (the site itself uses it). Choose a different one.
+HUB reserved slug "tools" message: "tools" is a reserved URL segment and cannot be used.
+hub usdjpy created url=/admin/currency-pairs/7/edit
+hub EA form shows USDJPY checkbox: 1

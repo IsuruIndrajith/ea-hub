@@ -1,0 +1,7 @@
+AC14 legacy (sqlite legacy.sqlite): migrated to pre-taxonomy schema (rollback --step=1, locked_fields col absent), inserted 2 legacy products + legacy category forex-ea via old shape, then `migrate`.
+legacy list:
+legacy-ea-1 ['forex-ea'] [] [] Legacy desc 1 Editor text before deploy
+legacy-ea-2 ['forex-ea'] [] [] Legacy desc 2 Editor text before deploy
+detail 200
+product_count non-zero rows: []
+locked_not_null=0 cats=12 pairs=6 pivots=0

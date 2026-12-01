@@ -1,0 +1,10 @@
+=== BUG-3 array params on public API
+ea_category[]=x -> 500
+currency_pair[]=x -> 500
+q[]=x -> 500
+platform[]=x -> 500
+sort[]=x -> 200
+page[]=1 -> 200
+per_page[]=1 -> 200
+frontend: 500 /tools?q[]=x ; 500 /tools?ea_category[]=x
+1

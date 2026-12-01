@@ -1,0 +1,1506 @@
+{
+  "config": {
+    "argv": [
+      "C:\\nvm4w\\nodejs\\node.exe",
+      "D:\\EA_FOREX\\Development\\Top10EA.com\\_qa_p1\\e2e\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "-c",
+      "../ea-store-frontend/playwright.p1.config.ts",
+      "trust-stability"
+    ],
+    "configFile": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\playwright.p1.config.ts",
+    "rootDir": "D:/EA_FOREX/Development/Top10EA.com/ea-store-frontend/tests/e2e/p1",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/EA_FOREX/Development/Top10EA.com/ea-store-frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/EA_FOREX/Development/Top10EA.com/ea-store-frontend/tests/e2e/p1",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 150000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1",
+        "snapshotDir": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 150000,
+        "use": {
+          "channel": "msedge",
+          "baseURL": "http://127.0.0.1:3101",
+          "trace": "off",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "D:/EA_FOREX/Development/Top10EA.com/_qa_p1/ev/qa-p1-trust-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "trust-stability.spec.ts",
+      "file": "trust-stability.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "X5 sticky buy bar at 375 and 320 does not hide content",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10393,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "X5 @375 {\"bar\":true,\"h\":125,\"rwClipped\":false,\"btnH\":125} sticky count \u001b[33m1\u001b[39m\n"
+                    },
+                    {
+                      "text": "X5 @375 footer bottom after scroll=700 viewport=700\n"
+                    },
+                    {
+                      "text": "X5 @320 {\"bar\":true,\"h\":125,\"rwClipped\":false,\"btnH\":125} sticky count \u001b[33m1\u001b[39m\n"
+                    },
+                    {
+                      "text": "X5 @320 footer bottom after scroll=700 viewport=700\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T09:31:00.147Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "220b5ed4612603572b49-5119423bf1865671215d",
+          "file": "trust-stability.spec.ts",
+          "line": 108,
+          "column": 1
+        }
+      ],
+      "suites": [
+        {
+          "title": "X9 20 reloads, zero console/network errors",
+          "file": "trust-stability.spec.ts",
+          "line": 22,
+          "column": 6,
+          "specs": [
+            {
+              "title": "20 reloads / @375",
+              "ok": false,
+              "tags": [
+                "375"
+              ],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 88422,
+                      "error": {
+                        "message": "Error: requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nrequestfailed: http://127.0.0.1:9101/api/categories net::ERR_ABORTED\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 64\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"requestfailed: http://127.0.0.1:9101/api/categories net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nrequestfailed: http://127.0.0.1:9101/api/categories net::ERR_ABORTED\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 64\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"requestfailed: http://127.0.0.1:9101/api/categories net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts:35:37",
+                        "location": {
+                          "file": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts",
+                          "column": 37,
+                          "line": 35
+                        },
+                        "snippet": " \u001b[90m 33 |\u001b[39m         }\n \u001b[90m 34 |\u001b[39m         console\u001b[33m.\u001b[39mlog(\u001b[32m`X9 ${path}@${vp.width}: 21 loads, issues=${bad.length} ${bad.slice(0, 3).join(\" || \")}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 35 |\u001b[39m         expect(bad\u001b[33m,\u001b[39m bad\u001b[33m.\u001b[39mjoin(\u001b[32m\"\\n\"\u001b[39m))\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 36 |\u001b[39m       })\u001b[33m;\u001b[39m\n \u001b[90m 37 |\u001b[39m     }\n \u001b[90m 38 |\u001b[39m   }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts",
+                            "column": 37,
+                            "line": 35
+                          },
+                          "message": "Error: requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nrequestfailed: http://127.0.0.1:9101/api/categories net::ERR_ABORTED\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 64\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"requestfailed: http://127.0.0.1:9101/api/categories net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  33 |         }\n  34 |         console.log(`X9 ${path}@${vp.width}: 21 loads, issues=${bad.length} ${bad.slice(0, 3).join(\" || \")}`);\n> 35 |         expect(bad, bad.join(\"\\n\")).toEqual([]);\n     |                                     ^\n  36 |       });\n  37 |     }\n  38 |   }\n    at D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts:35:37"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "X9 /@375: 21 loads, issues=62 requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED || requestfailed: http://127.0.0.1:9101/api/categories net::ERR_ABORTED || requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T09:21:55.613Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\test-results\\trust-stability-X9-20-relo-9cce9-twork-errors-20-reloads-375\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\test-results\\trust-stability-X9-20-relo-9cce9-twork-errors-20-reloads-375\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts",
+                        "column": 37,
+                        "line": 35
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "220b5ed4612603572b49-11556f0d84dfc8a322fd",
+              "file": "trust-stability.spec.ts",
+              "line": 26,
+              "column": 7
+            },
+            {
+              "title": "20 reloads /tools @375",
+              "ok": false,
+              "tags": [
+                "375"
+              ],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 68640,
+                      "error": {
+                        "message": "Error: requestfailed: http://127.0.0.1:9101/api/currency-pairs net::ERR_ABORTED\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"requestfailed: http://127.0.0.1:9101/api/currency-pairs net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: requestfailed: http://127.0.0.1:9101/api/currency-pairs net::ERR_ABORTED\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"requestfailed: http://127.0.0.1:9101/api/currency-pairs net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts:35:37",
+                        "location": {
+                          "file": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts",
+                          "column": 37,
+                          "line": 35
+                        },
+                        "snippet": " \u001b[90m 33 |\u001b[39m         }\n \u001b[90m 34 |\u001b[39m         console\u001b[33m.\u001b[39mlog(\u001b[32m`X9 ${path}@${vp.width}: 21 loads, issues=${bad.length} ${bad.slice(0, 3).join(\" || \")}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 35 |\u001b[39m         expect(bad\u001b[33m,\u001b[39m bad\u001b[33m.\u001b[39mjoin(\u001b[32m\"\\n\"\u001b[39m))\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 36 |\u001b[39m       })\u001b[33m;\u001b[39m\n \u001b[90m 37 |\u001b[39m     }\n \u001b[90m 38 |\u001b[39m   }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts",
+                            "column": 37,
+                            "line": 35
+                          },
+                          "message": "Error: requestfailed: http://127.0.0.1:9101/api/currency-pairs net::ERR_ABORTED\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"requestfailed: http://127.0.0.1:9101/api/currency-pairs net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  33 |         }\n  34 |         console.log(`X9 ${path}@${vp.width}: 21 loads, issues=${bad.length} ${bad.slice(0, 3).join(\" || \")}`);\n> 35 |         expect(bad, bad.join(\"\\n\")).toEqual([]);\n     |                                     ^\n  36 |       });\n  37 |     }\n  38 |   }\n    at D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts:35:37"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "X9 /tools@375: 21 loads, issues=1 requestfailed: http://127.0.0.1:9101/api/currency-pairs net::ERR_ABORTED\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T09:23:26.379Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\test-results\\trust-stability-X9-20-relo-cadca-errors-20-reloads-tools-375\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\test-results\\trust-stability-X9-20-relo-cadca-errors-20-reloads-tools-375\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts",
+                        "column": 37,
+                        "line": 35
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "220b5ed4612603572b49-8356558d8c15ada676c8",
+              "file": "trust-stability.spec.ts",
+              "line": 26,
+              "column": 7
+            },
+            {
+              "title": "20 reloads /forex-ea/mt5 @375",
+              "ok": true,
+              "tags": [
+                "375"
+              ],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 42922,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "X9 /forex-ea/mt5@375: 21 loads, issues=0 \n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T09:24:36.873Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "220b5ed4612603572b49-cd77c182d94721b14f75",
+              "file": "trust-stability.spec.ts",
+              "line": 26,
+              "column": 7
+            },
+            {
+              "title": "20 reloads / @1440",
+              "ok": false,
+              "tags": [
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 97161,
+                      "error": {
+                        "message": "Error: requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 65\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 65\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts:35:37",
+                        "location": {
+                          "file": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts",
+                          "column": 37,
+                          "line": 35
+                        },
+                        "snippet": " \u001b[90m 33 |\u001b[39m         }\n \u001b[90m 34 |\u001b[39m         console\u001b[33m.\u001b[39mlog(\u001b[32m`X9 ${path}@${vp.width}: 21 loads, issues=${bad.length} ${bad.slice(0, 3).join(\" || \")}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 35 |\u001b[39m         expect(bad\u001b[33m,\u001b[39m bad\u001b[33m.\u001b[39mjoin(\u001b[32m\"\\n\"\u001b[39m))\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 36 |\u001b[39m       })\u001b[33m;\u001b[39m\n \u001b[90m 37 |\u001b[39m     }\n \u001b[90m 38 |\u001b[39m   }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts",
+                            "column": 37,
+                            "line": 35
+                          },
+                          "message": "Error: requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\nrequestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\nhttp 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\nconsole.error: Failed to load resource: the server responded with a status of 404 ()\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 65\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+   \"requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+   \"http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html\",\u001b[39m\n\u001b[31m+   \"console.error: Failed to load resource: the server responded with a status of 404 ()\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  33 |         }\n  34 |         console.log(`X9 ${path}@${vp.width}: 21 loads, issues=${bad.length} ${bad.slice(0, 3).join(\" || \")}`);\n> 35 |         expect(bad, bad.join(\"\\n\")).toEqual([]);\n     |                                     ^\n  36 |       });\n  37 |     }\n  38 |   }\n    at D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts:35:37"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "X9 /@1440: 21 loads, issues=63 requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED || http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html || console.error: Failed to load resource: the server responded with a status of 404 ()\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T09:25:20.227Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\test-results\\trust-stability-X9-20-relo-bdc95-work-errors-20-reloads-1440\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\test-results\\trust-stability-X9-20-relo-bdc95-work-errors-20-reloads-1440\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts",
+                        "column": 37,
+                        "line": 35
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "220b5ed4612603572b49-0cc38645ea14e4690ec9",
+              "file": "trust-stability.spec.ts",
+              "line": 26,
+              "column": 7
+            },
+            {
+              "title": "20 reloads /tools @1440",
+              "ok": false,
+              "tags": [
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 58499,
+                      "error": {
+                        "message": "Error: requestfailed: http://127.0.0.1:9101/api/currency-pairs net::ERR_ABORTED\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"requestfailed: http://127.0.0.1:9101/api/currency-pairs net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: requestfailed: http://127.0.0.1:9101/api/currency-pairs net::ERR_ABORTED\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"requestfailed: http://127.0.0.1:9101/api/currency-pairs net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts:35:37",
+                        "location": {
+                          "file": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts",
+                          "column": 37,
+                          "line": 35
+                        },
+                        "snippet": " \u001b[90m 33 |\u001b[39m         }\n \u001b[90m 34 |\u001b[39m         console\u001b[33m.\u001b[39mlog(\u001b[32m`X9 ${path}@${vp.width}: 21 loads, issues=${bad.length} ${bad.slice(0, 3).join(\" || \")}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 35 |\u001b[39m         expect(bad\u001b[33m,\u001b[39m bad\u001b[33m.\u001b[39mjoin(\u001b[32m\"\\n\"\u001b[39m))\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 36 |\u001b[39m       })\u001b[33m;\u001b[39m\n \u001b[90m 37 |\u001b[39m     }\n \u001b[90m 38 |\u001b[39m   }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts",
+                            "column": 37,
+                            "line": 35
+                          },
+                          "message": "Error: requestfailed: http://127.0.0.1:9101/api/currency-pairs net::ERR_ABORTED\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"requestfailed: http://127.0.0.1:9101/api/currency-pairs net::ERR_ABORTED\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  33 |         }\n  34 |         console.log(`X9 ${path}@${vp.width}: 21 loads, issues=${bad.length} ${bad.slice(0, 3).join(\" || \")}`);\n> 35 |         expect(bad, bad.join(\"\\n\")).toEqual([]);\n     |                                     ^\n  36 |       });\n  37 |     }\n  38 |   }\n    at D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts:35:37"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "X9 /tools@1440: 21 loads, issues=1 requestfailed: http://127.0.0.1:9101/api/currency-pairs net::ERR_ABORTED\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T09:26:58.816Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\test-results\\trust-stability-X9-20-relo-df209-rrors-20-reloads-tools-1440\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\test-results\\trust-stability-X9-20-relo-df209-rrors-20-reloads-tools-1440\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts",
+                        "column": 37,
+                        "line": 35
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "220b5ed4612603572b49-8067b37ddd0f8231480e",
+              "file": "trust-stability.spec.ts",
+              "line": 26,
+              "column": 7
+            },
+            {
+              "title": "20 reloads /forex-ea/mt5 @1440",
+              "ok": true,
+              "tags": [
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 43737,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "X9 /forex-ea/mt5@1440: 21 loads, issues=0 \n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T09:27:59.362Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "220b5ed4612603572b49-8fc3722831397cc52b47",
+              "file": "trust-stability.spec.ts",
+              "line": 26,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "AC27 risk warning near every Buy button, no affiliate disclosure",
+          "file": "trust-stability.spec.ts",
+          "line": 41,
+          "column": 6,
+          "specs": [
+            {
+              "title": "AC27 @375",
+              "ok": false,
+              "tags": [
+                "375"
+              ],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 25046,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Buy now (opens in new tab)\",\u001b[39m\n\u001b[31m+   \"Buy now (opens in new tab)\",\u001b[39m\n\u001b[31m+   \"Buy now (opens in new tab)\",\u001b[39m\n\u001b[31m+   \"Buy now (opens in new tab)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Buy now (opens in new tab)\",\u001b[39m\n\u001b[31m+   \"Buy now (opens in new tab)\",\u001b[39m\n\u001b[31m+   \"Buy now (opens in new tab)\",\u001b[39m\n\u001b[31m+   \"Buy now (opens in new tab)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts:81:46",
+                        "location": {
+                          "file": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts",
+                          "column": 46,
+                          "line": 81
+                        },
+                        "snippet": " \u001b[90m 79 |\u001b[39m         })\u001b[33m;\u001b[39m\n \u001b[90m 80 |\u001b[39m         console\u001b[33m.\u001b[39mlog(\u001b[32m`AC27 ${path}@${vp.width} buy buttons without nearby warning (listing cards use the section-level warning): ${lonely.length}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 81 |\u001b[39m         \u001b[36mif\u001b[39m (path \u001b[33m===\u001b[39m \u001b[33mPRODUCT\u001b[39m) expect(lonely)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 82 |\u001b[39m         \u001b[36mif\u001b[39m (path \u001b[33m===\u001b[39m \u001b[33mPRODUCT\u001b[39m) \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m \u001b[32m`${SHOTS}/qa-p1-ac27-product-${vp.width}.png`\u001b[39m\u001b[33m,\u001b[39m fullPage\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m         \u001b[36mconst\u001b[39m rel \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'a[href*=\"bestforextool.com\"]'\u001b[39m)\u001b[33m.\u001b[39mevaluateAll((l) \u001b[33m=>\u001b[39m l\u001b[33m.\u001b[39mmap((a) \u001b[33m=>\u001b[39m a\u001b[33m.\u001b[39mgetAttribute(\u001b[32m\"rel\"\u001b[39m)))\u001b[33m;\u001b[39m\n \u001b[90m 84 |\u001b[39m         \u001b[36mif\u001b[39m (rel\u001b[33m.\u001b[39mlength) console\u001b[33m.\u001b[39mlog(\u001b[32m`AC27 buy link rel values on ${path}@${vp.width}:`\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify([\u001b[33m...\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mSet\u001b[39m(rel)]))\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts",
+                            "column": 46,
+                            "line": 81
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Buy now (opens in new tab)\",\u001b[39m\n\u001b[31m+   \"Buy now (opens in new tab)\",\u001b[39m\n\u001b[31m+   \"Buy now (opens in new tab)\",\u001b[39m\n\u001b[31m+   \"Buy now (opens in new tab)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  79 |         });\n  80 |         console.log(`AC27 ${path}@${vp.width} buy buttons without nearby warning (listing cards use the section-level warning): ${lonely.length}`);\n> 81 |         if (path === PRODUCT) expect(lonely).toEqual([]);\n     |                                              ^\n  82 |         if (path === PRODUCT) await page.screenshot({ path: `${SHOTS}/qa-p1-ac27-product-${vp.width}.png`, fullPage: true });\n  83 |         const rel = await page.locator('a[href*=\"bestforextool.com\"]').evaluateAll((l) => l.map((a) => a.getAttribute(\"rel\")));\n  84 |         if (rel.length) console.log(`AC27 buy link rel values on ${path}@${vp.width}:`, JSON.stringify([...new Set(rel)]));\n    at D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts:81:46"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "AC27 /@375: risk-warning=1 visible=1 buy buttons (dom)=8\n"
+                        },
+                        {
+                          "text": "AC27 /@375 buy buttons without nearby warning (listing cards use the section-level warning): 0\n"
+                        },
+                        {
+                          "text": "AC27 buy link rel values on /@375: [\"sponsored noopener noreferrer\"]\n"
+                        },
+                        {
+                          "text": "AC27 /tools@375: risk-warning=1 visible=1 buy buttons (dom)=24\n"
+                        },
+                        {
+                          "text": "AC27 /tools@375 buy buttons without nearby warning (listing cards use the section-level warning): 0\n"
+                        },
+                        {
+                          "text": "AC27 buy link rel values on /tools@375: [\"sponsored noopener noreferrer\"]\n"
+                        },
+                        {
+                          "text": "AC27 /forex-ea/mt5@375: risk-warning=1 visible=1 buy buttons (dom)=24\n"
+                        },
+                        {
+                          "text": "AC27 /forex-ea/mt5@375 buy buttons without nearby warning (listing cards use the section-level warning): 0\n"
+                        },
+                        {
+                          "text": "AC27 buy link rel values on /forex-ea/mt5@375: [\"sponsored noopener noreferrer\"]\n"
+                        },
+                        {
+                          "text": "AC27 /pairs/xauusd@375: risk-warning=1 visible=1 buy buttons (dom)=24\n"
+                        },
+                        {
+                          "text": "AC27 /pairs/xauusd@375 buy buttons without nearby warning (listing cards use the section-level warning): 0\n"
+                        },
+                        {
+                          "text": "AC27 buy link rel values on /pairs/xauusd@375: [\"sponsored noopener noreferrer\"]\n"
+                        },
+                        {
+                          "text": "AC27 /product/qa-baseline-mt5-01@375: risk-warning=2 visible=2 buy buttons (dom)=7\n"
+                        },
+                        {
+                          "text": "AC27 /product/qa-baseline-mt5-01@375 buy buttons without nearby warning (listing cards use the section-level warning): 4\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T09:28:43.650Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\test-results\\trust-stability-AC27-risk--d5712-filiate-disclosure-AC27-375\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\test-results\\trust-stability-AC27-risk--d5712-filiate-disclosure-AC27-375\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts",
+                        "column": 46,
+                        "line": 81
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "220b5ed4612603572b49-558aafb136a2f5823e23",
+              "file": "trust-stability.spec.ts",
+              "line": 43,
+              "column": 5
+            },
+            {
+              "title": "AC27 @1440",
+              "ok": false,
+              "tags": [
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 22542,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Buy now (opens in new tab)\",\u001b[39m\n\u001b[31m+   \"Buy now (opens in new tab)\",\u001b[39m\n\u001b[31m+   \"Buy now (opens in new tab)\",\u001b[39m\n\u001b[31m+   \"Buy now (opens in new tab)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Buy now (opens in new tab)\",\u001b[39m\n\u001b[31m+   \"Buy now (opens in new tab)\",\u001b[39m\n\u001b[31m+   \"Buy now (opens in new tab)\",\u001b[39m\n\u001b[31m+   \"Buy now (opens in new tab)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts:81:46",
+                        "location": {
+                          "file": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts",
+                          "column": 46,
+                          "line": 81
+                        },
+                        "snippet": " \u001b[90m 79 |\u001b[39m         })\u001b[33m;\u001b[39m\n \u001b[90m 80 |\u001b[39m         console\u001b[33m.\u001b[39mlog(\u001b[32m`AC27 ${path}@${vp.width} buy buttons without nearby warning (listing cards use the section-level warning): ${lonely.length}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 81 |\u001b[39m         \u001b[36mif\u001b[39m (path \u001b[33m===\u001b[39m \u001b[33mPRODUCT\u001b[39m) expect(lonely)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 82 |\u001b[39m         \u001b[36mif\u001b[39m (path \u001b[33m===\u001b[39m \u001b[33mPRODUCT\u001b[39m) \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m \u001b[32m`${SHOTS}/qa-p1-ac27-product-${vp.width}.png`\u001b[39m\u001b[33m,\u001b[39m fullPage\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m         \u001b[36mconst\u001b[39m rel \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'a[href*=\"bestforextool.com\"]'\u001b[39m)\u001b[33m.\u001b[39mevaluateAll((l) \u001b[33m=>\u001b[39m l\u001b[33m.\u001b[39mmap((a) \u001b[33m=>\u001b[39m a\u001b[33m.\u001b[39mgetAttribute(\u001b[32m\"rel\"\u001b[39m)))\u001b[33m;\u001b[39m\n \u001b[90m 84 |\u001b[39m         \u001b[36mif\u001b[39m (rel\u001b[33m.\u001b[39mlength) console\u001b[33m.\u001b[39mlog(\u001b[32m`AC27 buy link rel values on ${path}@${vp.width}:`\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify([\u001b[33m...\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mSet\u001b[39m(rel)]))\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts",
+                            "column": 46,
+                            "line": 81
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Buy now (opens in new tab)\",\u001b[39m\n\u001b[31m+   \"Buy now (opens in new tab)\",\u001b[39m\n\u001b[31m+   \"Buy now (opens in new tab)\",\u001b[39m\n\u001b[31m+   \"Buy now (opens in new tab)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  79 |         });\n  80 |         console.log(`AC27 ${path}@${vp.width} buy buttons without nearby warning (listing cards use the section-level warning): ${lonely.length}`);\n> 81 |         if (path === PRODUCT) expect(lonely).toEqual([]);\n     |                                              ^\n  82 |         if (path === PRODUCT) await page.screenshot({ path: `${SHOTS}/qa-p1-ac27-product-${vp.width}.png`, fullPage: true });\n  83 |         const rel = await page.locator('a[href*=\"bestforextool.com\"]').evaluateAll((l) => l.map((a) => a.getAttribute(\"rel\")));\n  84 |         if (rel.length) console.log(`AC27 buy link rel values on ${path}@${vp.width}:`, JSON.stringify([...new Set(rel)]));\n    at D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts:81:46"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "AC27 /@1440: risk-warning=1 visible=1 buy buttons (dom)=8\n"
+                        },
+                        {
+                          "text": "AC27 /@1440 buy buttons without nearby warning (listing cards use the section-level warning): 0\n"
+                        },
+                        {
+                          "text": "AC27 buy link rel values on /@1440: [\"sponsored noopener noreferrer\"]\n"
+                        },
+                        {
+                          "text": "AC27 /tools@1440: risk-warning=1 visible=1 buy buttons (dom)=24\n"
+                        },
+                        {
+                          "text": "AC27 /tools@1440 buy buttons without nearby warning (listing cards use the section-level warning): 0\n"
+                        },
+                        {
+                          "text": "AC27 buy link rel values on /tools@1440: [\"sponsored noopener noreferrer\"]\n"
+                        },
+                        {
+                          "text": "AC27 /forex-ea/mt5@1440: risk-warning=1 visible=1 buy buttons (dom)=24\n"
+                        },
+                        {
+                          "text": "AC27 /forex-ea/mt5@1440 buy buttons without nearby warning (listing cards use the section-level warning): 0\n"
+                        },
+                        {
+                          "text": "AC27 buy link rel values on /forex-ea/mt5@1440: [\"sponsored noopener noreferrer\"]\n"
+                        },
+                        {
+                          "text": "AC27 /pairs/xauusd@1440: risk-warning=1 visible=1 buy buttons (dom)=24\n"
+                        },
+                        {
+                          "text": "AC27 /pairs/xauusd@1440 buy buttons without nearby warning (listing cards use the section-level warning): 0\n"
+                        },
+                        {
+                          "text": "AC27 buy link rel values on /pairs/xauusd@1440: [\"sponsored noopener noreferrer\"]\n"
+                        },
+                        {
+                          "text": "AC27 /product/qa-baseline-mt5-01@1440: risk-warning=2 visible=1 buy buttons (dom)=7\n"
+                        },
+                        {
+                          "text": "AC27 /product/qa-baseline-mt5-01@1440 buy buttons without nearby warning (listing cards use the section-level warning): 4\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T09:29:10.094Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\test-results\\trust-stability-AC27-risk--3d8c0-iliate-disclosure-AC27-1440\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\test-results\\trust-stability-AC27-risk--3d8c0-iliate-disclosure-AC27-1440\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts",
+                        "column": 46,
+                        "line": 81
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "220b5ed4612603572b49-38686960c076edb60396",
+              "file": "trust-stability.spec.ts",
+              "line": 43,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "FE3 axe full pages",
+          "file": "trust-stability.spec.ts",
+          "line": 92,
+          "column": 6,
+          "specs": [
+            {
+              "title": "axe / @375",
+              "ok": true,
+              "tags": [
+                "375"
+              ],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5474,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE /@375: total=0 serious/critical=0 []\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T09:29:33.925Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "220b5ed4612603572b49-e446d635d37ee63b7907",
+              "file": "trust-stability.spec.ts",
+              "line": 95,
+              "column": 7
+            },
+            {
+              "title": "axe /tools @375",
+              "ok": true,
+              "tags": [
+                "375"
+              ],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4645,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE /tools@375: total=0 serious/critical=0 []\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T09:29:39.702Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "220b5ed4612603572b49-d600860ba2615f7049d1",
+              "file": "trust-stability.spec.ts",
+              "line": 95,
+              "column": 7
+            },
+            {
+              "title": "axe /forex-ea/mt5 @375",
+              "ok": true,
+              "tags": [
+                "375"
+              ],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4733,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE /forex-ea/mt5@375: total=0 serious/critical=0 []\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T09:29:44.364Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "220b5ed4612603572b49-0787e450655e4bf75dcd",
+              "file": "trust-stability.spec.ts",
+              "line": 95,
+              "column": 7
+            },
+            {
+              "title": "axe /pairs/xauusd @375",
+              "ok": true,
+              "tags": [
+                "375"
+              ],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5627,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE /pairs/xauusd@375: total=0 serious/critical=0 []\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T09:29:49.112Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "220b5ed4612603572b49-8f503b087fd913469f7a",
+              "file": "trust-stability.spec.ts",
+              "line": 95,
+              "column": 7
+            },
+            {
+              "title": "axe /low-drawdown-ea/mt4 @375",
+              "ok": true,
+              "tags": [
+                "375"
+              ],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3444,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE /low-drawdown-ea/mt4@375: total=0 serious/critical=0 []\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T09:29:54.759Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "220b5ed4612603572b49-a53d9d5bbc48b78786f9",
+              "file": "trust-stability.spec.ts",
+              "line": 95,
+              "column": 7
+            },
+            {
+              "title": "axe /nope-404 @375",
+              "ok": true,
+              "tags": [
+                "375"
+              ],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3751,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE /nope-404@375: total=0 serious/critical=0 []\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T09:29:58.219Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "220b5ed4612603572b49-e2059910d02ec3c2e1b6",
+              "file": "trust-stability.spec.ts",
+              "line": 95,
+              "column": 7
+            },
+            {
+              "title": "axe /product/qa-baseline-mt5-01 @375",
+              "ok": true,
+              "tags": [
+                "375"
+              ],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5923,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE /product/qa-baseline-mt5-01@375: total=0 serious/critical=0 []\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T09:30:01.995Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "220b5ed4612603572b49-f9e698a463c7a62f6a19",
+              "file": "trust-stability.spec.ts",
+              "line": 95,
+              "column": 7
+            },
+            {
+              "title": "axe /cart @375",
+              "ok": false,
+              "tags": [
+                "375"
+              ],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4335,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"link-in-text-block\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"link-in-text-block\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts:102:38",
+                        "location": {
+                          "file": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts",
+                          "column": 38,
+                          "line": 102
+                        },
+                        "snippet": " \u001b[90m 100 |\u001b[39m         \u001b[36mconst\u001b[39m bad \u001b[33m=\u001b[39m r\u001b[33m.\u001b[39mviolations\u001b[33m.\u001b[39mfilter((v) \u001b[33m=>\u001b[39m [\u001b[32m\"serious\"\u001b[39m\u001b[33m,\u001b[39m \u001b[32m\"critical\"\u001b[39m]\u001b[33m.\u001b[39mincludes(v\u001b[33m.\u001b[39mimpact \u001b[33m??\u001b[39m \u001b[32m\"\"\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m 101 |\u001b[39m         console\u001b[33m.\u001b[39mlog(\u001b[32m`AXE ${path}@${vp.width}: total=${r.violations.length} serious/critical=${bad.length} [${r.violations.map((v) => `${v.id}:${v.impact}:${v.nodes.length}`).join(\", \")}]`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 102 |\u001b[39m         expect(bad\u001b[33m.\u001b[39mmap((b) \u001b[33m=>\u001b[39m b\u001b[33m.\u001b[39mid))\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 103 |\u001b[39m       })\u001b[33m;\u001b[39m\n \u001b[90m 104 |\u001b[39m     }\n \u001b[90m 105 |\u001b[39m   }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts",
+                            "column": 38,
+                            "line": 102
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"link-in-text-block\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  100 |         const bad = r.violations.filter((v) => [\"serious\", \"critical\"].includes(v.impact ?? \"\"));\n  101 |         console.log(`AXE ${path}@${vp.width}: total=${r.violations.length} serious/critical=${bad.length} [${r.violations.map((v) => `${v.id}:${v.impact}:${v.nodes.length}`).join(\", \")}]`);\n> 102 |         expect(bad.map((b) => b.id)).toEqual([]);\n      |                                      ^\n  103 |       });\n  104 |     }\n  105 |   }\n    at D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts:102:38"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "AXE /cart@375: total=1 serious/critical=1 [link-in-text-block:serious:1]\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T09:30:07.942Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\test-results\\trust-stability-FE3-axe-full-pages-axe-cart-375\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\test-results\\trust-stability-FE3-axe-full-pages-axe-cart-375\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts",
+                        "column": 38,
+                        "line": 102
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "220b5ed4612603572b49-86592e7c7a9b949a5588",
+              "file": "trust-stability.spec.ts",
+              "line": 95,
+              "column": 7
+            },
+            {
+              "title": "axe / @1440",
+              "ok": true,
+              "tags": [
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8374,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE /@1440: total=0 serious/critical=0 []\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T09:30:13.112Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "220b5ed4612603572b49-26fe7d67874d726c97a6",
+              "file": "trust-stability.spec.ts",
+              "line": 95,
+              "column": 7
+            },
+            {
+              "title": "axe /tools @1440",
+              "ok": true,
+              "tags": [
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6327,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE /tools@1440: total=0 serious/critical=0 []\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T09:30:21.799Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "220b5ed4612603572b49-49f4dcbedafccfd1be97",
+              "file": "trust-stability.spec.ts",
+              "line": 95,
+              "column": 7
+            },
+            {
+              "title": "axe /forex-ea/mt5 @1440",
+              "ok": true,
+              "tags": [
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5661,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE /forex-ea/mt5@1440: total=0 serious/critical=0 []\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T09:30:28.152Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "220b5ed4612603572b49-9b4dc098cb6ddac0c72e",
+              "file": "trust-stability.spec.ts",
+              "line": 95,
+              "column": 7
+            },
+            {
+              "title": "axe /pairs/xauusd @1440",
+              "ok": true,
+              "tags": [
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6133,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE /pairs/xauusd@1440: total=0 serious/critical=0 []\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T09:30:33.831Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "220b5ed4612603572b49-17f6ecdf9b56be27ca08",
+              "file": "trust-stability.spec.ts",
+              "line": 95,
+              "column": 7
+            },
+            {
+              "title": "axe /low-drawdown-ea/mt4 @1440",
+              "ok": true,
+              "tags": [
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4337,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE /low-drawdown-ea/mt4@1440: total=0 serious/critical=0 []\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T09:30:39.980Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "220b5ed4612603572b49-c2b299160fd7a49264c8",
+              "file": "trust-stability.spec.ts",
+              "line": 95,
+              "column": 7
+            },
+            {
+              "title": "axe /nope-404 @1440",
+              "ok": true,
+              "tags": [
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4724,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE /nope-404@1440: total=0 serious/critical=0 []\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T09:30:44.334Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "220b5ed4612603572b49-e9f101cb5b4de313156f",
+              "file": "trust-stability.spec.ts",
+              "line": 95,
+              "column": 7
+            },
+            {
+              "title": "axe /product/qa-baseline-mt5-01 @1440",
+              "ok": true,
+              "tags": [
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5749,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "AXE /product/qa-baseline-mt5-01@1440: total=0 serious/critical=0 []\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T09:30:49.081Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "220b5ed4612603572b49-8baeb839226dbd310289",
+              "file": "trust-stability.spec.ts",
+              "line": 95,
+              "column": 7
+            },
+            {
+              "title": "axe /cart @1440",
+              "ok": false,
+              "tags": [
+                "1440"
+              ],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4350,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"link-in-text-block\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"link-in-text-block\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts:102:38",
+                        "location": {
+                          "file": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts",
+                          "column": 38,
+                          "line": 102
+                        },
+                        "snippet": " \u001b[90m 100 |\u001b[39m         \u001b[36mconst\u001b[39m bad \u001b[33m=\u001b[39m r\u001b[33m.\u001b[39mviolations\u001b[33m.\u001b[39mfilter((v) \u001b[33m=>\u001b[39m [\u001b[32m\"serious\"\u001b[39m\u001b[33m,\u001b[39m \u001b[32m\"critical\"\u001b[39m]\u001b[33m.\u001b[39mincludes(v\u001b[33m.\u001b[39mimpact \u001b[33m??\u001b[39m \u001b[32m\"\"\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m 101 |\u001b[39m         console\u001b[33m.\u001b[39mlog(\u001b[32m`AXE ${path}@${vp.width}: total=${r.violations.length} serious/critical=${bad.length} [${r.violations.map((v) => `${v.id}:${v.impact}:${v.nodes.length}`).join(\", \")}]`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 102 |\u001b[39m         expect(bad\u001b[33m.\u001b[39mmap((b) \u001b[33m=>\u001b[39m b\u001b[33m.\u001b[39mid))\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 103 |\u001b[39m       })\u001b[33m;\u001b[39m\n \u001b[90m 104 |\u001b[39m     }\n \u001b[90m 105 |\u001b[39m   }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts",
+                            "column": 38,
+                            "line": 102
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"link-in-text-block\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  100 |         const bad = r.violations.filter((v) => [\"serious\", \"critical\"].includes(v.impact ?? \"\"));\n  101 |         console.log(`AXE ${path}@${vp.width}: total=${r.violations.length} serious/critical=${bad.length} [${r.violations.map((v) => `${v.id}:${v.impact}:${v.nodes.length}`).join(\", \")}]`);\n> 102 |         expect(bad.map((b) => b.id)).toEqual([]);\n      |                                      ^\n  103 |       });\n  104 |     }\n  105 |   }\n    at D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts:102:38"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "AXE /cart@1440: total=1 serious/critical=1 [link-in-text-block:serious:1]\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T09:30:54.856Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\test-results\\trust-stability-FE3-axe-full-pages-axe-cart-1440\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\test-results\\trust-stability-FE3-axe-full-pages-axe-cart-1440\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\EA_FOREX\\Development\\Top10EA.com\\ea-store-frontend\\tests\\e2e\\p1\\trust-stability.spec.ts",
+                        "column": 38,
+                        "line": 102
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "220b5ed4612603572b49-7f57174dfc6fb55cb68a",
+              "file": "trust-stability.spec.ts",
+              "line": 95,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-01T09:21:54.394Z",
+    "duration": 556756.625,
+    "expected": 17,
+    "skipped": 0,
+    "unexpected": 8,
+    "flaky": 0
+  }
+}

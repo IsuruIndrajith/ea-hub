@@ -1,0 +1,3 @@
+tsc main=9 branch=9; diff: IDENTICAL
+lint main errors 8322 prettier 8322 non-prettier errors 0
+lint branch errors 7335 prettier 7335 non-prettier errors 0

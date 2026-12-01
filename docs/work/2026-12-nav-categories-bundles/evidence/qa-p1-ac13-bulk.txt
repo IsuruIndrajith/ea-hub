@@ -1,0 +1,2 @@
+modal mode/labels: Add to existing | Replace existing | Also update the live store copy
+NOTIFICATION: 1 updated / 1 not in store / 1 kept by editor / 0 failed

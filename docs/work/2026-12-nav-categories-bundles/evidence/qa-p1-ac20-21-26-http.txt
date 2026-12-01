@@ -1,0 +1,85 @@
+=== AC26 /shop 301
+-- GET /shop
+HTTP/1.1 301 
+location: /tools
+-- GET /shop?platform=MT5&q=gold&page=2
+HTTP/1.1 301 
+location: /tools?platform=MT5&q=gold&page=2
+-- GET /shop?q=a%20b&x=%26
+HTTP/1.1 301 
+location: /tools?q=a%20b&x=%26
+-- GET /shop?
+HTTP/1.1 301 
+location: /tools
+-- GET /shop/
+HTTP/1.1 301 
+location: /tools
+-- HEAD /shop
+HTTP/1.1 301 
+location: /tools
+-- -L final
+200 http://127.0.0.1:3101/tools?platform=MT5
+=== AC26 href=/shop in SSR + built public
+/ 0
+/tools 0
+/forex-ea/mt5 0
+/product/qa-baseline-mt5-01 0
+/cart 0
+/account 0
+/setting-reviews 0
+built public: 0 files; src: 0 hits (excluding shop route and tests)
+=== AC20d statuses
+/forex-ea/mt9 404
+/pairs/abc 404
+/forex-ea 404
+/pairs 404
+/pairs/xauusd?page=999 404
+/tools?page=999 404
+/forex-ea/mt5?page=999 404
+/pairs/usdjpy 404
+/category/foo 404
+/blog/foo 404
+/product/does-not-exist 404
+=== AC21 SEO heads
+/usr/bin/bash: line 12: warning: command substitution: ignored null byte in input
+-- /pairs/xauusd
+<title>XAUUSD — Top10EA</title>
+canonical: href="https://top10ea.com/pairs/xauusd" (count 1)
+desc len: 48
+robots: 
+og: property="og:type" property="og:title" property="og:description" property="og:url" 
+/usr/bin/bash: line 12: warning: command substitution: ignored null byte in input
+-- /pairs/xauusd?page=2
+<title>XAUUSD - Page 2 — Top10EA</title>
+canonical: href="https://top10ea.com/pairs/xauusd?page=2" (count 1)
+desc len: 48
+robots: 
+og: property="og:type" property="og:title" property="og:description" property="og:url" 
+/usr/bin/bash: line 12: warning: command substitution: ignored null byte in input
+-- /forex-ea/mt5?page=2
+<title>Meta Trader 5 - Page 2 — Top10EA</title>
+canonical: href="https://top10ea.com/forex-ea/mt5?page=2" (count 1)
+desc len: 55
+robots: 
+og: property="og:type" property="og:title" property="og:description" property="og:url" 
+/usr/bin/bash: line 12: warning: command substitution: ignored null byte in input
+-- /tools?platform=MT5&q=x&sort=price-asc
+<title>All Tools — Top10EA</title>
+canonical: href="https://top10ea.com/tools" (count 1)
+desc len: 122
+robots: <meta name="robots" content="noindex"/>
+og: property="og:type" property="og:title" property="og:description" property="og:url" 
+/usr/bin/bash: line 12: warning: command substitution: ignored null byte in input
+-- /low-drawdown-ea/mt4
+<title>Meta Trader 4 — Top10EA</title>
+canonical: href="https://top10ea.com/low-drawdown-ea/mt4" (count 1)
+desc len: 55
+robots: <meta name="robots" content="noindex"/>
+og: property="og:type" property="og:title" property="og:description" property="og:url" 
+/usr/bin/bash: line 12: warning: command substitution: ignored null byte in input
+-- /tools
+<title>All Tools — Top10EA</title>
+canonical: href="https://top10ea.com/tools" (count 1)
+desc len: 122
+robots: 
+og: property="og:type" property="og:title" property="og:description" property="og:url" 

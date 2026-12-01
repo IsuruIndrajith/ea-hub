@@ -1,0 +1,22 @@
+=== AC16 idempotent: same payload twice, dump row+pivots
+HTTP 200
+IDENTICAL after 2nd identical sync:
+{"id":35,"is_active":1,"locked_fields":null,"short_description":null,"platform":"MT5","price_cents":100,"checkout_product_id":null,"thumb":null}
+cats=["forex-ea-mt5","source-code"] pairs=["eurusd"]
+=== AC15 absent keys leave state untouched
+HTTP 200
+{"id":35,"is_active":1,"locked_fields":null,"short_description":null,"platform":"MT5","price_cents":100,"checkout_product_id":null,"thumb":null}
+cats=["forex-ea-mt5","source-code"] pairs=["eurusd"]
+=== X11 slug collisions / reserved
+forex-ea -> HTTP 422 
+tools -> HTTP 422 
+shop -> HTTP 422 
+Admin -> HTTP 422 
+a_b -> HTTP 422 
+myfxbook-ea -> HTTP 201 
+aaaaaaaaaaaaaaaaaaaa -> HTTP 422 
+=== X11b collision path=slug with existing: deactivate myfxbook-ea then send
+=== N3 concurrent identical + different payloads (5 parallel)
+      4 HTTP 200
+      1 HTTP 201
+rows=1 catpivots=1 pairpivots=1

@@ -1,0 +1,11 @@
+## stop servers
+port 3101 listening after: 0
+port 3102 listening after: 0
+port 9101 listening after: 0
+port 8101 listening after: 0
+port 9102 listening after: 0
+port 9103 listening after: 0
+## drop throwaway MariaDB schemas
+remaining ncb_qa schemas: 0
+## remove artifacts
+1

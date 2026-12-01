@@ -1,0 +1,9 @@
+  ✓ ac18 inactive product is hidden everywhere and not counted                                                   0.07s  
+  ✓ ea categories endpoint shape order and inactive hidden                                                       0.04s  
+  ✓ currency pairs endpoint shape                                                                                0.04s  
+  ✓ inactive taxonomy row is not in product fields or filter                                                     0.04s  
+
+  Tests:    88 passed (380 assertions)
+  Duration: 10.92s
+
+{"tool":"pint","result":"passed"}

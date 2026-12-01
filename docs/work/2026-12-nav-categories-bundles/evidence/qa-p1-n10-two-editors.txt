@@ -1,0 +1,2 @@
+{"id":41,"is_active":1,"locked_fields":"[\"short_description\",\"thumbnail_url\"]","short_description":null,"platform":"MT5","price_cents":3900,"checkout_product_id":"1261","thumb":"\/images\/eas\/qa-bulk-c-v1\/TFG3q6XyhTpknHPH8Uxz9b5yqUNpX9MVvRC3KqOR.png"}
+cats=["source-code"] pairs=["eurusd"]

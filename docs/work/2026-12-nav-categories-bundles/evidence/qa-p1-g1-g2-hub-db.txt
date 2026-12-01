@@ -1,0 +1,4 @@
+## G1/G2 hub DB
+{"id":1,"name":"QA Test EA 001","version":"v1.0","slug":"qa-test-ea-001-v10","platform":"MT5","checkout":"1261"}
+pivot cats=["forex-ea-mt5"] pairs=["xauusd"]
+media=[{"collection_name":"other_result_images","file_name":"ErokwVoNkjcV7oNzkyCKnkfbV5nc8aDSWM9KUxBX.png","disk":"public"}]
