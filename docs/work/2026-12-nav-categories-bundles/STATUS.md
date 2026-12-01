@@ -3,7 +3,7 @@
 Request: Header nav + EA categories/currency pairs with filtered pages (P1),
 Memberships and EA Bundles (P2), Blog/Contact/About (P3). All three apps.
 Pipeline: A (feature) with E (content pipeline golden path) for P1 and P2.
-Current step: P1 build done (P1-01..08). Waiting for user approval of TEST_PLAN-P1.md + answers OQ-1..5, N1..N6. Then qa executes P1-09.
+Current step: P1-09 qa executing TEST_PLAN-P1.md.
 
 ## Repos and branches
 | Repo | Branch | Head | Content |
@@ -50,3 +50,6 @@ P1-AC1..27, P2-AC1..13, P3-AC1..8 in 01-spec.md rev 2. None ticked yet (qa pendi
 - 2026-12-01: sync also nulls set_review_data; user: leave for FU-02.
 - 2026-12-01: ea-hub backend work runs in a separate git worktree so the docs checkout stays on the pm branch.
 - 2026-12-01: spec Q15 (bundle click tracking) was not in the user's answer list; default "no" applied.
+
+## QA gate answers (user, 2026-12-01)
+Test plan P1 APPROVED. OQ-1 throwaway MySQL DBs allowed (create/drop new schemas only). OQ-2 Playwright specs may be committed on ea-store-frontend `feature/2026-12-nav-categories-bundles-qa`. OQ-3 baseline "no new errors vs main" accepted. OQ-4 AC2 corrected in spec (unlocked pairs follow ea-hub). OQ-5 group product_count distinct accepted. pm defaults N1 (rel=sponsored kept), N4 (price optional), N5 (published = ProductPage status published), N6 (real Contact/About before P3 merge) accepted. User edits docs/WORKFLOW.md line 109 themselves.
