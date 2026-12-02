@@ -33,6 +33,9 @@ class SyncBundleToStore
             'items' => $bundle->eas()->get()
                 ->map(fn ($ea) => ['ea_slug' => $ea->slug, 'position' => (int) $ea->pivot->position])->values()->all(),
         ];
+        if ($bundle->type === Bundle::TYPE_MEMBERSHIP) {
+            $payload['plans'] = $bundle->plans ?: null;
+        }
         if ($image !== '') {
             $payload['image_url'] = $image;
         }
@@ -52,10 +55,13 @@ class SyncBundleToStore
         }
 
         $skipped = (array) ($result['skipped_items'] ?? []);
+        $kept = (array) ($result['skipped_locked'] ?? []);
+        $lines = array_filter([
+            $skipped ? 'Skipped (unknown in store): '.implode(', ', $skipped) : null,
+            $kept ? 'Kept by store editor: '.implode(', ', $kept) : null,
+        ]);
         $n = Notification::make()->title('Synced to store');
-        $skipped
-            ? $n->body('Skipped (unknown in store): '.implode(', ', $skipped))->warning()
-            : $n->success();
+        $lines ? $n->body(implode("\n", $lines))->warning() : $n->success();
         $n->send();
 
         return $result;

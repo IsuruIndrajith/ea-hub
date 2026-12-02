@@ -19,8 +19,10 @@ class Bundle extends Model implements HasMedia
 
     protected $fillable = [
         'type', 'name', 'slug', 'short_description', 'long_description', 'status',
-        'meta_title', 'meta_description', 'price_cents', 'checkout_product_id', 'checkout_variation_id',
+        'meta_title', 'meta_description', 'price_cents', 'checkout_product_id', 'checkout_variation_id', 'plans',
     ];
+
+    protected $casts = ['plans' => 'array'];
 
     public function eas(): BelongsToMany
     {

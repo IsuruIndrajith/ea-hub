@@ -103,7 +103,7 @@ class BundlesTest extends TestCase
     {
         $this->login();
         [$a, $bb, $c] = [$this->ea(), $this->ea(), $this->ea()];
-        $b = Bundle::factory()->create(['status' => 'published']);
+        $b = Bundle::factory()->create(['status' => 'published', 'checkout_product_id' => '1261']);
         Livewire::test(EditBundle::class, ['record' => $b->id])
             ->fillForm(['items' => [['ea_id' => $c->id], ['ea_id' => $a->id], ['ea_id' => $bb->id]]])
             ->call('save')->assertHasNoFormErrors();
@@ -143,7 +143,8 @@ class BundlesTest extends TestCase
     public function test_publish_and_unpublish_admin_only_and_sync(): void
     {
         $this->login('editor');
-        $b = Bundle::factory()->create();
+        $b = Bundle::factory()->create(['checkout_product_id' => '1261']);
+        $b->eas()->attach($this->ea()->id, ['position' => 0]);
         Livewire::test(EditBundle::class, ['record' => $b->id])->assertActionHidden('publish');
 
         $this->login('admin');

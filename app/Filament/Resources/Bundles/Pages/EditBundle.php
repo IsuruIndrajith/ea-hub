@@ -24,6 +24,11 @@ class EditBundle extends EditRecord
         return BundleSupport::fillItems($this->record, $data);
     }
 
+    protected function beforeSave(): void
+    {
+        BundleSupport::saveAllowed($this->record, $this->data) || $this->halt();
+    }
+
     protected function afterSave(): void
     {
         BundleSupport::afterSave($this->record, $this->data);
