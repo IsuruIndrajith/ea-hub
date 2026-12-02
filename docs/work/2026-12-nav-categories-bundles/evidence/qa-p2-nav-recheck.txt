@@ -1,0 +1,29 @@
+store :9112 sqlite scratch (migrated, 12 categories from API), vite :3112, fe f6be0f6 / be 691454b
+--- header anchors (SSR of /)
+<a  data-tsd-source="/src/components/SiteHeader.tsx:167:9" href="/" data-status="active" aria-current="page">
+<a  aria-label="Account" data-tsd-source="/src/components/SiteHeader.tsx:177:11" href="/account">
+<a  aria-label="Cart" data-tsd-source="/src/components/SiteHeader.tsx:180:11" href="/cart">
+<a  data-tsd-source="/src/components/SiteHeader.tsx:71:5" href="/tools">All Tools
+<a  data-tsd-source="/src/components/SiteHeader.tsx:71:5" href="/pairs/xauusd">XAUUSD
+<a  data-tsd-source="/src/components/SiteHeader.tsx:71:5" href="/pairs/btcusd">BTCUSD
+<a  data-tsd-source="/src/components/SiteHeader.tsx:71:5" href="/pairs/eurusd">EURUSD
+<a  data-tsd-source="/src/components/SiteHeader.tsx:71:5" href="/pairs/gbpusd">GBPUSD
+<a  data-tsd-source="/src/components/SiteHeader.tsx:71:5" href="/pairs/audcad">AUDCAD
+<a  data-tsd-source="/src/components/SiteHeader.tsx:71:5" href="/pairs/xagusd">XAGUSD
+<a  data-tsd-source="/src/components/SiteHeader.tsx:71:5" href="/forex-ea/mt4">Meta Trader 4
+<a  data-tsd-source="/src/components/SiteHeader.tsx:71:5" href="/forex-ea/mt5">Meta Trader 5
+<a  data-tsd-source="/src/components/SiteHeader.tsx:71:5" href="/forex-indicator/mt4">MT4 Indicator
+<a  data-tsd-source="/src/components/SiteHeader.tsx:71:5" href="/forex-indicator/mt5">MT5 Indicator
+<a  data-tsd-source="/src/components/SiteHeader.tsx:71:5" href="/low-drawdown-ea/mt4">Meta Trader 4
+<a  data-tsd-source="/src/components/SiteHeader.tsx:71:5" href="/low-drawdown-ea/mt5">Meta Trader 5
+<a  data-tsd-source="/src/components/SiteHeader.tsx:71:5" href="/myfxbook-ea">Myfxbook EA
+<a  data-tsd-source="/src/components/SiteHeader.tsx:71:5" href="/live-signal-ea">Live Signal EA
+<a  data-tsd-source="/src/components/SiteHeader.tsx:71:5" href="/source-code">Source Code
+<a  data-tsd-source="/src/components/SiteHeader.tsx:71:5" href="/memberships">Membership
+<a  data-tsd-source="/src/components/SiteHeader.tsx:71:5" href="/ea-bundles">EA Bundle
+header has href=/memberships: 1
+header has href=/ea-bundles: 1
+header has href=/forex-ea: 2
+header has href=/low-drawdown-ea: 2
+ Test Files  6 passed (6)
+      Tests  30 passed (30)

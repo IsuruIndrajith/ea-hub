@@ -1,0 +1,6 @@
+editor edit (EditBundle::mutateFormDataBeforeSave + update): qa-bundle locked=["long_description"]; qa-membership locked=["long_description"]
+hub re-sync after hub changed long_description + meta_title:
+{"data":{"hub_id":1,"slug":"qa-bundle",...,"locked_fields":["long_description"]},"skipped_items":[],"skipped_locked":["long_description"]}
+{"data":{"hub_id":3,"slug":"qa-membership",...,"locked_fields":["long_description"]},"skipped_items":[],"skipped_locked":["long_description"]}
+DB: qa-bundle   | EDITOR TEXT qa-bundle   | Meta qa-bundle   | ["long_description"]
+DB: qa-membership | EDITOR TEXT qa-membership | Meta qa-membership | ["long_description"]

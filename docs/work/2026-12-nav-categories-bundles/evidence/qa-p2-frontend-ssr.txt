@@ -1,0 +1,38 @@
+## /ea-bundles/qa-bundle
+HTTP 200
+product links:
+Binary file /tmp/qa/page.html matches
+buy hrefs:
+Binary file /tmp/qa/page.html matches
+risk-warning count: 1  commission text: 0
+## /memberships/qa-membership
+HTTP 200
+product links:
+Binary file /tmp/qa/page.html matches
+buy hrefs:
+Binary file /tmp/qa/page.html matches
+risk-warning count: 1  commission text: 0
+## /ea-bundles/qa-draft-bundle
+HTTP 404
+product links:
+buy hrefs:
+risk-warning count: 1  commission text: 0
+## /memberships/qa-draft-membership
+HTTP 404
+product links:
+buy hrefs:
+risk-warning count: 1  commission text: 0
+## /ea-bundles/qa-bundle
+product links:
+href="/product/qa-ea-one"
+href="/product/qa-ea-two"
+buy hrefs:
+href="https://bestforextool.com/checkout/?add-to-cart=1261&utm_source=top10ea&utm_medium=bundle_page&utm_campaign=qa-bundle"
+## /memberships/qa-membership
+product links:
+href="/product/qa-ea-one"
+href="/product/qa-ea-two"
+buy hrefs:
+href="https://bestforextool.com/checkout/?add-to-cart=1261&utm_source=top10ea&utm_medium=membership_page&utm_campaign=qa-membership"
+draft 404 page body title:
+<h1 class="text-7xl font-bold text-foreground" data-tsd-source="/src/routes/__root.tsx:26:9">404
