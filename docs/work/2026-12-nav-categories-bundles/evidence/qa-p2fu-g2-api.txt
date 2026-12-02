@@ -1,0 +1,30 @@
+AC3 items order [ 'qa-p2fu-ea-c-1', 'qa-p2fu-ea-a-1', 'qa-p2fu-ea-b-1' ] item_count 3 buy_url https://bestforextool.com/checkout/?add-to-cart=1261&utm_source=top10ea&utm_medium=bundle_page&utm_campaign=qa-p2fu-bundle plans []
+AC17 membership buy https://bestforextool.com/checkout/?add-to-cart=1261&utm_source=top10ea&utm_medium=membership_page&utm_campaign=qa-p2fu-membership&variation_id=2001 
+plans [{"label":"1 month","price":19,"buy_url":"https://bestforextool.com/checkout/?add-to-cart=1261&utm_source=top10ea&utm_medium=membership_page&utm_campaign=qa-p2fu-membership&variation_id=2001"},{"label":"1 year","price":null,"buy_url":"https://bestforextool.com/checkout/?add-to-cart=1261&utm_source=top10ea&utm_medium=membership_page&utm_campaign=qa-p2fu-membership&variation_id=2002"}] 
+plans[0]==top true
+AC16 item {"slug":"qa-p2fu-ea-c-1","name":"QA P2FU EA C","platform":"MT5","thumbnail_url":null,"rating":0,"short_description":"Short desc C","verdict":null,"price":null}
+AC16 item {"slug":"qa-p2fu-ea-a-1","name":"QA P2FU EA A","platform":"MT5","thumbnail_url":"http://localhost:9000/images/eas/3x-combo-ai-mt5-v32/zQhalpx6H36lUeYXOLuVJBxII0Z9sNqpt363A3Ab.jpg","rating":0,"short_description":"Short desc A","verdict":"Solid choice for patient traders. Long words here. Long words here. Long words here. Long words here. Long words here. Long words here. Long words here. Long…","price":99}
+AC16 item {"slug":"qa-p2fu-ea-b-1","name":"QA P2FU EA B","platform":"MT5","thumbnail_url":null,"rating":0,"short_description":"Short desc B","verdict":null,"price":null}
+verdict len 158 has forbidden chars false
+AC15 forbidden key paths in bundle detail = 0
+AC15 forbidden key paths in membership detail = 0
+AC15 forbidden key paths in bundles list = 0
+AC15 forbidden key paths in memberships list = 0
+AC15 buy_urls [
+  '"buy_url":"https://bestforextool.com/checkout/?add-to-cart=1765&utm_source=top10ea&utm_medium=bundle_page&utm_campaign=new-bundle&variation_id=1"',
+  '"buy_url":"https://bestforextool.com/checkout/?add-to-cart=1261&utm_source=top10ea&utm_medium=bundle_page&utm_campaign=qa-p2fu-bundle"',
+  '"buy_url":"https://bestforextool.com/checkout/?add-to-cart=1931&utm_source=top10ea&utm_medium=membership_page&utm_campaign=premium&variation_id=2"',
+  '"buy_url":"https://bestforextool.com/checkout/?add-to-cart=1261&utm_source=top10ea&utm_medium=membership_page&utm_campaign=qa-p2fu-membership&variation_id=2001"',
+  '"buy_url":"https://bestforextool.com/checkout/?add-to-cart=1261&utm_source=top10ea&utm_medium=membership_page&utm_campaign=qa-p2fu-membership&variation_id=2002"'
+]
+AC16 thumbnail http://localhost:9000/images/eas/3x-combo-ai-mt5-v32/zQhalpx6H36lUeYXOLuVJBxII0Z9sNqpt363A3Ab.jpg HTTP 200 image/jpeg
+404 unknown 404 list card item_count [ [ 'qa-p2fu-bundle', 3 ] ]
+AC21 SSR radios [
+  '<input type="radio" class="h-4 w-4 accent-primary" data-tsd-source="/src/components/PlanSelector.tsx:31:15" name="_R_34iiq_" checked="" value="0"/>',
+  '<input type="radio" class="h-4 w-4 accent-primary" data-tsd-source="/src/components/PlanSelector.tsx:31:15" name="_R_34iiq_" value="1"/>'
+]
+AC21 noscript []
+AC21 bestforextool hrefs [
+  'href="https://bestforextool.com/checkout/?add-to-cart=1261&amp;utm_source=top10ea&amp;utm_medium=membership_page&amp;utm_campaign=qa-p2fu-membership&amp;variation_id=2001"',
+  'href="https://bestforextool.com/checkout/?add-to-cart=1261&amp;utm_source=top10ea&amp;utm_medium=membership_page&amp;utm_campaign=qa-p2fu-membership&amp;variation_id=2002"'
+]

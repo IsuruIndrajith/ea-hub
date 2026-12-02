@@ -1,0 +1,4 @@
+qa-p2fu-bundle resync: {"data":{"hub_id":3,"slug":"qa-p2fu-bundle","type":"bundle","is_published":true,"locked_fields":["checkout_product_id","items"]},"skipped_items":[],"skipped_locked":["checkout_product_id","items"]}
+qa-p2fu-membership resync: {"data":{"hub_id":4,"slug":"qa-p2fu-membership","type":"membership","is_published":true,"locked_fields":["checkout_product_id","items","plans"]},"skipped_items":[],"skipped_locked":["checkout_product_id","items","plans"]}
+qa-p2fu-bundle desc= HUB RESYNC bundle desc | buy= add-to-cart=2222 | items= [ 'ea-b', 'ea-a', 'ea-c' ] | plans= []
+qa-p2fu-membership desc= HUB RESYNC membership desc | buy= add-to-cart=2222 | items= [ 'ea-b', 'ea-a' ] | plans= [["1 month",25,"variation_id=2001"],["12 months",null,"variation_id=2002"]]

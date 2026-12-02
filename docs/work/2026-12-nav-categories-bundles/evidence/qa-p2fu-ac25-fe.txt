@@ -1,0 +1,16 @@
+## vitest
+ RUN  v4.1.12 D:/EA_FOREX/Development/Top10EA.com/ea-store-frontend
+
+
+ Test Files  7 passed (7)
+      Tests  37 passed (37)
+   Start at  14:27:57
+   Duration  8.28s (transform 4.12s, setup 4.94s, import 11.85s, tests 332ms, environment 22.99s)
+
+## tsc
+9
+## build
+[32m✓ built in 2.44s[39m
+[36mℹ[39m Generated [36m.output/nitro.json[39m
+
+[90m[[90mnitro[90m][39m [32m✔[39m You can preview this build using [36mnpx vite preview[39m

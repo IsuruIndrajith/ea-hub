@@ -1,0 +1,7 @@
+{"data":{"hub_id":5,"slug":"qa-p2fu-draft","type":"bundle","is_published":false,"locked_fields":[]},"skipped_items":[],"skipped_locked":[]}
+B deactivated
+bundle items after B inactive [ 'qa-p2fu-ea-a-1', 'qa-p2fu-ea-c-1' ] item_count 2
+list item_count [ [ 'qa-p2fu-bundle', 2 ] ]
+draft API 404 | draft in list false
+draft page HTTP 404 shows 404 text true
+bundle page 200 B name in SSR false A true

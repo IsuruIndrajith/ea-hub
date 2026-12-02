@@ -1,0 +1,5 @@
+
+   INFO  Running migrations.  
+
+  2026_12_02_200000_add_plans_to_bundles_table .......................................................... 22.17ms DONE
+
