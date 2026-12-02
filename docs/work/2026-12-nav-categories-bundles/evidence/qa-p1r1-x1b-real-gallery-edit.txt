@@ -1,0 +1,4 @@
+== X1b real gallery edit on product 30 that has one hub-hosted gallery row
+id|slug|locked_fields
+30|qa-baseline-mt4-02|["extended.images"]
+[{"url":"\/images\/eas\/qa-baseline-mt4-02\/gallery\/CnMSNH7qLQrqrhhzTzMQ1aht3F5mU9836SZC7wZP.png","alt_text":"hub row","caption":"hub row","section":"overview"},{"url":"http:\/\/127.0.0.1:8101\/storage\/9\/hubimg.png","alt_text":"hub row","section":"overview"}]

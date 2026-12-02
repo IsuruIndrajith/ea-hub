@@ -1,0 +1,5 @@
+
+  Tests:    1 skipped, 64 passed (243 assertions)
+  Duration: 19.73s
+
+{"tool":"pint","result":"passed"}

@@ -1,0 +1,2 @@
+X9 run 1 (full trust-stability, in rest.out): /@375 and /@1440: 0 first-party issues, 21/21 third-party www.mql5.com widget 404/ERR_ABORTED (BUG-5, known). /tools@375: 1 first-party SSR 500 on /tools plus client timeout "The operation was aborted due to timeout" (28 issue lines). /forex-ea/mt5 @375/@1440, /tools@1440: 0.
+Re-runs of /tools @375 (21 loads each): run 2: issues=0, run 3: issues=0, run 4: see qa-p1r2-sequential.txt context

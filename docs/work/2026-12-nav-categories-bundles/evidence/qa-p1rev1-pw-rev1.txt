@@ -1,0 +1,12 @@
+Running 6 tests using 1 worker
+  ✓  1 tests\e2e\p1\rev1.spec.ts:15:1 › REV-01 title, h1, description and fallback intro follow '{parent} - {name}' (4.5s)
+  ✓  2 tests\e2e\p1\rev1.spec.ts:28:1 › REV-09 every risk warning instance has data-testid, footer included (8.6s)
+AXE /forex-ea/mt4@375: [none]
+  ✓  3 tests\e2e\p1\rev1.spec.ts:39:5 › axe /forex-ea/mt4 @375 (3.7s)
+AXE /tools@375: [none]
+  ✓  4 tests\e2e\p1\rev1.spec.ts:39:5 › axe /tools @375 (4.5s)
+AXE /forex-ea/mt4@1440: [none]
+  ✓  5 tests\e2e\p1\rev1.spec.ts:39:5 › axe /forex-ea/mt4 @1440 (3.6s)
+AXE /tools@1440: [none]
+  ✓  6 tests\e2e\p1\rev1.spec.ts:39:5 › axe /tools @1440 (4.5s)
+  6 passed (31.6s)

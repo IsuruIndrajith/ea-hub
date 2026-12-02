@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -39,6 +40,16 @@ class Ea extends Model implements HasMedia
     public function productPage(): HasOne
     {
         return $this->hasOne(ProductPage::class);
+    }
+
+    public function eaCategories(): BelongsToMany
+    {
+        return $this->belongsToMany(EaCategory::class, 'ea_ea_category');
+    }
+
+    public function currencyPairs(): BelongsToMany
+    {
+        return $this->belongsToMany(CurrencyPair::class, 'currency_pair_ea');
     }
 
     public function setReview(): HasOne

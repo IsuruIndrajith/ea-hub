@@ -1,0 +1,53 @@
+
+Running 8 tests using 1 worker
+
+AC19 h1="Meta Trader 5" api total=26 page2 cards=2
+  ✓  1 tests\e2e\p1\listing.spec.ts:21:3 › listing pages › AC19 /forex-ea/mt5 structure, 24 cards, pagination, page 2 count (6.6s)
+G5 DOM card counts mt5=0 xauusd=0 mt4=0
+  ✘  2 tests\e2e\p1\listing.spec.ts:44:3 › listing pages › G5 golden EA on /forex-ea/mt5 and /pairs/xauusd, NOT on /forex-ea/mt4; also /tools (10.8s)
+  ✓  3 tests\e2e\p1\listing.spec.ts:67:3 › listing pages › AC20a empty leaf: message, link to /tools, noindex in SSR (8.7s)
+AC20 skeleton visible during slow API (client nav): true
+  ✓  4 tests\e2e\p1\listing.spec.ts:78:3 › listing pages › AC20 error state and skeleton on client navigation (store down / slow) (18.5s)
+AC23 order tops {"h1":194,"filters":318,"risk":460,"grid":492}
+AC23 after search url= http://127.0.0.1:3101/tools?platform=MT5&currency_pair=xauusd&q=EA+2 count= 0 products
+AC23 totals none=33 MT4=3 MT4+xauusd=0 MT5+xauusd+q=0; url=http://127.0.0.1:3101/tools?platform=MT5&currency_pair=xauusd&q=EA+2
+  ✓  5 tests\e2e\p1\listing.spec.ts:105:3 › listing pages › AC23 /tools filters change URL and result set server-side (16.9s)
+  ✓  6 tests\e2e\p1\listing.spec.ts:159:3 › listing pages › AC18 inactive product hidden everywhere (5.9s)
+N8 {"/pairs/XAUUSD":404,"/pairs/xauusd/":307,"/forex-ea/MT5":404,"/forex-ea/mt5/":307,"/product/does-not-exist":404}
+  ✓  7 tests\e2e\p1\listing.spec.ts:174:3 › listing pages › N8 case and trailing slash variants (1.8s)
+  ✓  8 tests\e2e\p1\listing.spec.ts:186:3 › listing 375 › listing and tools render at 375 without overflow, screenshots (18.2s)
+
+
+  1) tests\e2e\p1\listing.spec.ts:44:3 › listing pages › G5 golden EA on /forex-ea/mt5 and /pairs/xauusd, NOT on /forex-ea/mt4; also /tools 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+    -   1,
+    -   1,
+    +   0,
+    +   0,
+        0,
+      ]
+
+      61 |     void bad404;
+      62 |     console.log(`G5 DOM card counts mt5=${mt5} xauusd=${pair} mt4=${mt4}`);
+    > 63 |     expect([mt5, pair, mt4]).toEqual(process.env.QA_G5_EXPECT ? JSON.parse(process.env.QA_G5_EXPECT) : [1, 1, 0]);
+         |                              ^
+      64 |     expect(bad, bad.join("\n")).toEqual([]);
+      65 |   });
+      66 |
+        at D:\EA_FOREX\Development\Top10EA.com\_qa_wt_fe\tests\e2e\p1\listing.spec.ts:63:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\listing-listing-pages-G5-g-c574f--on-forex-ea-mt4-also-tools\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\listing-listing-pages-G5-g-c574f--on-forex-ea-mt4-also-tools\error-context.md
+
+  1 failed
+    tests\e2e\p1\listing.spec.ts:44:3 › listing pages › G5 golden EA on /forex-ea/mt5 and /pairs/xauusd, NOT on /forex-ea/mt4; also /tools 
+  7 passed (1.5m)

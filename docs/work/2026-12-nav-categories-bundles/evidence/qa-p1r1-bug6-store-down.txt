@@ -1,0 +1,22 @@
+== BUG-6 store DOWN (nothing on :9101), web = 62f7ae9 src build on :3101, curl time_total. Clean parallel pass (all paths at once), then sequential pass
+-- parallel pass
+/robots.txt            200 0.013796s
+/sitemap.xml           503 0.010733s
+/account               200 0.832212s
+/category/foo          404 0.819173s
+/nope                  404 7.089150s
+/cart                  500 7.045851s
+/setting-reviews       500 7.039401s
+/                      500 7.019829s
+/tools                 500 7.053593s
+/forex-ea/mt5/x        404 7.027713s
+/forex-ea/mt5          500 7.045621s
+/pairs/xauusd          500 7.067722s
+/product/nope          500 7.062441s
+/blog/foo              500 7.028106s
+/zzz/yyy               404 7.020540s
+/wp-login.php          404 7.063362s
+-- sequential pass 1 (from earlier same session, store down; passes 1-2 identical): /nope 404 7.22s, /account 200 0.84s, /cart 500 7.06s, / 500 7.05s, /tools 500 7.05s, /forex-ea/mt5 500 7.03s, /forex-ea/mt5/x 404 7.04s, /pairs/xauusd 500 7.03s, /product/nope 500 7.02s, /robots.txt 200 0.003s, /sitemap.xml 503 0.012s, /category/foo 404 0.82s, /blog/foo 500 7.03s, /zzz/yyy 404 7.03s
+-- BEFORE fix (qa-p1-x8-store-down-ssr.txt, 343b05e): every SSR path 10.75-10.87 s, /nope 500, /account 200 10.8s
+-- MAIN with store down (qa-p1-x8-main-baseline-store-down.txt): / 500 7.26s, /cart 500 7.06s, /setting-reviews 500 7.03s, /account 200 0.014s, /nope 404 0.004s
+-- cause check: root QueryClient (src/router.tsx) retries 5xx/network errors up to 3x with default backoff 1+2+4 = 7 s; the 800 ms withCap in __root does not stop the SSR response waiting for it

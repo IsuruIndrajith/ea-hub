@@ -1,0 +1,656 @@
+
+Running 38 tests using 1 worker
+
+AC19 h1="Meta Trader 5" api total=26 page2 cards=2
+  ✓   1 tests\e2e\p1\listing.spec.ts:21:3 › listing pages › AC19 /forex-ea/mt5 structure, 24 cards, pagination, page 2 count (6.4s)
+G5 DOM card counts mt5=0 xauusd=0 mt4=0
+  ✘   2 tests\e2e\p1\listing.spec.ts:44:3 › listing pages › G5 golden EA on /forex-ea/mt5 and /pairs/xauusd, NOT on /forex-ea/mt4; also /tools (10.7s)
+  ✓   3 tests\e2e\p1\listing.spec.ts:67:3 › listing pages › AC20a empty leaf: message, link to /tools, noindex in SSR (4.7s)
+AC20 skeleton visible during slow API (client nav): true
+  ✓   4 tests\e2e\p1\listing.spec.ts:78:3 › listing pages › AC20 error state and skeleton on client navigation (store down / slow) (16.9s)
+AC23 order tops {"h1":194,"filters":318,"risk":460,"grid":492}
+AC23 after search url= http://127.0.0.1:3101/tools?platform=MT5&currency_pair=xauusd&q=EA+2 count= 0 products
+AC23 totals none=32 MT4=3 MT4+xauusd=0 MT5+xauusd+q=0; url=http://127.0.0.1:3101/tools?platform=MT5&currency_pair=xauusd&q=EA+2
+  ✓   5 tests\e2e\p1\listing.spec.ts:105:3 › listing pages › AC23 /tools filters change URL and result set server-side (14.9s)
+  ✓   6 tests\e2e\p1\listing.spec.ts:159:3 › listing pages › AC18 inactive product hidden everywhere (5.4s)
+N8 {"/pairs/XAUUSD":404,"/pairs/xauusd/":307,"/forex-ea/MT5":404,"/forex-ea/mt5/":307,"/product/does-not-exist":404}
+  ✓   7 tests\e2e\p1\listing.spec.ts:174:3 › listing pages › N8 case and trailing slash variants (2.1s)
+  ✓   8 tests\e2e\p1\listing.spec.ts:186:3 › listing 375 › listing and tools render at 375 without overflow, screenshots (17.7s)
+BUG8 @320 top-of-page bar {"display":"block","position":"sticky","bottom":700,"height":125} vh 700
+BUG8 @320 bottom state {"footerTop":419,"footerBottom":700,"vh":700,"scrollH":3473,"docW":320,"vw":320,"barVisible":true,"barTop":198,"barBottom":323,"overlapsFooter":false,"footerLinks":7,"coveredLinks":[],"riskInBar":true,"riskText":"Trading forex involves significant risk and may not be suita","riskClipped":false,"blankBelowFooter":0}
+  ✓   9 tests\e2e\p1\rerun1.spec.ts:8:3 › BUG-8 sticky bar vs footer @320 (3.1s)
+BUG8 @375 top-of-page bar {"display":"block","position":"sticky","bottom":700,"height":125} vh 700
+BUG8 @375 bottom state {"footerTop":435,"footerBottom":700,"vh":700,"scrollH":3732,"docW":375,"vw":375,"barVisible":true,"barTop":214,"barBottom":339,"overlapsFooter":false,"footerLinks":7,"coveredLinks":[],"riskInBar":true,"riskText":"Trading forex involves significant risk and may not be suita","riskClipped":false,"blankBelowFooter":0}
+  ✓  10 tests\e2e\p1\rerun1.spec.ts:8:3 › BUG-8 sticky bar vs footer @375 (3.2s)
+BUG8 @1440 top-of-page bar {"display":"none","position":"sticky","bottom":0,"height":0} vh 900
+BUG8 @1440 bottom state {"footerTop":751,"footerBottom":900,"vh":900,"scrollH":1790,"docW":1440,"vw":1440,"barVisible":false,"barTop":0,"barBottom":0,"overlapsFooter":false,"footerLinks":7,"coveredLinks":[],"riskInBar":true,"riskText":"Trading forex involves significant risk and may not be suita","riskClipped":false,"blankBelowFooter":0}
+  ✓  11 tests\e2e\p1\rerun1.spec.ts:8:3 › BUG-8 sticky bar vs footer @1440 (4.4s)
+AC27 related @375 {"risk":true,"riskVisible":true,"riskTop":-586,"firstBtnTop":-114,"buyButtons":4,"gridTag":"DIV"}
+  ✓  12 tests\e2e\p1\rerun1.spec.ts:73:3 › AC27 related products risk warning @375 (3.1s)
+AC27 related @1440 {"risk":true,"riskVisible":true,"riskTop":250,"firstBtnTop":641,"buyButtons":4,"gridTag":"DIV"}
+  ✓  13 tests\e2e\p1\rerun1.spec.ts:73:3 › AC27 related products risk warning @1440 (3.2s)
+X9 /@375: 21 loads, issues=67 requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED || http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html || console.error: Failed to load resource: the server responded with a status of 404 ()
+  ✘  14 tests\e2e\p1\trust-stability.spec.ts:26:7 › X9 20 reloads, zero console/network errors › 20 reloads / @375 (1.1m)
+X9 /tools@375: 21 loads, issues=28 http 500: http://127.0.0.1:3101/tools || console.error: Failed to load resource: the server responded with a status of 500 () || console.error: Error: The operation was aborted due to timeout
+    at http://127.0.0.1:3101/tools:1:20658
+    at http://127.0.0.1:3101/tools:1:20722
+  ✘  15 tests\e2e\p1\trust-stability.spec.ts:26:7 › X9 20 reloads, zero console/network errors › 20 reloads /tools @375 (56.7s)
+X9 /forex-ea/mt5@375: 21 loads, issues=0 
+  ✓  16 tests\e2e\p1\trust-stability.spec.ts:26:7 › X9 20 reloads, zero console/network errors › 20 reloads /forex-ea/mt5 @375 (31.4s)
+X9 /@1440: 21 loads, issues=63 requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED || http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html || console.error: Failed to load resource: the server responded with a status of 404 ()
+  ✘  17 tests\e2e\p1\trust-stability.spec.ts:26:7 › X9 20 reloads, zero console/network errors › 20 reloads / @1440 (54.1s)
+X9 /tools@1440: 21 loads, issues=0 
+  ✓  18 tests\e2e\p1\trust-stability.spec.ts:26:7 › X9 20 reloads, zero console/network errors › 20 reloads /tools @1440 (43.7s)
+X9 /forex-ea/mt5@1440: 21 loads, issues=0 
+  ✓  19 tests\e2e\p1\trust-stability.spec.ts:26:7 › X9 20 reloads, zero console/network errors › 20 reloads /forex-ea/mt5 @1440 (29.8s)
+AC27 /@375: risk-warning=1 visible=1 buy buttons (dom)=8
+AC27 /@375 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /@375: ["sponsored noopener noreferrer"]
+AC27 /tools@375: risk-warning=1 visible=1 buy buttons (dom)=24
+AC27 /tools@375 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /tools@375: ["sponsored noopener noreferrer"]
+AC27 /forex-ea/mt5@375: risk-warning=1 visible=1 buy buttons (dom)=24
+AC27 /forex-ea/mt5@375 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /forex-ea/mt5@375: ["sponsored noopener noreferrer"]
+AC27 /pairs/xauusd@375: risk-warning=1 visible=1 buy buttons (dom)=24
+AC27 /pairs/xauusd@375 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /pairs/xauusd@375: ["sponsored noopener noreferrer"]
+AC27 /product/qa-baseline-mt5-01@375: risk-warning=3 visible=3 buy buttons (dom)=7
+AC27 /product/qa-baseline-mt5-01@375 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /product/qa-baseline-mt5-01@375: ["sponsored noopener noreferrer"]
+  ✓  20 tests\e2e\p1\trust-stability.spec.ts:43:5 › AC27 risk warning near every Buy button, no affiliate disclosure › AC27 @375 (16.2s)
+AC27 /@1440: risk-warning=1 visible=1 buy buttons (dom)=8
+AC27 /@1440 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /@1440: ["sponsored noopener noreferrer"]
+AC27 /tools@1440: risk-warning=1 visible=1 buy buttons (dom)=24
+AC27 /tools@1440 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /tools@1440: ["sponsored noopener noreferrer"]
+AC27 /forex-ea/mt5@1440: risk-warning=1 visible=1 buy buttons (dom)=24
+AC27 /forex-ea/mt5@1440 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /forex-ea/mt5@1440: ["sponsored noopener noreferrer"]
+AC27 /pairs/xauusd@1440: risk-warning=1 visible=1 buy buttons (dom)=24
+AC27 /pairs/xauusd@1440 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /pairs/xauusd@1440: ["sponsored noopener noreferrer"]
+AC27 /product/qa-baseline-mt5-01@1440: risk-warning=3 visible=2 buy buttons (dom)=7
+AC27 /product/qa-baseline-mt5-01@1440 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /product/qa-baseline-mt5-01@1440: ["sponsored noopener noreferrer"]
+  ✓  21 tests\e2e\p1\trust-stability.spec.ts:43:5 › AC27 risk warning near every Buy button, no affiliate disclosure › AC27 @1440 (14.6s)
+AXE /@375: total=0 serious/critical=0 []
+  ✓  22 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe / @375 (4.6s)
+AXE /tools@375: total=0 serious/critical=0 []
+  ✓  23 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /tools @375 (4.4s)
+AXE /forex-ea/mt5@375: total=0 serious/critical=0 []
+  ✓  24 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /forex-ea/mt5 @375 (5.0s)
+AXE /pairs/xauusd@375: total=0 serious/critical=0 []
+  ✓  25 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /pairs/xauusd @375 (4.2s)
+AXE /low-drawdown-ea/mt4@375: total=0 serious/critical=0 []
+  ✓  26 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /low-drawdown-ea/mt4 @375 (3.3s)
+AXE /nope-404@375: total=0 serious/critical=0 []
+  ✓  27 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /nope-404 @375 (3.0s)
+AXE /product/qa-baseline-mt5-01@375: total=0 serious/critical=0 []
+  ✓  28 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /product/qa-baseline-mt5-01 @375 (3.7s)
+AXE /cart@375: total=1 serious/critical=1 [link-in-text-block:serious:1]
+  ✘  29 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /cart @375 (4.0s)
+AXE /@1440: total=0 serious/critical=0 []
+  ✓  30 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe / @1440 (5.6s)
+AXE /tools@1440: total=0 serious/critical=0 []
+  ✓  31 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /tools @1440 (4.2s)
+AXE /forex-ea/mt5@1440: total=0 serious/critical=0 []
+  ✓  32 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /forex-ea/mt5 @1440 (3.9s)
+AXE /pairs/xauusd@1440: total=0 serious/critical=0 []
+  ✓  33 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /pairs/xauusd @1440 (3.7s)
+AXE /low-drawdown-ea/mt4@1440: total=0 serious/critical=0 []
+  ✓  34 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /low-drawdown-ea/mt4 @1440 (3.1s)
+AXE /nope-404@1440: total=0 serious/critical=0 []
+  ✓  35 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /nope-404 @1440 (3.1s)
+AXE /product/qa-baseline-mt5-01@1440: total=0 serious/critical=0 []
+  ✓  36 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /product/qa-baseline-mt5-01 @1440 (4.2s)
+AXE /cart@1440: total=1 serious/critical=1 [link-in-text-block:serious:1]
+  ✘  37 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /cart @1440 (3.6s)
+X5 @375 {"bar":false,"rwClipped":null,"btnH":125} sticky count 1
+X5 @375 footer bottom after scroll=700 viewport=700
+X5 @320 {"bar":false,"rwClipped":null,"btnH":125} sticky count 1
+X5 @320 footer bottom after scroll=700 viewport=700
+  ✓  38 tests\e2e\p1\trust-stability.spec.ts:108:1 › X5 sticky buy bar at 375 and 320 does not hide content (7.6s)
+
+
+  1) tests\e2e\p1\listing.spec.ts:44:3 › listing pages › G5 golden EA on /forex-ea/mt5 and /pairs/xauusd, NOT on /forex-ea/mt4; also /tools 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+    -   1,
+    -   1,
+    +   0,
+    +   0,
+        0,
+      ]
+
+      61 |     void bad404;
+      62 |     console.log(`G5 DOM card counts mt5=${mt5} xauusd=${pair} mt4=${mt4}`);
+    > 63 |     expect([mt5, pair, mt4]).toEqual(process.env.QA_G5_EXPECT ? JSON.parse(process.env.QA_G5_EXPECT) : [1, 1, 0]);
+         |                              ^
+      64 |     expect(bad, bad.join("\n")).toEqual([]);
+      65 |   });
+      66 |
+        at D:\EA_FOREX\Development\Top10EA.com\_qa_wt_fe\tests\e2e\p1\listing.spec.ts:63:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\listing-listing-pages-G5-g-c574f--on-forex-ea-mt4-also-tools\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\listing-listing-pages-G5-g-c574f--on-forex-ea-mt4-also-tools\error-context.md
+
+  2) tests\e2e\p1\trust-stability.spec.ts:26:7 › X9 20 reloads, zero console/network errors › 20 reloads / @375 
+
+    Error: requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    http 500: http://127.0.0.1:3101/
+    console.error: Failed to load resource: the server responded with a status of 500 ()
+    console.error: Error: The operation was aborted due to timeout
+        at http://127.0.0.1:3101/:1:18843
+        at http://127.0.0.1:3101/:1:18907
+    pageerror: Minified React error #520; visit https://react.dev/errors/520 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    http 500: http://127.0.0.1:3101/
+    console.error: Failed to load resource: the server responded with a status of 500 ()
+    console.error: Error: The operation was aborted due to timeout
+        at http://127.0.0.1:3101/:1:18813
+        at http://127.0.0.1:3101/:1:18877
+    pageerror: Minified React error #520; visit https://react.dev/errors/520 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    http 500: http://127.0.0.1:3101/
+    console.error: Failed to load resource: the server responded with a status of 500 ()
+    console.error: Error: The operation was aborted due to timeout
+        at http://127.0.0.1:3101/:1:18813
+        at http://127.0.0.1:3101/:1:18877
+    pageerror: Minified React error #520; visit https://react.dev/errors/520 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    http 500: http://127.0.0.1:3101/
+    console.error: Failed to load resource: the server responded with a status of 500 ()
+    console.error: Error: The operation was aborted due to timeout
+        at http://127.0.0.1:3101/:1:18813
+        at http://127.0.0.1:3101/:1:18877
+    pageerror: Minified React error #520; visit https://react.dev/errors/520 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 77
+
+    - Array []
+    + Array [
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "http 500: http://127.0.0.1:3101/",
+    +   "console.error: Failed to load resource: the server responded with a status of 500 ()",
+    +   "console.error: Error: The operation was aborted due to timeout
+    +     at http://127.0.0.1:3101/:1:18843
+    +     at http://127.0.0.1:3101/:1:18907",
+    +   "pageerror: Minified React error #520; visit https://react.dev/errors/520 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    +   "http 500: http://127.0.0.1:3101/",
+    +   "console.error: Failed to load resource: the server responded with a status of 500 ()",
+    +   "console.error: Error: The operation was aborted due to timeout
+    +     at http://127.0.0.1:3101/:1:18813
+    +     at http://127.0.0.1:3101/:1:18877",
+    +   "pageerror: Minified React error #520; visit https://react.dev/errors/520 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    +   "http 500: http://127.0.0.1:3101/",
+    +   "console.error: Failed to load resource: the server responded with a status of 500 ()",
+    +   "console.error: Error: The operation was aborted due to timeout
+    +     at http://127.0.0.1:3101/:1:18813
+    +     at http://127.0.0.1:3101/:1:18877",
+    +   "pageerror: Minified React error #520; visit https://react.dev/errors/520 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    +   "http 500: http://127.0.0.1:3101/",
+    +   "console.error: Failed to load resource: the server responded with a status of 500 ()",
+    +   "console.error: Error: The operation was aborted due to timeout
+    +     at http://127.0.0.1:3101/:1:18813
+    +     at http://127.0.0.1:3101/:1:18877",
+    +   "pageerror: Minified React error #520; visit https://react.dev/errors/520 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    + ]
+        at http://127.0.0.1:3101/:1:18843
+        at http://127.0.0.1:3101/:1:18907
+        at http://127.0.0.1:3101/:1:18813
+        at http://127.0.0.1:3101/:1:18877
+        at http://127.0.0.1:3101/:1:18813
+        at http://127.0.0.1:3101/:1:18877
+        at http://127.0.0.1:3101/:1:18813
+        at http://127.0.0.1:3101/:1:18877
+        at D:\EA_FOREX\Development\Top10EA.com\_qa_wt_fe\tests\e2e\p1\trust-stability.spec.ts:35:37
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\trust-stability-X9-20-relo-9cce9-twork-errors-20-reloads-375\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\trust-stability-X9-20-relo-9cce9-twork-errors-20-reloads-375\error-context.md
+
+  3) tests\e2e\p1\trust-stability.spec.ts:26:7 › X9 20 reloads, zero console/network errors › 20 reloads /tools @375 
+
+    Error: http 500: http://127.0.0.1:3101/tools
+    console.error: Failed to load resource: the server responded with a status of 500 ()
+    console.error: Error: The operation was aborted due to timeout
+        at http://127.0.0.1:3101/tools:1:20658
+        at http://127.0.0.1:3101/tools:1:20722
+    pageerror: Minified React error #520; visit https://react.dev/errors/520 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    http 500: http://127.0.0.1:3101/tools
+    console.error: Failed to load resource: the server responded with a status of 500 ()
+    console.error: Error: The operation was aborted due to timeout
+        at http://127.0.0.1:3101/tools:1:20658
+        at http://127.0.0.1:3101/tools:1:20722
+    pageerror: Minified React error #520; visit https://react.dev/errors/520 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    http 500: http://127.0.0.1:3101/tools
+    console.error: Failed to load resource: the server responded with a status of 500 ()
+    console.error: Error: The operation was aborted due to timeout
+        at http://127.0.0.1:3101/tools:1:20658
+        at http://127.0.0.1:3101/tools:1:20722
+    pageerror: Minified React error #520; visit https://react.dev/errors/520 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    http 500: http://127.0.0.1:3101/tools
+    console.error: Failed to load resource: the server responded with a status of 500 ()
+    console.error: Error: The operation was aborted due to timeout
+        at http://127.0.0.1:3101/tools:1:20658
+        at http://127.0.0.1:3101/tools:1:20722
+    pageerror: Minified React error #520; visit https://react.dev/errors/520 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    http 500: http://127.0.0.1:3101/tools
+    console.error: Failed to load resource: the server responded with a status of 500 ()
+    console.error: Error: The operation was aborted due to timeout
+        at http://127.0.0.1:3101/tools:1:20658
+        at http://127.0.0.1:3101/tools:1:20722
+    pageerror: Minified React error #520; visit https://react.dev/errors/520 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    http 500: http://127.0.0.1:3101/tools
+    console.error: Failed to load resource: the server responded with a status of 500 ()
+    console.error: Error: The operation was aborted due to timeout
+        at http://127.0.0.1:3101/tools:1:20658
+        at http://127.0.0.1:3101/tools:1:20722
+    pageerror: Minified React error #520; visit https://react.dev/errors/520 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    http 500: http://127.0.0.1:3101/tools
+    console.error: Failed to load resource: the server responded with a status of 500 ()
+    console.error: Error: The operation was aborted due to timeout
+        at http://127.0.0.1:3101/tools:1:20658
+        at http://127.0.0.1:3101/tools:1:20722
+    pageerror: Minified React error #520; visit https://react.dev/errors/520 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 44
+
+    - Array []
+    + Array [
+    +   "http 500: http://127.0.0.1:3101/tools",
+    +   "console.error: Failed to load resource: the server responded with a status of 500 ()",
+    +   "console.error: Error: The operation was aborted due to timeout
+    +     at http://127.0.0.1:3101/tools:1:20658
+    +     at http://127.0.0.1:3101/tools:1:20722",
+    +   "pageerror: Minified React error #520; visit https://react.dev/errors/520 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    +   "http 500: http://127.0.0.1:3101/tools",
+    +   "console.error: Failed to load resource: the server responded with a status of 500 ()",
+    +   "console.error: Error: The operation was aborted due to timeout
+    +     at http://127.0.0.1:3101/tools:1:20658
+    +     at http://127.0.0.1:3101/tools:1:20722",
+    +   "pageerror: Minified React error #520; visit https://react.dev/errors/520 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    +   "http 500: http://127.0.0.1:3101/tools",
+    +   "console.error: Failed to load resource: the server responded with a status of 500 ()",
+    +   "console.error: Error: The operation was aborted due to timeout
+    +     at http://127.0.0.1:3101/tools:1:20658
+    +     at http://127.0.0.1:3101/tools:1:20722",
+    +   "pageerror: Minified React error #520; visit https://react.dev/errors/520 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    +   "http 500: http://127.0.0.1:3101/tools",
+    +   "console.error: Failed to load resource: the server responded with a status of 500 ()",
+    +   "console.error: Error: The operation was aborted due to timeout
+    +     at http://127.0.0.1:3101/tools:1:20658
+    +     at http://127.0.0.1:3101/tools:1:20722",
+    +   "pageerror: Minified React error #520; visit https://react.dev/errors/520 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    +   "http 500: http://127.0.0.1:3101/tools",
+    +   "console.error: Failed to load resource: the server responded with a status of 500 ()",
+    +   "console.error: Error: The operation was aborted due to timeout
+    +     at http://127.0.0.1:3101/tools:1:20658
+    +     at http://127.0.0.1:3101/tools:1:20722",
+    +   "pageerror: Minified React error #520; visit https://react.dev/errors/520 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    +   "http 500: http://127.0.0.1:3101/tools",
+    +   "console.error: Failed to load resource: the server responded with a status of 500 ()",
+    +   "console.error: Error: The operation was aborted due to timeout
+    +     at http://127.0.0.1:3101/tools:1:20658
+    +     at http://127.0.0.1:3101/tools:1:20722",
+    +   "pageerror: Minified React error #520; visit https://react.dev/errors/520 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    +   "http 500: http://127.0.0.1:3101/tools",
+    +   "console.error: Failed to load resource: the server responded with a status of 500 ()",
+    +   "console.error: Error: The operation was aborted due to timeout
+    +     at http://127.0.0.1:3101/tools:1:20658
+    +     at http://127.0.0.1:3101/tools:1:20722",
+    +   "pageerror: Minified React error #520; visit https://react.dev/errors/520 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+    + ]
+        at http://127.0.0.1:3101/tools:1:20658
+        at http://127.0.0.1:3101/tools:1:20722
+        at http://127.0.0.1:3101/tools:1:20658
+        at http://127.0.0.1:3101/tools:1:20722
+        at http://127.0.0.1:3101/tools:1:20658
+        at http://127.0.0.1:3101/tools:1:20722
+        at http://127.0.0.1:3101/tools:1:20658
+        at http://127.0.0.1:3101/tools:1:20722
+        at http://127.0.0.1:3101/tools:1:20658
+        at http://127.0.0.1:3101/tools:1:20722
+        at http://127.0.0.1:3101/tools:1:20658
+        at http://127.0.0.1:3101/tools:1:20722
+        at http://127.0.0.1:3101/tools:1:20658
+        at http://127.0.0.1:3101/tools:1:20722
+        at D:\EA_FOREX\Development\Top10EA.com\_qa_wt_fe\tests\e2e\p1\trust-stability.spec.ts:35:37
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\trust-stability-X9-20-relo-cadca-errors-20-reloads-tools-375\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\trust-stability-X9-20-relo-cadca-errors-20-reloads-tools-375\error-context.md
+
+  4) tests\e2e\p1\trust-stability.spec.ts:26:7 › X9 20 reloads, zero console/network errors › 20 reloads / @1440 
+
+    Error: requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+    requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED
+    http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html
+    console.error: Failed to load resource: the server responded with a status of 404 ()
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 65
+
+    - Array []
+    + Array [
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    +   "requestfailed: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html net::ERR_ABORTED",
+    +   "http 404: https://www.mql5.com/en/market/widget?mt=5&category=expert&count=28&totalcount=200&fw=html",
+    +   "console.error: Failed to load resource: the server responded with a status of 404 ()",
+    + ]
+
+      33 |         }
+      34 |         console.log(`X9 ${path}@${vp.width}: 21 loads, issues=${bad.length} ${bad.slice(0, 3).join(" || ")}`);
+    > 35 |         expect(bad, bad.join("\n")).toEqual([]);
+         |                                     ^
+      36 |       });
+      37 |     }
+      38 |   }
+        at D:\EA_FOREX\Development\Top10EA.com\_qa_wt_fe\tests\e2e\p1\trust-stability.spec.ts:35:37
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\trust-stability-X9-20-relo-bdc95-work-errors-20-reloads-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\trust-stability-X9-20-relo-bdc95-work-errors-20-reloads-1440\error-context.md
+
+  5) tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /cart @375 ───────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "link-in-text-block",
+    + ]
+
+      100 |         const bad = r.violations.filter((v) => ["serious", "critical"].includes(v.impact ?? ""));
+      101 |         console.log(`AXE ${path}@${vp.width}: total=${r.violations.length} serious/critical=${bad.length} [${r.violations.map((v) => `${v.id}:${v.impact}:${v.nodes.length}`).join(", ")}]`);
+    > 102 |         expect(bad.map((b) => b.id)).toEqual([]);
+          |                                      ^
+      103 |       });
+      104 |     }
+      105 |   }
+        at D:\EA_FOREX\Development\Top10EA.com\_qa_wt_fe\tests\e2e\p1\trust-stability.spec.ts:102:38
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\trust-stability-FE3-axe-full-pages-axe-cart-375\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\trust-stability-FE3-axe-full-pages-axe-cart-375\error-context.md
+
+  6) tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /cart @1440 ──────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "link-in-text-block",
+    + ]
+
+      100 |         const bad = r.violations.filter((v) => ["serious", "critical"].includes(v.impact ?? ""));
+      101 |         console.log(`AXE ${path}@${vp.width}: total=${r.violations.length} serious/critical=${bad.length} [${r.violations.map((v) => `${v.id}:${v.impact}:${v.nodes.length}`).join(", ")}]`);
+    > 102 |         expect(bad.map((b) => b.id)).toEqual([]);
+          |                                      ^
+      103 |       });
+      104 |     }
+      105 |   }
+        at D:\EA_FOREX\Development\Top10EA.com\_qa_wt_fe\tests\e2e\p1\trust-stability.spec.ts:102:38
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\trust-stability-FE3-axe-full-pages-axe-cart-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\trust-stability-FE3-axe-full-pages-axe-cart-1440\error-context.md
+
+  6 failed
+    tests\e2e\p1\listing.spec.ts:44:3 › listing pages › G5 golden EA on /forex-ea/mt5 and /pairs/xauusd, NOT on /forex-ea/mt4; also /tools 
+    tests\e2e\p1\trust-stability.spec.ts:26:7 › X9 20 reloads, zero console/network errors › 20 reloads / @375 
+    tests\e2e\p1\trust-stability.spec.ts:26:7 › X9 20 reloads, zero console/network errors › 20 reloads /tools @375 
+    tests\e2e\p1\trust-stability.spec.ts:26:7 › X9 20 reloads, zero console/network errors › 20 reloads / @1440 
+    tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /cart @375 ────────────────
+    tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /cart @1440 ───────────────
+  32 passed (8.2m)
+DONE

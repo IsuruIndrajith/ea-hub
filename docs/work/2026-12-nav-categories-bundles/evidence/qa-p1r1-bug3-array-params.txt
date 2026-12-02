@@ -1,0 +1,25 @@
+=== BUG-3 re-run, store 3082581
+http://127.0.0.1:9101/api/products?ea_category[]=x -> 200 {"data":[{"id":1,"slug":"qa-legacy-01","name":"QA Baseline L
+http://127.0.0.1:9101/api/products?currency_pair[]=x -> 200 {"data":[{"id":1,"slug":"qa-legacy-01","name":"QA Baseline L
+http://127.0.0.1:9101/api/products?q[]=x -> 200 {"data":[{"id":1,"slug":"qa-legacy-01","name":"QA Baseline L
+http://127.0.0.1:9101/api/products?platform[]=x -> 200 {"data":[{"id":1,"slug":"qa-legacy-01","name":"QA Baseline L
+http://127.0.0.1:9101/api/products?sort[]=x -> 200 {"data":[{"id":1,"slug":"qa-legacy-01","name":"QA Baseline L
+http://127.0.0.1:9101/api/products?page[]=1 -> 200 {"data":[{"id":1,"slug":"qa-legacy-01","name":"QA Baseline L
+http://127.0.0.1:9101/api/products?per_page[]=1 -> 200 {"data":[{"id":1,"slug":"qa-legacy-01","name":"QA Baseline L
+http://127.0.0.1:9101/api/products?ea_category[a][b]=x -> 200 {"data":[{"id":1,"slug":"qa-legacy-01","name":"QA Baseline L
+http://127.0.0.1:9101/api/products?q[0]=a&q[1]=b -> 200 {"data":[{"id":1,"slug":"qa-legacy-01","name":"QA Baseline L
+http://127.0.0.1:9101/api/products?ea_category[]= -> 200 {"data":[{"id":1,"slug":"qa-legacy-01","name":"QA Baseline L
+http://127.0.0.1:9101/api/products?sort=;drop -> 200 {"data":[{"id":1,"slug":"qa-legacy-01","name":"QA Baseline L
+http://127.0.0.1:9101/api/products?q=%00 -> 200 {"data":[{"id":1,"slug":"qa-legacy-01","name":"QA Baseline L
+http://127.0.0.1:9101/api/products?ea_category=forex-ea-mt5&currency_pair[]=x -> 200 {"data":[{"id":3,"slug":"qa-baseline-mt5-01","name":"QA Base
+-- scalar still filters:
+mt5 total 26
+-- frontend
+http://127.0.0.1:3101/tools?q[]=x -> 200 0.884069s
+http://127.0.0.1:3101/tools?ea_category[]=x -> 200 1.060114s
+http://127.0.0.1:3101/tools?currency_pair[]=x -> 200 1.006027s
+http://127.0.0.1:3101/tools?platform[]=x -> 200 1.068956s
+http://127.0.0.1:3101/tools?page[]=2 -> 200 0.994203s
+http://127.0.0.1:9101/api/products -> items 32
+http://127.0.0.1:9101/api/products?ea_category[]=forex-ea-mt4 -> items 32
+http://127.0.0.1:9101/api/products?ea_category=forex-ea-mt4 -> items 3

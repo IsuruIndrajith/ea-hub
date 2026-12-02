@@ -1,0 +1,2 @@
+_qa_wt_base {"errors":9319,"warnings":9,"rules":{"prettier/prettier":9319,"react-refresh/only-export-components":9}}
+_qa_wt_fe {"errors":10467,"warnings":9,"rules":{"prettier/prettier":10467,"react-refresh/only-export-components":9}}

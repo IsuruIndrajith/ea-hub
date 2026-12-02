@@ -7,6 +7,7 @@ use App\Models\Ea;
 use App\Services\CheckoutUrlBuilder;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Schema;
 use RuntimeException;
 use Tests\TestCase;
@@ -104,6 +105,7 @@ class CheckoutFieldsTest extends TestCase
 
     public function test_publish_does_not_throw_guard_when_checkout_product_id_set(): void
     {
+        Http::fake(['*' => Http::response(['data' => []], 200)]); // no real store call
         $ea = Ea::factory()->create(['checkout_product_id' => '1261']);
 
         $guardThrew = false;

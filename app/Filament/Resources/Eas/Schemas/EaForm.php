@@ -2,9 +2,13 @@
 
 namespace App\Filament\Resources\Eas\Schemas;
 
+use App\Models\CurrencyPair;
+use App\Models\Ea;
+use App\Models\EaCategory;
 use App\Models\EaSignal;
 use App\Services\CheckoutUrlBuilder;
 use Filament\Actions\Action;
+use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
@@ -43,6 +47,14 @@ class EaForm
                         TextInput::make('developer_profile_link')->label('Developer profile URL')->nullable()->url()->maxLength(255),
                         TagsInput::make('primary_keywords')->nullable()->rules(['nullable', 'array'])->columnSpanFull(),
                         TagsInput::make('secondary_keywords')->columnSpanFull(),
+                    ]),
+                Section::make('Categories and pairs')
+                    ->description('Tick every category and currency pair this EA belongs to. These are sent to the store when you publish.')
+                    ->schema([
+                        ...self::categoryFields(),
+                        CheckboxList::make('tax_pairs')->label('Currency pairs')
+                            ->options(fn () => CurrencyPair::where('is_active', true)->orderBy('sort_order')->pluck('symbol', 'id')->all())
+                            ->columns(3)->columnSpanFull(),
                     ]),
                 Section::make('Signals')->schema([
                     Repeater::make('signals')->relationship()->deletable(fn () => auth()->user()?->hasRole('admin') ?? false)->schema([
@@ -106,5 +118,61 @@ class EaForm
                         SpatieMediaLibraryFileUpload::make('set_file_images')->collection('set_file_images')->label('SET file screenshots')->multiple()->reorderable()->deletable(fn () => auth()->user()?->hasRole('admin') ?? false)->image()->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->maxSize(5120)->columnSpanFull(),
                     ]),
             ]);
+    }
+
+    /** @return array<int, CheckboxList> */
+    public static function categoryFields(): array
+    {
+        $top = EaCategory::with(['children' => fn ($q) => $q->where('is_active', true)->orderBy('sort_order')])
+            ->whereNull('parent_id')->where('is_active', true)->orderBy('sort_order')->get();
+
+        $fields = [];
+        foreach ($top->filter(fn ($c) => $c->children->isNotEmpty()) as $group) {
+            $fields[] = CheckboxList::make('tax_group_'.$group->id)->label($group->name)
+                ->options($group->children->pluck('name', 'id')->all())->columns(2);
+        }
+        $other = $top->filter(fn ($c) => $c->children->isEmpty());
+        if ($other->isNotEmpty()) {
+            $fields[] = CheckboxList::make('tax_group_other')->label('Other')
+                ->options($other->pluck('name', 'id')->all())->columns(2);
+        }
+
+        return $fields;
+    }
+
+    /** Ids of the assignable options per tax_* field (what the form currently offers). */
+    private static function optionIds(): array
+    {
+        $ids = [];
+        foreach (self::categoryFields() as $field) {
+            $ids[$field->getName()] = array_keys($field->getOptions());
+        }
+
+        return $ids;
+    }
+
+    /** Form state for the virtual checkbox fields of an existing EA. */
+    public static function taxonomyState(Ea $ea): array
+    {
+        $selected = $ea->eaCategories()->pluck('ea_categories.id')->all();
+        $state = ['tax_pairs' => $ea->currencyPairs()->pluck('currency_pairs.id')->map(fn ($i) => (string) $i)->all()];
+        foreach (self::optionIds() as $name => $ids) {
+            $state[$name] = array_map('strval', array_values(array_intersect($ids, $selected)));
+        }
+
+        return $state;
+    }
+
+    /** Persist the ticked boxes; rows not offered by the form (inactive) keep their attachment. */
+    public static function saveTaxonomy(Ea $ea, array $input): void
+    {
+        $offered = array_merge([], ...array_values(self::optionIds()));
+        $picked = array_map('intval', array_merge([], ...array_map(fn ($k) => $input[$k] ?? [], array_keys(self::optionIds()))));
+        $kept = array_diff($ea->eaCategories()->pluck('ea_categories.id')->all(), $offered);
+        $ea->eaCategories()->sync(array_values(array_unique(array_merge($kept, $picked))));
+
+        $pairOffered = CurrencyPair::where('is_active', true)->pluck('id')->all();
+        $pairKept = array_diff($ea->currencyPairs()->pluck('currency_pairs.id')->all(), $pairOffered);
+        $ea->currencyPairs()->sync(array_values(array_unique(array_merge($pairKept, array_map('intval', $input['tax_pairs'] ?? [])))));
     }
 }

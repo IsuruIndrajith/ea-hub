@@ -1,0 +1,81 @@
+=== golden-hub :: G0
+  ✓  1 tests\e2e\p1\golden-hub.spec.ts:15:1 › G0 hub login: logged-out redirect, wrong password, valid (9.4s)
+  1 passed (10.5s)
+   API>  list:mt5=0 mt4=0
+=== golden-hub :: G1\+G2
+  ✓  1 tests\e2e\p1\golden-hub.spec.ts:25:1 › G1+G2 create QA Test EA 001, tick MT5 + XAUUSD, reload (22.0s)
+  1 passed (23.0s)
+   API>  list:mt5=0 mt4=0
+=== golden-hub :: G3
+  ✓  1 tests\e2e\p1\golden-hub.spec.ts:67:1 › G3 publish product page to store (hub -> store sync) (11.2s)
+  1 passed (12.2s)
+   API> "id":34 "ea_categories":["forex-ea-mt5"] "currency_pairs":["xauusd"]  list:mt5=2 mt4=0
+=== listing :: G5
+  ✓  1 tests\e2e\p1\listing.spec.ts:44:3 › listing pages › G5 golden EA on /forex-ea/mt5 and /pairs/xauusd, NOT on /forex-ea/mt4; also /tools (10.3s)
+  1 passed (11.3s)
+   API> "id":34 "ea_categories":["forex-ea-mt5"] "currency_pairs":["xauusd"]  list:mt5=2 mt4=0
+=== golden-store :: S0
+  ✓  1 tests\e2e\p1\golden-store.spec.ts:27:1 › S0 store login: logged-out redirect, wrong password, valid editor (10.3s)
+  1 passed (11.4s)
+   API> "id":34 "ea_categories":["forex-ea-mt5"] "currency_pairs":["xauusd"]  list:mt5=2 mt4=0
+=== golden-store :: S4
+  ✓  1 tests\e2e\p1\golden-store.spec.ts:36:1 › S4 (G4) editor sees MT5 + XAUUSD ticked, no Locked indicator (8.9s)
+  1 passed (9.9s)
+   API> "id":34 "ea_categories":["forex-ea-mt5"] "currency_pairs":["xauusd"]  list:mt5=2 mt4=0
+=== golden-store :: S6 
+  ✓  1 tests\e2e\p1\golden-store.spec.ts:46:1 › S6 (G6) editor ticks Meta Trader 4 + changes short description, saves (8.9s)
+  1 passed (9.9s)
+   API> "id":34 "ea_categories":["forex-ea-mt4","forex-ea-mt5"] "currency_pairs":["xauusd"]  list:mt5=2 mt4=2
+=== golden-store :: S6b
+  ✓  1 tests\e2e\p1\golden-store.spec.ts:60:1 › S6b save with NO change must not add locks (R2) (9.6s)
+  1 passed (10.6s)
+   API> "id":34 "ea_categories":["forex-ea-mt4","forex-ea-mt5"] "currency_pairs":["xauusd"]  list:mt5=2 mt4=2
+=== golden-store :: S10
+  ✘  1 tests\e2e\p1\golden-store.spec.ts:90:1 › S10 thumbnail upload in store persists and image URL is reachable (2.5m)
+    Error: page.waitForURL: Test timeout of 150000ms exceeded.
+    test-results\golden-store-S10-thumbnail-23acd--and-image-URL-is-reachable\test-failed-1.png
+    Error Context: test-results\golden-store-S10-thumbnail-23acd--and-image-URL-is-reachable\error-context.md
+  1 failed
+   API> "id":34 "ea_categories":["forex-ea-mt4","forex-ea-mt5"] "currency_pairs":["xauusd"]  list:mt5=2 mt4=2
+=== golden-hub :: G7
+  ✓  1 tests\e2e\p1\golden-hub.spec.ts:75:1 › G7 hub: untick MT5 + XAUUSD, save, re-publish (20.2s)
+  1 passed (21.3s)
+   API> "id":34 "ea_categories":["forex-ea-mt4","forex-ea-mt5"] "currency_pairs":[]  list:mt5=2 mt4=2
+=== golden-store :: S8
+TICKED after hub re-import: ["Meta Trader 4","Meta Trader 5"]
+  ✓  1 tests\e2e\p1\golden-store.spec.ts:67:1 › S8 locked indicator still shown after re-import (7.3s)
+  1 passed (8.2s)
+   API> "id":34 "ea_categories":["forex-ea-mt4","forex-ea-mt5"] "currency_pairs":[]  list:mt5=2 mt4=2
+=== golden-store :: S9
+  ✓  1 tests\e2e\p1\golden-store.spec.ts:77:1 › S9 (G9) release ea_categories only (8.9s)
+  1 passed (9.9s)
+   API> "id":34 "ea_categories":["forex-ea-mt4","forex-ea-mt5"] "currency_pairs":[]  list:mt5=2 mt4=2
+=== golden-hub :: G9 hub
+  ✓  1 tests\e2e\p1\golden-hub.spec.ts:99:1 › G9 hub re-publish only (10.1s)
+  1 passed (11.1s)
+   API> "id":34 "ea_categories":[] "currency_pairs":[]  list:mt5=0 mt4=0
+=== listing :: AC18
+  ✓  1 tests\e2e\p1\listing.spec.ts:159:3 › listing pages › AC18 inactive product hidden everywhere (6.0s)
+  1 passed (7.0s)
+   API> "id":34 "ea_categories":[] "currency_pairs":[]  list:mt5=0 mt4=0
+=== golden-hub :: G10 hub
+  ✓  1 tests\e2e\p1\golden-hub.spec.ts:92:1 › G10 hub: re-publish with List as active OFF (unpublish) (11.3s)
+  1 passed (12.4s)
+   API>  list:mt5=0 mt4=0
+=== listing :: G5
+  ✘  1 tests\e2e\p1\listing.spec.ts:44:3 › listing pages › G5 golden EA on /forex-ea/mt5 and /pairs/xauusd, NOT on /forex-ea/mt4; also /tools (13.9s)
+    Error: expect(received).toEqual(expected) // deep equality
+    - Expected  - 2
+    + Received  + 2
+    > 63 |     expect([mt5, pair, mt4]).toEqual(process.env.QA_G5_EXPECT ? JSON.parse(process.env.QA_G5_EXPECT) : [1, 1, 0]);
+      64 |     expect(bad, bad.join("\n")).toEqual([]);
+    test-results\listing-listing-pages-G5-g-c574f--on-forex-ea-mt4-also-tools\test-failed-1.png
+    Error Context: test-results\listing-listing-pages-G5-g-c574f--on-forex-ea-mt4-also-tools\error-context.md
+  1 failed
+   API>  list:mt5=0 mt4=0
+=== listing :: AC18
+  ✓  1 tests\e2e\p1\listing.spec.ts:159:3 › listing pages › AC18 inactive product hidden everywhere (9.6s)
+  1 passed (11.1s)
+   API>  list:mt5=0 mt4=0
+DONE
+G10 unpublished: api detail 404 web product 404 sitemap-mentions 0 tools-mentions 0

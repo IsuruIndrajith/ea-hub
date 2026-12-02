@@ -1,0 +1,9 @@
+  2026_11_30_114423_add_checkout_fields_to_eas_table .................................................... 11.77ms DONE
+  2026_12_01_120000_create_ea_taxonomy_tables ........................................................... 70.13ms DONE
+
+sqlite D:/EA_FOREX/Development/Top10EA.com/_qa_p1r2/hub.sqlite
+  [90m    ReflectionClass::__construct("Database\Seeders\DatabaseSeedersRoleSeeder")[39m
+
+  [37;44m INFO [39;49m Seeding database.  
+
+2

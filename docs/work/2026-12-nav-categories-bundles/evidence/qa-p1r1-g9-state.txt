@@ -1,0 +1,7 @@
+== G9 after release(ea_categories) + hub re-publish
+id|locked_fields|short_description
+36|["short_description"]|QA EDITOR TEXT
+API ea_categories [] pairs [] short QA EDITOR TEXT
+/api/products?ea_category=forex-ea-mt4 has golden: 0
+/api/products?ea_category=forex-ea-mt5 has golden: 0
+/api/products?currency_pair=xauusd has golden: 0

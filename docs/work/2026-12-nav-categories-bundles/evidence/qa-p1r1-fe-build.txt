@@ -1,0 +1,9 @@
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+[39m
+[32m✓ built in 3.37s[39m
+[36mℹ[39m Generated [36m.output/nitro.json[39m
+
+[90m[[90mnitro[90m][39m [32m✔[39m You can preview this build using [36mnpx vite preview[39m
+✖ 10300 problems (10291 errors, 9 warnings)
+  10291 errors and 0 warnings potentially fixable with the `--fix` option.
+src errors 8959 prettier 8959 other {}

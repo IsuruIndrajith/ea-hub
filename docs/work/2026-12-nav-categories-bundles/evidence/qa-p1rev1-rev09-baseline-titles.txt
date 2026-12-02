@@ -1,0 +1,12 @@
+== baseline 2e8a880 (3102) titles
+{"path":"/forex-ea/mt4","status":200,"title":"Meta Trader 4 — Top10EA","h1":["Meta Trader 4"],"desc":"Browse the published Meta Trader 4 reviewed on Top10EA.","intro":"Browse the published Meta Trad
+{"path":"/low-drawdown-ea/mt4","status":200,"title":"Custom Meta Title QA — Top10EA","h1":["Safer MT4 Low Drawdown Robots"],"desc":"Custom intro QA.","intro":"Custom intro QA.","cards":2,"riskWarnin
+{"path":"/nope","status":404,"title":"Top10EA — Find & Compare the Best Forex Expert Advisors","h1":["404"],"desc":"Browse, test and run Forex Expert Advisors for MT4 and MT5. Professional EAs, indi
+== REV-09 risk-warning testid counts (3101=762dbe7 / 3102=2e8a880), and raw footer HTML
+3101 /nope testid=1 textOccurrences=1
+3101 /tools testid=1 textOccurrences=1
+3101 / testid=1 textOccurrences=1
+3102 /nope testid=0 textOccurrences=1
+3102 /tools testid=1 textOccurrences=1
+3102 / testid=1 textOccurrences=1
+Binary file (standard input) matches

@@ -1,0 +1,170 @@
+
+Running 36 tests using 1 worker
+
+  ✓   1 tests\e2e\p1\header.spec.ts:23:3 › desktop header 1440 › AC7 order, labels, hrefs, hidden items, no ? and no /shop (5.4s)
+FOCUS RING {"outline":"none 1px","shadow":"rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0.12 0.03 243) 0px 0px 0px 2px, oklch(0.83 0.18 160) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"}
+OBS menu expanded after keyboard navigation: true
+  ✓   2 tests\e2e\p1\header.spec.ts:45:3 › desktop header 1440 › AC5 keyboard: tab order, Enter/Space open, Esc closes and returns focus, Enter navigates (5.4s)
+  ✓   3 tests\e2e\p1\header.spec.ts:102:3 › desktop header 1440 › hover opens a dropdown with a real pointer (4.7s)
+  ✓   4 tests\e2e\p1\header.spec.ts:112:3 › desktop header 1440 › AC8 active state per page (13.1s)
+AXE home closed: violations=0 serious/critical=0 
+AXE home open: violations=0 serious/critical=0 
+SMALL TARGETS []
+  ✓   5 tests\e2e\p1\header.spec.ts:137:5 › desktop header 1440 › AC9 axe + target size, header closed and open, home (7.2s)
+AXE listing closed: violations=0 serious/critical=0 
+AXE listing open: violations=0 serious/critical=0 
+SMALL TARGETS []
+  ✓   6 tests\e2e\p1\header.spec.ts:137:5 › desktop header 1440 › AC9 axe + target size, header closed and open, listing (5.9s)
+X6 width=1024 headerHeight=110 overflow=0
+X6 width=1100 headerHeight=110 overflow=0
+X6 width=1280 headerHeight=110 overflow=0
+X6 width=1440 headerHeight=110 overflow=0
+X6 focus {"top":158,"headerBottom":110,"pos":"sticky"}
+  ✓   7 tests\e2e\p1\header.spec.ts:164:3 › desktop header 1440 › X6 header height, no overflow, sticky header does not hide focused element (15.3s)
+FOCUS OUTSIDE PANEL 0
+  ✓   8 tests\e2e\p1\header.spec.ts:195:3 › mobile header 375 › AC6 hamburger, expand Currency Pairs, tap XAUUSD, focus trap, Esc returns focus (7.0s)
+  ✓   9 tests\e2e\p1\header.spec.ts:222:3 › mobile header 375 › AC6 no horizontal overflow at 320..1440 on 4 pages, menu open (1.2m)
+AXE mobile closed none
+AXE mobile open (full page) none
+  ✓  10 tests\e2e\p1\header.spec.ts:239:3 › mobile header 375 › AC9 axe mobile header closed and open (7.7s)
+AC19 h1="Forex EA - Meta Trader 5" api total=31 page2 cards=7
+  ✓  11 tests\e2e\p1\listing.spec.ts:21:3 › listing pages › AC19 /forex-ea/mt5 structure, 24 cards, pagination, page 2 count (6.8s)
+  ✓  12 tests\e2e\p1\listing.spec.ts:67:3 › listing pages › AC20a empty leaf: message, link to /tools, noindex in SSR (5.8s)
+AC20 skeleton visible during slow API (client nav): true
+  ✓  13 tests\e2e\p1\listing.spec.ts:78:3 › listing pages › AC20 error state and skeleton on client navigation (store down / slow) (18.8s)
+AC23 order tops {"h1":194,"filters":318,"risk":460,"grid":492}
+AC23 after search url= http://127.0.0.1:3101/tools?platform=MT5&currency_pair=xauusd&q=EA+2 count= 0 products
+AC23 totals none=42 MT4=5 MT4+xauusd=0 MT5+xauusd+q=0; url=http://127.0.0.1:3101/tools?platform=MT5&currency_pair=xauusd&q=EA+2
+  ✓  14 tests\e2e\p1\listing.spec.ts:105:3 › listing pages › AC23 /tools filters change URL and result set server-side (20.9s)
+  ✓  15 tests\e2e\p1\listing.spec.ts:159:3 › listing pages › AC18 inactive product hidden everywhere (8.0s)
+N8 {"/pairs/XAUUSD":404,"/pairs/xauusd/":307,"/forex-ea/MT5":404,"/forex-ea/mt5/":307,"/product/does-not-exist":404}
+  ✓  16 tests\e2e\p1\listing.spec.ts:174:3 › listing pages › N8 case and trailing slash variants (3.2s)
+  ✓  17 tests\e2e\p1\listing.spec.ts:186:3 › listing 375 › listing and tools render at 375 without overflow, screenshots (20.0s)
+AC27 /@375: risk-warning=2 visible=2 buy buttons (dom)=8
+AC27 /@375 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /@375: ["sponsored noopener noreferrer"]
+AC27 /tools@375: risk-warning=1 visible=1 buy buttons (dom)=0
+AC27 /tools@375 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 /forex-ea/mt5@375: risk-warning=2 visible=2 buy buttons (dom)=24
+AC27 /forex-ea/mt5@375 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /forex-ea/mt5@375: ["sponsored noopener noreferrer"]
+AC27 /pairs/xauusd@375: risk-warning=2 visible=2 buy buttons (dom)=24
+AC27 /pairs/xauusd@375 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /pairs/xauusd@375: ["sponsored noopener noreferrer"]
+AC27 /product/qa-baseline-mt5-01@375: risk-warning=3 visible=3 buy buttons (dom)=3
+AC27 /product/qa-baseline-mt5-01@375 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /product/qa-baseline-mt5-01@375: ["sponsored noopener noreferrer"]
+  ✓  18 tests\e2e\p1\trust-stability.spec.ts:43:5 › AC27 risk warning near every Buy button, no affiliate disclosure › AC27 @375 (25.4s)
+AC27 /@1440: risk-warning=2 visible=2 buy buttons (dom)=8
+AC27 /@1440 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /@1440: ["sponsored noopener noreferrer"]
+AC27 /tools@1440: risk-warning=2 visible=2 buy buttons (dom)=24
+AC27 /tools@1440 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /tools@1440: ["sponsored noopener noreferrer"]
+AC27 /forex-ea/mt5@1440: risk-warning=2 visible=2 buy buttons (dom)=24
+AC27 /forex-ea/mt5@1440 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /forex-ea/mt5@1440: ["sponsored noopener noreferrer"]
+AC27 /pairs/xauusd@1440: risk-warning=2 visible=2 buy buttons (dom)=24
+AC27 /pairs/xauusd@1440 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /pairs/xauusd@1440: ["sponsored noopener noreferrer"]
+AC27 /product/qa-baseline-mt5-01@1440: risk-warning=3 visible=2 buy buttons (dom)=3
+AC27 /product/qa-baseline-mt5-01@1440 buy buttons without nearby warning (listing cards use the section-level warning): 0
+AC27 buy link rel values on /product/qa-baseline-mt5-01@1440: ["sponsored noopener noreferrer"]
+  ✓  19 tests\e2e\p1\trust-stability.spec.ts:43:5 › AC27 risk warning near every Buy button, no affiliate disclosure › AC27 @1440 (23.2s)
+AXE /@375: total=0 serious/critical=0 []
+  ✓  20 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe / @375 (6.4s)
+AXE /tools@375: total=0 serious/critical=0 []
+  ✓  21 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /tools @375 (5.8s)
+AXE /forex-ea/mt5@375: total=0 serious/critical=0 []
+  ✓  22 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /forex-ea/mt5 @375 (5.0s)
+AXE /pairs/xauusd@375: total=0 serious/critical=0 []
+  ✓  23 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /pairs/xauusd @375 (5.1s)
+AXE /low-drawdown-ea/mt4@375: total=0 serious/critical=0 []
+  ✓  24 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /low-drawdown-ea/mt4 @375 (4.2s)
+AXE /nope-404@375: total=0 serious/critical=0 []
+  ✓  25 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /nope-404 @375 (3.7s)
+AXE /product/qa-baseline-mt5-01@375: total=0 serious/critical=0 []
+  ✓  26 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /product/qa-baseline-mt5-01 @375 (6.9s)
+AXE /cart@375: total=1 serious/critical=1 [link-in-text-block:serious:1]
+  ✘  27 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /cart @375 (4.5s)
+AXE /@1440: total=0 serious/critical=0 []
+  ✓  28 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe / @1440 (6.7s)
+AXE /tools@1440: total=0 serious/critical=0 []
+  ✓  29 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /tools @1440 (7.2s)
+AXE /forex-ea/mt5@1440: total=0 serious/critical=0 []
+  ✓  30 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /forex-ea/mt5 @1440 (5.7s)
+AXE /pairs/xauusd@1440: total=0 serious/critical=0 []
+  ✓  31 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /pairs/xauusd @1440 (5.3s)
+AXE /low-drawdown-ea/mt4@1440: total=0 serious/critical=0 []
+  ✓  32 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /low-drawdown-ea/mt4 @1440 (4.3s)
+AXE /nope-404@1440: total=0 serious/critical=0 []
+  ✓  33 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /nope-404 @1440 (3.7s)
+AXE /product/qa-baseline-mt5-01@1440: total=0 serious/critical=0 []
+  ✓  34 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /product/qa-baseline-mt5-01 @1440 (5.4s)
+AXE /cart@1440: total=1 serious/critical=1 [link-in-text-block:serious:1]
+  ✘  35 tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /cart @1440 (4.2s)
+X5 @375 {"bar":false,"rwClipped":null,"btnH":125} sticky count 1
+X5 @375 footer bottom after scroll=700 viewport=700
+X5 @320 {"bar":false,"rwClipped":null,"btnH":125} sticky count 1
+X5 @320 footer bottom after scroll=700 viewport=700
+  ✓  36 tests\e2e\p1\trust-stability.spec.ts:108:1 › X5 sticky buy bar at 375 and 320 does not hide content (9.6s)
+
+
+  1) tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /cart @375 ───────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "link-in-text-block",
+    + ]
+
+      100 |         const bad = r.violations.filter((v) => ["serious", "critical"].includes(v.impact ?? ""));
+      101 |         console.log(`AXE ${path}@${vp.width}: total=${r.violations.length} serious/critical=${bad.length} [${r.violations.map((v) => `${v.id}:${v.impact}:${v.nodes.length}`).join(", ")}]`);
+    > 102 |         expect(bad.map((b) => b.id)).toEqual([]);
+          |                                      ^
+      103 |       });
+      104 |     }
+      105 |   }
+        at D:\EA_FOREX\Development\Top10EA.com\_qa_wt_fe\tests\e2e\p1\trust-stability.spec.ts:102:38
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\trust-stability-FE3-axe-full-pages-axe-cart-375\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\trust-stability-FE3-axe-full-pages-axe-cart-375\error-context.md
+
+  2) tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /cart @1440 ──────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "link-in-text-block",
+    + ]
+
+      100 |         const bad = r.violations.filter((v) => ["serious", "critical"].includes(v.impact ?? ""));
+      101 |         console.log(`AXE ${path}@${vp.width}: total=${r.violations.length} serious/critical=${bad.length} [${r.violations.map((v) => `${v.id}:${v.impact}:${v.nodes.length}`).join(", ")}]`);
+    > 102 |         expect(bad.map((b) => b.id)).toEqual([]);
+          |                                      ^
+      103 |       });
+      104 |     }
+      105 |   }
+        at D:\EA_FOREX\Development\Top10EA.com\_qa_wt_fe\tests\e2e\p1\trust-stability.spec.ts:102:38
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\trust-stability-FE3-axe-full-pages-axe-cart-1440\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\trust-stability-FE3-axe-full-pages-axe-cart-1440\error-context.md
+
+  2 failed
+    tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /cart @375 ────────────────
+    tests\e2e\p1\trust-stability.spec.ts:95:7 › FE3 axe full pages › axe /cart @1440 ───────────────
+  34 passed (6.3m)

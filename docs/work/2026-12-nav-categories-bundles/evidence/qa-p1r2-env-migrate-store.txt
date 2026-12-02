@@ -1,0 +1,6 @@
+  2026_11_30_114802_create_checkout_clicks_table ......................................................... 2.85ms DONE
+  2026_12_01_100000_create_ea_taxonomy_tables .......................................................... 102.77ms DONE
+
+sqlite D:/EA_FOREX/Development/Top10EA.com/_qa_p1r2/store.sqlite
+  [37;41m FATAL ERROR [39;49m Failed opening required '/d/EA_FOREX/Development/Top10EA.com/_qa_p1r2/users-store.php' in.
+2

@@ -20,6 +20,8 @@ use Filament\Support\Icons\Heroicon;
 
 class EditEa extends EditRecord
 {
+    use SavesTaxonomy;
+
     protected static string $resource = EaResource::class;
 
     protected function getHeaderActions(): array
@@ -69,5 +71,10 @@ class EditEa extends EditRecord
             ForceDeleteAction::make(),
             RestoreAction::make(),
         ];
+    }
+
+    protected function afterSave(): void
+    {
+        $this->syncTaxonomy();
     }
 }

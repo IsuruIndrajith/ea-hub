@@ -1,0 +1,31 @@
+
+Running 10 tests using 1 worker
+
+  ✓   1 tests\e2e\p1\header.spec.ts:23:3 › desktop header 1440 › AC7 order, labels, hrefs, hidden items, no ? and no /shop (5.9s)
+FOCUS RING {"outline":"none 1px","shadow":"rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0.12 0.03 243) 0px 0px 0px 2px, oklch(0.83 0.18 160) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"}
+OBS menu expanded after keyboard navigation: true
+  ✓   2 tests\e2e\p1\header.spec.ts:45:3 › desktop header 1440 › AC5 keyboard: tab order, Enter/Space open, Esc closes and returns focus, Enter navigates (5.7s)
+  ✓   3 tests\e2e\p1\header.spec.ts:102:3 › desktop header 1440 › hover opens a dropdown with a real pointer (3.8s)
+  ✓   4 tests\e2e\p1\header.spec.ts:112:3 › desktop header 1440 › AC8 active state per page (11.8s)
+AXE home closed: violations=0 serious/critical=0 
+AXE home open: violations=0 serious/critical=0 
+SMALL TARGETS []
+  ✓   5 tests\e2e\p1\header.spec.ts:137:5 › desktop header 1440 › AC9 axe + target size, header closed and open, home (6.9s)
+AXE listing closed: violations=0 serious/critical=0 
+AXE listing open: violations=0 serious/critical=0 
+SMALL TARGETS []
+  ✓   6 tests\e2e\p1\header.spec.ts:137:5 › desktop header 1440 › AC9 axe + target size, header closed and open, listing (5.9s)
+X6 width=1024 headerHeight=110 overflow=0
+X6 width=1100 headerHeight=110 overflow=0
+X6 width=1280 headerHeight=110 overflow=0
+X6 width=1440 headerHeight=110 overflow=0
+X6 focus {"top":158,"headerBottom":110,"pos":"sticky"}
+  ✓   7 tests\e2e\p1\header.spec.ts:164:3 › desktop header 1440 › X6 header height, no overflow, sticky header does not hide focused element (11.5s)
+FOCUS OUTSIDE PANEL 0
+  ✓   8 tests\e2e\p1\header.spec.ts:195:3 › mobile header 375 › AC6 hamburger, expand Currency Pairs, tap XAUUSD, focus trap, Esc returns focus (4.8s)
+  ✓   9 tests\e2e\p1\header.spec.ts:222:3 › mobile header 375 › AC6 no horizontal overflow at 320..1440 on 4 pages, menu open (54.5s)
+AXE mobile closed none
+AXE mobile open (full page) none
+  ✓  10 tests\e2e\p1\header.spec.ts:239:3 › mobile header 375 › AC9 axe mobile header closed and open (5.1s)
+
+  10 passed (2.0m)

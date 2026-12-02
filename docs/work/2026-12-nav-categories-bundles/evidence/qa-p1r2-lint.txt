@@ -1,0 +1,4 @@
+== _qa_wt_fe
+{"prettier/prettier":8978,"react-refresh/only-export-components":9}
+== _qa_wt_main
+{"prettier/prettier":7981,"react-refresh/only-export-components":7}

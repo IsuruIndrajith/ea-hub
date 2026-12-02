@@ -1,0 +1,2 @@
+information_schema (rows, update_time) IDENTICAL to re-run 2 snapshot (46 tables)
+exact COUNT(*) of 46 tables IDENTICAL to re-run 2 snapshot

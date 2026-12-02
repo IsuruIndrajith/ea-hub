@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
@@ -44,6 +45,22 @@ class EaStoreClient
         }
 
         return $response->json();
+    }
+
+    /**
+     * Taxonomy-only update. Returns the raw response so callers can classify 404 / skipped_locked.
+     *
+     * @param  array<int, string>  $categories
+     * @param  array<int, string>  $pairs
+     */
+    public function syncTaxonomy(string $slug, array $categories, array $pairs): Response
+    {
+        return Http::withToken($this->token)
+            ->acceptJson()
+            ->post("{$this->baseUrl}/api/internal/products/".rawurlencode($slug).'/taxonomy', [
+                'ea_categories' => array_values($categories),
+                'currency_pairs' => array_values($pairs),
+            ]);
     }
 
     /**

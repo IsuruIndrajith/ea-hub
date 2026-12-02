@@ -1,0 +1,4 @@
+== G7 after hub untick + re-publish
+id|locked_fields|short_description
+36|["ea_categories","short_description"]|QA EDITOR TEXT
+API ea_categories ["forex-ea-mt4","forex-ea-mt5"] pairs [] short QA EDITOR TEXT images 1

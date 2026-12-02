@@ -1,0 +1,11 @@
+== hub eas
+id|name|version|platform|slug|checkout_product_id
+1|QA Test EA 001|v1.0|MT5|qa-test-ea-001-v10|1261
+== hub media
+id|collection_name|file_name|disk
+1|other_result_images|GRmVCA1gUH8yvTob2iSlbY87kjdolLRjEPQW5ham.png|public
+== hub pivots
+ea_categories
+ea_ea_category
+forex-ea-mt5
+xauusd

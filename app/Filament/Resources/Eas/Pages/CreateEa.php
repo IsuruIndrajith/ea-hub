@@ -7,5 +7,12 @@ use Filament\Resources\Pages\CreateRecord;
 
 class CreateEa extends CreateRecord
 {
+    use SavesTaxonomy;
+
     protected static string $resource = EaResource::class;
+
+    protected function afterCreate(): void
+    {
+        $this->syncTaxonomy();
+    }
 }
