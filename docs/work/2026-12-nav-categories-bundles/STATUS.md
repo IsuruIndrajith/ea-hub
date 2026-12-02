@@ -3,7 +3,7 @@
 Request: Header nav + EA categories/currency pairs with filtered pages (P1),
 Memberships and EA Bundles (P2), Blog/Contact/About (P3). All three apps.
 Pipeline: A (feature) with E (content pipeline golden path) for P1 and P2.
-Current step: P1 GATE 3 APPROVED (integration branches only). User merges locally and runs a manual test from the integration branches; FU-06 instruction-file edits by the user before P2.
+Current step: P2 GATE 3 APPROVED 2026-12-02 (into integration branches only). User merges locally, then FU-P2 edits before P3.
 
 ## Repos and branches
 | Repo | Branch | Head | Content |
@@ -74,3 +74,32 @@ Q1 BUG-6 target: under 3 s on every page with the store down (option B). Q2 BUG-
 ## Notes 2026-12-02
 - ea-hub .gitignore commit b08b542 (user) ignores /docs: handoffs 14-21 and new evidence exist on disk only; tracked docs (STATUS, QA_REPORT, TICKETS) still show as modified.
 - Review fix cycle 1 of 3 (REV-01) closed PASS.
+
+## Phase 2 - Memberships and EA Bundles (SPEED MODE, user rules 2026-12-02)
+SPEED MODE: no per-step qa, no QA plan gate; devs self-check only (tests/lint/build), handoffs < 20 lines; one lean qa pass (<= 15 checks, 1 Playwright smoke, 2 screenshots: bundle page 375 + 1280) and one reviewer pass (security + scope) at the end. GATE 2 for risky migrations, GATE 3 before merge unchanged.
+Integration branch `feature/2026-12-p2-memberships-bundles` created from `feature/2026-12-nav-categories-bundles` (P1 merged) in all three repos.
+| Repo | Branch | Ticket |
+|---|---|---|
+| ea-store | feature/2026-12-p2-memberships-bundles-backend | NCB-P2-01 |
+| ea-hub (worktree ..\ea-hub-backend) | feature/2026-12-p2-memberships-bundles-backend | NCB-P2-02 |
+| ea-store-frontend | feature/2026-12-p2-memberships-bundles-ux | NCB-P2-03 |
+| ea-store-frontend | feature/2026-12-p2-memberships-bundles-frontend (later, from -ux) | NCB-P2-04 |
+ea-hub main checkout switched back to the -pm branch (docs checkout) 2026-12-02.
+Decision: NCB-P2-02 runs in parallel with P2-01 using spec P2.4 sync payload as the contract (fields fixed in the approved spec).
+
+| Ticket | State | Orchestrator verification |
+|---|---|---|
+| NCB-P2-01 ea-store | done 691454b (handoff 22) | handoff read; 9 files +484; BundleApiTest re-run by orchestrator; full suite 100 passed (agent). Decisions: image_url stored as-is, skipped_locked in response, slug clash 422, no Filament create/delete, image_url text field |
+| NCB-P2-02 ea-hub | done bd6c466 (handoff 23) | BundlesTest re-run by orchestrator: 10 passed; full suite 74 passed 1 skipped (agent). Sync inline (not queued). Watch: image removed in hub is omitted (not nulled) so store keeps old image; hub soft delete does not unpublish store (spec scope-out) |
+| NCB-P2-03 uiux | done e4b6b83 (handoff 24) | handoff read; 3 files +335 confirmed; typecheck clean, build ok, vitest 2 passed (agent-reported). AC9 viewport check deferred to final qa |
+| NCB-P2-04 frontend | done ed6bd9e (handoff 25) | offer vitest re-run by orchestrator: 7 passed; full vitest 29 (agent); tsc 9 = P1 baseline; build ok. AC9/AC10 unverified until qa |
+| NCB-P2-05 lean qa | FAIL (handoff 26): checks 1-11, 12, 13 PASS; 12b FAIL BUG-P2-1 header lacks Membership/EA Bundle (nav-api.ts:33-34, confirmed by orchestrator) | handoff read; P2 fix cycle 1 of 3 opened |
+| P2 reviewer (security + scope) | todo | |
+P2 fix cycles: 1 of 3 (BUG-P2-1, dev-frontend).
+| BUG-P2-1 fix (frontend) | done f6be0f6 (handoff 27) | diff read: nav-api.ts static hrefs list +1/-1, vitest +8; vitest 30, tsc 9 baseline (agent). qa header re-check + reviewer running in parallel |
+| BUG-P2-1 qa re-check | PASS (handoff 28) | evidence qa-p2-nav-recheck.txt read: SSR header has /memberships + /ea-bundles, categories still render; vitest 30. Mobile menu not checked. Fix cycle 1 closed PASS |
+| P2 reviewer | REQUEST CHANGES (handoff 29): REV-P2-01 major (hub RichEditor stores HTML, spec says markdown; confirmed BundleSupport.php:46), REV-P2-02 minor (image_url scheme; confirmed), REV-P2-03 minor (hub soft delete leaves store live; spec P2.2 scope-out -> follow-up FU-P2-01). No security blockers | review fix cycle 1 of 3: REV-P2-01 (hub) + REV-P2-02 (store) running in parallel |
+| REV-P2-02 fix (store) | done 9f9f12f (handoff 31) | diff read 3 files +7/-2; new test re-run by orchestrator 1 passed; full suite 101 (agent) |
+| REV-P2-01 fix (hub) | done 8131caf (handoff 30) | diff read RichEditor -> MarkdownEditor; BundlesTest re-run 11 passed; full suite 75 + 1 skip (agent) |
+Review fix cycle 1 closed by orchestrator diff check (SPEED MODE: one reviewer pass only, no reviewer re-run). pm sign-off skipped per SPEED MODE rule 6.
+Follow-ups P2: FU-P2-01 hub soft delete of a published bundle leaves it live in the store (REV-P2-03); FU-P2-02 image removed in hub is omitted from payload so store keeps the old image; FU-P2-03 hub-hosted image_url must be reachable from the browser (spec P2.8, not verified); FU-P2-04 uiux handoff claimed `npm run typecheck`, which does not exist (use `npx tsc --noEmit`).

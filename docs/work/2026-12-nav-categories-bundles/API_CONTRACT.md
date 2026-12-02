@@ -171,3 +171,23 @@ Response 200:
 - `/shop` becomes `/tools` (301 from `/shop`); the store does not serve either page.
 - Use `/api/ea-categories` and `/api/currency-pairs` for menu labels; filter listing pages with `?ea_category=<slug>` / `?currency_pair=<slug>&page=N&per_page=24`.
 - A `page` beyond `meta.last_page` returns an empty list with 200 - render 404 yourself. Unknown/inactive category or pair: the taxonomy endpoints do not list it - render 404.
+
+---
+
+# Phase 2 - Memberships and EA Bundles (NCB-P2-01)
+
+## 7. POST /api/internal/bundles/sync (ea-hub -> store, bearer, same internal key as products)
+Upsert by `hub_id` (survives slug changes). Body: `hub_id` int, `type` membership|bundle, `name`, `slug` (lowercase-hyphen), `is_published` bool (all required); optional: `short_description`, `long_description`, `image_url` (absolute URL, stored and returned as-is, no host rewriting), `meta_title`, `meta_description`, `price_cents` (nullable int, USD cents), `checkout_product_id`, `checkout_variation_id` (digits, max 20), `items: [{ea_slug, position}]`. Absent optional key = stored value untouched; explicit null clears. `items` absent = pivot untouched, present = replaced; unknown `ea_slug` is skipped.
+Lockable (editor-changed in Filament, skipped on sync): short_description, long_description, image_url, meta_title, meta_description. Everything else is hub-owned.
+Response 200:
+```json
+{ "data": { "hub_id": 7, "slug": "gold-pack", "type": "bundle", "is_published": true, "locked_fields": [] },
+  "skipped_items": ["unknown-ea"], "skipped_locked": ["long_description"] }
+```
+Errors: 401 bad token; 422 validation, or slug already used by a different `hub_id`.
+
+## 8. Public endpoints (no auth)
+`GET /api/memberships`, `GET /api/bundles` -> `{ "data": [ { slug, type, name, short_description, image_url, price, buy_url, item_count } ] }`. Published only, ordered by name ascending, not paginated. `price` = price_cents/100 (float) or null. `item_count` counts active products only.
+`GET /api/memberships/{slug}`, `GET /api/bundles/{slug}` -> `{ "data": { ...list fields, long_description, meta_title, meta_description, items: [ { position, product: { slug, name, platform, thumbnail_url, rating } } ] } }`. Items: active products only, position order. `product.thumbnail_url` is the raw stored value (not host-rewritten).
+404 `{"message":"Not found."}` for unpublished, unknown, or wrong type.
+`buy_url` via CheckoutUrlBuilder, utm_medium `membership_page` | `bundle_page`; null when no product ID or checkout disabled. Raw checkout IDs are never in the JSON. Nullable: short_description, long_description, image_url, price, buy_url, meta_*.
