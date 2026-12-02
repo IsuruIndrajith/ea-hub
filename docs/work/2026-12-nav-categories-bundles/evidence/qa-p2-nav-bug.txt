@@ -1,0 +1,4 @@
+desktop header 1280 (API up):
+header text: "All Tools | Currency Pairs | Forex EA | Forex Indicator | Low Drawdown EA | Myfxbook EA | Live Signal EA | Source Code"
+Membership anywhere in DOM: 0 visible: false
+cause: src/lib/nav-api.ts:33-34 flat items not matching an ea-category are hidden when categories loaded; /memberships and /ea-bundles are not categories

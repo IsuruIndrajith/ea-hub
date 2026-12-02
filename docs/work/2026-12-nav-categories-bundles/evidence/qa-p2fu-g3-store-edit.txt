@@ -1,0 +1,2 @@
+qa-p2fu-bundle locked=["checkout_product_id","items"] pid=2222 items=["qa-p2fu-ea-b-1","qa-p2fu-ea-a-1","qa-p2fu-ea-c-1"] plans=null
+qa-p2fu-membership locked=["checkout_product_id","items","plans"] pid=2222 items=["qa-p2fu-ea-b-1","qa-p2fu-ea-a-1"] plans=[{"label":"1 month","variation_id":"2001","price_cents":2500},{"label":"12 months","variation_id":"2002","price_cents":null}]

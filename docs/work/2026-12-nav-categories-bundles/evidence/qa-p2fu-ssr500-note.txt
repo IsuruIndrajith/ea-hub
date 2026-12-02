@@ -1,0 +1,5 @@
+Observed 2026-12-02 against dev servers (store = single-threaded php -S :9000, web = vite dev :8080).
+Sequential curl of /ea-bundles/qa-p2fu-draft x15: 404 x13, 500 x2. Concurrent x12: 404 x1, 500 x11. Same for /ea-bundles/qa-p2fu-empty, /memberships.
+500 body: "Something went wrong - The operation was aborted due to timeout" (SSR cap, src/lib/api.ts AbortSignal.timeout).
+Store API direct x40 sequential: all 200 (~0.45 s each, http://localhost:9000 ~0.8-1.0 s). Matches P1 QA R1 (rate there ~1/1500; here far higher while the store is slow).
+Playwright specs retry 500s on direct loads (counter printed: 0 retries in the final green run).

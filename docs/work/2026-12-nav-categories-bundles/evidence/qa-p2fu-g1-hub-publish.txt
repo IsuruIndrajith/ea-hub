@@ -1,0 +1,5 @@
+bundle no-id guard: Add a bestforextool product ID before publishing. | status=draft
+membership no-id guard: Add a bestforextool product ID before publishing. | status=draft
+bundle with-id guard: ALLOWED
+qa-p2fu-bundle sync: {"data":{"hub_id":3,"slug":"qa-p2fu-bundle","type":"bundle","is_published":true,"locked_fields":[]},"skipped_items":[],"skipped_locked":[]}
+qa-p2fu-membership sync: {"data":{"hub_id":4,"slug":"qa-p2fu-membership","type":"membership","is_published":true,"locked_fields":[]},"skipped_items":[],"skipped_locked":[]}

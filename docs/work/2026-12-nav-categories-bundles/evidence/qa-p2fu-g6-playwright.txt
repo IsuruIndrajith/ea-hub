@@ -1,0 +1,10 @@
+
+Running 4 tests using 1 worker
+
+  ✓  1 tests\e2e\p2fu\smoke.spec.ts:38:1 › AC19/20/23/24 bundle detail (11.4s)
+  ✓  2 tests\e2e\p2fu\smoke.spec.ts:62:1 › AC21/20/23/24 membership plan selector (8.1s)
+  ✓  3 tests\e2e\p2fu\smoke.spec.ts:85:1 › AC18/19 list count line and empty included state (5.7s)
+SSR 500 retries (env flake R1): 0
+  ✓  4 tests\e2e\p2fu\smoke.spec.ts:96:1 › AC22 states: skeleton, 500, null buy_url, draft 404 (28.0s)
+
+  4 passed (55.5s)

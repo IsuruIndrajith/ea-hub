@@ -1,0 +1,18 @@
+# checks 2,3,5 bundle
+## GET /api/bundles
+{"data":[{"slug":"qa-bundle","type":"bundle","name":"QA Bundle","short_description":"Short QA Bundle","image_url":null,"price":null,"buy_url":"https:\/\/bestforextool.com\/checkout\/?add-to-cart=1261&utm_source=top10ea&utm_medium=bundle_page&utm_campaign=qa-bundle","item_count":2}]}
+## GET /api/memberships
+{"data":[{"slug":"qa-membership","type":"membership","name":"QA Membership","short_description":"Short QA Membership","image_url":null,"price":null,"buy_url":"https:\/\/bestforextool.com\/checkout\/?add-to-cart=1261&utm_source=top10ea&utm_medium=membership_page&utm_campaign=qa-membership","item_count":2}]}
+## detail bundle
+{"data":{"slug":"qa-bundle","type":"bundle","name":"QA Bundle","short_description":"Short QA Bundle","image_url":null,"price":null,"buy_url":"https:\/\/bestforextool.com\/checkout\/?add-to-cart=1261&utm_source=top10ea&utm_medium=bundle_page&utm_campaign=qa-bundle","item_count":2,"long_description":"Hub long text QA Bundle","meta_title":null,"meta_description":null,"items":[{"position":0,"product":{"slug":"qa-ea-one","name":"QA EA One","platform":"MT5","thumbnail_url":null,"rating":0}},{"position":1,"product":{"slug":"qa-ea-two","name":"QA EA Two","platform":"MT5","thumbnail_url":null,"rating":0}}]}}
+## detail membership
+{"data":{"slug":"qa-membership","type":"membership","name":"QA Membership","short_description":"Short QA Membership","image_url":null,"price":null,"buy_url":"https:\/\/bestforextool.com\/checkout\/?add-to-cart=1261&utm_source=top10ea&utm_medium=membership_page&utm_campaign=qa-membership","item_count":2,"long_description":"Hub long text QA Membership","meta_title":null,"meta_description":null,"items":[{"position":0,"product":{"slug":"qa-ea-one","name":"QA EA One","platform":"MT5","thumbnail_url":null,"rating":0}},{"position":1,"product":{"slug":"qa-ea-two","name":"QA EA Two","platform":"MT5","thumbnail_url":null,"rating":0}}]}}
+## draft detail
+bundles/qa-draft-bundle
+{"message":"Not found."} HTTP 404
+memberships/qa-draft-membership
+{"message":"Not found."} HTTP 404
+bundles/qa-membership
+{"message":"Not found."} HTTP 404
+## raw id leak check (checkout_product_id|1261 outside buy_url)
+0

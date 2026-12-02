@@ -1,0 +1,34 @@
+[
+ [
+  "mobile menu links (memberships|ea-bundles)",
+  "2|3"
+ ],
+ [
+  "w375",
+  {
+   "buyVisible": true,
+   "hrefEqualsApi": true,
+   "riskWarningVisible": 2,
+   "commissionText": false,
+   "consoleErrors": []
+  }
+ ],
+ [
+  "header Membership link",
+  0
+ ],
+ [
+  "header EA Bundle link",
+  0
+ ],
+ [
+  "w1280",
+  {
+   "buyVisible": true,
+   "hrefEqualsApi": true,
+   "riskWarningVisible": 2,
+   "commissionText": false,
+   "consoleErrors": []
+  }
+ ]
+]
