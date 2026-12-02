@@ -37,6 +37,8 @@ class PublishToStore
         $ea->loadMissing([
             'productPage.images',
             'productPage.faqs',
+            'eaCategories',
+            'currencyPairs',
             'generatedProductPage', // fallback for FAQs before any are manually added
         ]);
 
@@ -51,6 +53,8 @@ class PublishToStore
             'platform' => $ea->platform ?? 'MT5',
             'market' => $this->resolveMarket($ea),
             'categories' => $this->resolveCategories($ea),
+            'ea_categories' => $ea->eaCategories->where('is_active', true)->sortBy('sort_order')->pluck('slug')->values()->all(),
+            'currency_pairs' => $ea->currencyPairs->where('is_active', true)->sortBy('sort_order')->pluck('slug')->values()->all(),
             'price_cents' => $overrides['price_cents'],
             'sale_price_cents' => $overrides['sale_price_cents'],
             'hue' => $overrides['hue'] ?? 0,
