@@ -64,6 +64,27 @@ class EaStoreClient
     }
 
     /**
+     * Push a membership/bundle payload. Returns { data, skipped_items }.
+     *
+     * @param  array<string, mixed>  $payload
+     * @return array<string, mixed>
+     *
+     * @throws RuntimeException
+     */
+    public function syncBundle(array $payload): array
+    {
+        $response = Http::withToken($this->token)
+            ->acceptJson()
+            ->post("{$this->baseUrl}/api/internal/bundles/sync", $payload);
+
+        if ($response->failed()) {
+            throw new RuntimeException($response->json('message') ?? "HTTP {$response->status()} from EA Store.");
+        }
+
+        return $response->json();
+    }
+
+    /**
      * Push a set review payload to the EA Store set-review sync endpoint.
      *
      * @param  array<string, mixed>  $payload
