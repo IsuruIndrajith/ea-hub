@@ -9,8 +9,8 @@ use App\Models\Ea;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\Repeater;
-use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\Textarea;
@@ -43,7 +43,7 @@ class BundleSupport
                 ->unique(ignoreRecord: true)->rules([fn () => EaCategoryResource::reservedRule()])
                 ->helperText('URL slug. Changing it keeps the same store record.'),
             Textarea::make('short_description')->rows(3),
-            RichEditor::make('long_description')->helperText('Shown on the detail page.'),
+            MarkdownEditor::make('long_description')->helperText('Shown on the detail page.'),
             SpatieMediaLibraryFileUpload::make('image')->collection('image')->image()
                 ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->maxSize(5120),
             Select::make('status')->options(['draft' => 'Draft', 'published' => 'Published'])->default('draft')

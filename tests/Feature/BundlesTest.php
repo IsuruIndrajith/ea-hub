@@ -130,6 +130,16 @@ class BundlesTest extends TestCase
         $this->assertArrayNotHasKey('image_url', $p2);
     }
 
+    public function test_long_description_markdown_sent_unchanged(): void
+    {
+        $md = '## Title
+
+- **bold** item
+- [link](https://x.test)';
+        $b = Bundle::factory()->create(['long_description' => $md]);
+        $this->assertSame($md, app(SyncBundleToStore::class)->payload($b->fresh())['long_description']);
+    }
+
     public function test_publish_and_unpublish_admin_only_and_sync(): void
     {
         $this->login('editor');
