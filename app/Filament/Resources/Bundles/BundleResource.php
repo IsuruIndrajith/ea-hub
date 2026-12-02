@@ -41,7 +41,7 @@ class BundleResource extends Resource
 
     public static function form(Schema $schema): Schema
     {
-        return BundleSupport::form($schema);
+        return BundleSupport::form($schema, false);
     }
 
     public static function table(Table $table): Table
