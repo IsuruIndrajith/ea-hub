@@ -1,0 +1,5 @@
+     × keeps static Membership and EA Bundle items visible with categories loaded 5ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/test/app-routing.test.tsx > buildNavItems > keeps static Membership and EA Bundle items visible with categories loaded
+ Test Files  1 failed | 7 passed (8)
+      Tests  1 failed | 50 passed (51)

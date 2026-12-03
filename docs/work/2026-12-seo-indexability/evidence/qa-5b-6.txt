@@ -1,0 +1,16 @@
+(fresh server :3022 to bypass documented 300s redirect cache; :3020 had cached empty list from earlier request)
+HTTP/1.1 301  location: /product/qa-ea-live?x=1 <= /old-ea?x=1
+HTTP/1.1 301  location: /product/qa-ea-live <= /old-ea
+--- API host
+HTTP/1.1 200 OK
+X-Robots-Tag: noindex, nofollow
+X-Robots-Tag: noindex, nofollow
+HTTP/1.1 200 OK
+X-Robots-Tag: noindex, nofollow
+User-agent: *
+Disallow: /api/
+Disallow: /admin
+HTTP/1.1 404 Not Found
+(no x-robots on image = pass)
+HTTP/1.1 200 OK
+Content-Type: image/png

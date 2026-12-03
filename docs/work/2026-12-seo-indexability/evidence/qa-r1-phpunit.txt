@@ -1,0 +1,6 @@
+  [32;1m✓[39;22m[90m [39m[90mbug1 taxonomy endpoint caps slug lists at 100[39m[90m                                                               [39m [90m0.16s[39m  
+  [32;1m✓[39;22m[90m [39m[90mbug3 array query params never 500 and are ignored[39m[90m                                                           [39m [90m0.07s[39m  
+
+  [90mTests:[39m    [32;1m145 passed[39;22m[90m (693 assertions)[39m
+  [90mDuration:[39m [39m68.30s[39m
+

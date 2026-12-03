@@ -1,0 +1,19 @@
+## F1 data: real prod build :3031 + throwaway store :9011
+--- GET //evil.com/
+HTTP/1.1 301 
+location: /evil.com
+--- GET ///evil.com/
+HTTP/1.1 301 
+location: /evil.com
+--- GET /%5Cevil.com/
+HTTP/1.1 301 
+location: /%5Cevil.com
+--- GET /%2F%2Fevil.com/
+HTTP/1.1 301 
+location: /%2F%2Fevil.com
+--- GET //evil.com/x?y=1
+HTTP/1.1 308 
+location: http://127.0.0.1:3031/evil.com/x?y=1
+--- GET /\evil.com/
+HTTP/1.1 301 
+location: /evil.com

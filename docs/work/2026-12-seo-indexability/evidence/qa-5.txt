@@ -1,0 +1,13 @@
+HTTP/1.1 404   <= /xyz
+HTTP/1.1 404   <= /product/unknown
+HTTP/1.1 404   <= /setting-reviews/unknown
+HTTP/1.1 404   <= /pairs/unknown
+HTTP/1.1 301  location: /about  <= /about/
+HTTP/1.1 301  location: /tools  <= /tools/
+HTTP/1.1 301  location: /setting-reviews/qa-ea-live-settings?a=1  <= /blog/qa-ea-live-settings?a=1
+HTTP/1.1 404   <= /old-ea?x=1
+HTTP/1.1 404   <= /memberships
+HTTP/1.1 404   <= /ea-bundles
+HTTP/1.1 404   <= /ea-bundles/qa-bundle
+HTTP/1.1 404  <= /old-ea?x=1
+HTTP/1.1 301  location: /old-ea <= /old-ea/
