@@ -1,0 +1,63 @@
+## curl -I /sitemap.xml
+HTTP/1.1 200 
+cache-control: public, max-age=900
+content-type: application/xml; charset=utf-8
+Date: Thu, 03 Dec 2026 05:53:04 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://top10ea.com/</loc><lastmod>2026-12-03T05:50:23.000Z</lastmod></url>
+  <url><loc>https://top10ea.com/tools</loc><lastmod>2026-12-03T05:50:11.000Z</lastmod></url>
+  <url><loc>https://top10ea.com/setting-reviews</loc><lastmod>2026-12-03T05:50:23.000Z</lastmod></url>
+  <url><loc>https://top10ea.com/pairs/audcad</loc><lastmod>2026-12-03T05:49:59.000Z</lastmod></url>
+  <url><loc>https://top10ea.com/pairs/btcusd</loc><lastmod>2026-12-03T05:49:59.000Z</lastmod></url>
+  <url><loc>https://top10ea.com/pairs/eurusd</loc><lastmod>2026-12-03T05:49:59.000Z</lastmod></url>
+  <url><loc>https://top10ea.com/pairs/gbpusd</loc><lastmod>2026-12-03T05:49:59.000Z</lastmod></url>
+  <url><loc>https://top10ea.com/pairs/xagusd</loc><lastmod>2026-12-03T05:49:59.000Z</lastmod></url>
+  <url><loc>https://top10ea.com/pairs/xauusd</loc><lastmod>2026-12-03T05:49:59.000Z</lastmod></url>
+  <url><loc>https://top10ea.com/forex-ea/mt4</loc><lastmod>2026-12-03T05:49:59.000Z</lastmod></url>
+  <url><loc>https://top10ea.com/forex-ea/mt5</loc><lastmod>2026-12-03T05:49:59.000Z</lastmod></url>
+  <url><loc>https://top10ea.com/forex-indicator/mt4</loc><lastmod>2026-12-03T05:49:59.000Z</lastmod></url>
+  <url><loc>https://top10ea.com/forex-indicator/mt5</loc><lastmod>2026-12-03T05:49:59.000Z</lastmod></url>
+  <url><loc>https://top10ea.com/live-signal-ea</loc><lastmod>2026-12-03T05:49:59.000Z</lastmod></url>
+  <url><loc>https://top10ea.com/low-drawdown-ea/mt4</loc><lastmod>2026-12-03T05:49:59.000Z</lastmod></url>
+  <url><loc>https://top10ea.com/low-drawdown-ea/mt5</loc><lastmod>2026-12-03T05:49:59.000Z</lastmod></url>
+  <url><loc>https://top10ea.com/myfxbook-ea</loc><lastmod>2026-12-03T05:49:59.000Z</lastmod></url>
+  <url><loc>https://top10ea.com/source-code</loc><lastmod>2026-12-03T05:49:59.000Z</lastmod></url>
+  <url><loc>https://top10ea.com/product/qa-ea-live</loc><lastmod>2026-12-03T05:50:11.000Z</lastmod></url>
+  <url><loc>https://top10ea.com/setting-reviews/qa-ea-live-settings</loc><lastmod>2026-12-03T05:50:23.000Z</lastmod></url>
+</urlset>
+
+## robots prod
+HTTP/1.1 200 
+cache-control: public, max-age=3600
+content-type: text/plain; charset=utf-8
+Date: Thu, 03 Dec 2026 05:53:05 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /cart
+Disallow: /account
+Disallow: /internal/
+
+Sitemap: https://top10ea.com/sitemap.xml
+## robots stg
+HTTP/1.1 200 
+cache-control: public, max-age=3600
+content-type: text/plain; charset=utf-8
+x-robots-tag: noindex, nofollow
+Date: Thu, 03 Dec 2026 05:53:05 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+User-agent: *
+Disallow: /

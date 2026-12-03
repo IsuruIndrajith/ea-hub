@@ -1,0 +1,10 @@
+data: throwaway sqlite, product qa-xss; name/short/meta contain </script><script>alert(1)</script>
+raw '<script>alert(1)' occurrences: 0
+'alert(1)' occurrences total: 15
+ block 1 parsed @type: BreadcrumbList | name: undefined | raw '</script' inside: false | has <: false
+ block 2 parsed @type: SoftwareApplication | name: XSS </script><script>alert(1)</script> | raw '</script' inside: false | has <: false
+ld+json blocks: 2
+--- grep of served HTML (escaped forms only; no raw </script><script>)
+raw '</script><script>alert' count: 0
+"name":"XSS \u003c/script\u003e\u003cscript\u003ealert(1
+"name":"XSS \u003c/script\u003e\u003cscript\u003ealert(1

@@ -1,0 +1,13 @@
+## BASELINE main (d7ad148) vitest, .env copied into worktree
+     × keeps static Membership and EA Bundle items visible with categories loaded 10ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/test/app-routing.test.tsx > buildNavItems > keeps static Membership and EA Bundle items visible with categories loaded
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 36 passed (37)
+
+## BRANCH 2506395 vitest
+     × keeps static Membership and EA Bundle items visible with categories loaded 7ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/test/app-routing.test.tsx > buildNavItems > keeps static Membership and EA Bundle items visible with categories loaded
+ Test Files  1 failed | 7 passed (8)
+      Tests  1 failed | 65 passed (66)

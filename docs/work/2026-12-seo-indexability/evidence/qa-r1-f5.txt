@@ -1,0 +1,4 @@
+## F5 data: throwaway store; Category qa-cat + attached active product qa-ea-live
+GET /category/qa-cat -> 200
+<meta name="robots" content="noindex, follow"/>
+<link rel="canonical" href="https://top10ea.com/category/qa-cat"/>

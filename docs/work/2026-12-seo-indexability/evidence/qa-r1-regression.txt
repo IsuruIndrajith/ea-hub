@@ -1,0 +1,56 @@
+## Regression data: throwaway sqlite (seeded products live/draft(inactive)/noindex/xss, 1 set review, 1 bundle); prod build :3031; store :9011 PREVIEW_SECRET set; qa-ea-live meta_title='Top10EA Picks'
+sitemap 200 application/xml; charset=utf-8 21 urls; draft present: false
+ok   200 / robots: null xrt: null canon: 1
+ok   200 /tools robots: null xrt: null canon: 1
+ok   200 /setting-reviews robots: null xrt: null canon: 1
+ok   200 /pairs/audcad robots: null xrt: null canon: 1
+ok   200 /pairs/btcusd robots: null xrt: null canon: 1
+ok   200 /pairs/eurusd robots: null xrt: null canon: 1
+ok   200 /pairs/gbpusd robots: null xrt: null canon: 1
+ok   200 /pairs/xagusd robots: null xrt: null canon: 1
+ok   200 /pairs/xauusd robots: null xrt: null canon: 1
+ok   200 /forex-ea/mt4 robots: null xrt: null canon: 1
+ok   200 /forex-ea/mt5 robots: null xrt: null canon: 1
+ok   200 /forex-indicator/mt4 robots: null xrt: null canon: 1
+ok   200 /forex-indicator/mt5 robots: null xrt: null canon: 1
+ok   200 /live-signal-ea robots: null xrt: null canon: 1
+ok   200 /low-drawdown-ea/mt4 robots: null xrt: null canon: 1
+ok   200 /low-drawdown-ea/mt5 robots: null xrt: null canon: 1
+ok   200 /myfxbook-ea robots: null xrt: null canon: 1
+ok   200 /source-code robots: null xrt: null canon: 1
+ok   200 /product/qa-ea-live robots: null xrt: null canon: 1
+ok   200 /product/qa-xss robots: null xrt: null canon: 1
+ok   200 /setting-reviews/qa-ea-live-settings robots: null xrt: null canon: 1
+crawl failures: 0
+draft page before publish: 404
+sitemap api draft: false
+robots.txt 200 
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /cart
+Disallow: /account
+Disallow: /internal/
+
+Sitemap: https://top10ea.com/sitemap.xml
+
+HEAD / 200 | title: Top10EA.com | Top Forex EAs, Ranked and Reviewed | titles: 1 | desc: true | og:title: true | canon: https://top10ea.com/
+   ld: Organization parses
+   ld: WebSite parses
+HEAD /product/qa-ea-live 200 | title: Top10EA Picks | Top10EA | titles: 1 | desc: true | og:title: true | canon: https://top10ea.com/product/qa-ea-live
+   ld: BreadcrumbList parses
+   ld: SoftwareApplication parses
+HEAD /setting-reviews/qa-ea-live-settings 200 | title: Setting Review | Top10EA | titles: 1 | desc: true | og:title: true | canon: https://top10ea.com/setting-reviews/qa-ea-live-settings
+   ld: BreadcrumbList parses
+   ld: Article parses
+unknown /nope-xyz 404
+unknown /product/unknown-zzz 404
+preview draft: 200 <meta name="robots" content="noindex, nofollow"/>
+preview live: 200 <meta name="robots" content="noindex, nofollow"/>
+## publish draft + title variant
+<title>X Review - Top10EA</title>
+product/qa-ea-draft
+product/qa-ea-live
+product/qa-xss
+draft page after publish: 200

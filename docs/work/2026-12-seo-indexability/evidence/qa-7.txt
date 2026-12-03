@@ -1,0 +1,14 @@
+qa-admin@example.test after login http://127.0.0.1:9010/admin
+ nav:  Dashboard Memberships & Bundles Currency Pairs EA Categories EA Content Redirects Setting Reviews
+ /admin/redirects status 200
+ product edit tabs: Categories and pairs|SEO|Short Description|Description|Thumbnail|Gallery|Set Review
+ labels: SEO title|Meta description|Robots*
+bundles labels: Image url|Robots* http://127.0.0.1:9010/admin/bundles/1/edit
+set-reviews labels: Robots* http://127.0.0.1:9010/admin/set-reviews/1/edit
+qa-editor@example.test after login http://127.0.0.1:9010/admin
+ nav:  Dashboard Memberships & Bundles Currency Pairs EA Categories EA Content Setting Reviews
+ /admin/redirects status 403
+pageerrors 0 0
+products/1/edit OG-ish: Share image | robots: true
+bundles/1/edit OG-ish: Share image | robots: true
+set-reviews/1/edit OG-ish: Share image | robots: true

@@ -1,0 +1,22 @@
+== /product/qa-ea-draft
+404
+== /product/qa-ea-noindex
+200
+Binary file b.html matches
+== /product/qa-ea-live
+200
+
+API sitemap draft/noindex:
+qa-ea-live
+qa-ea-live-settings
+== backend API right after publish (no wait)
+== frontend sitemap right after publish
+product/qa-ea-draft
+product/qa-ea-live
+page 200
+qa-ea-draft
+qa-ea-live
+qa-ea-live-settings
+== draft set noindex
+0
+<meta name="robots" content="noindex"/>

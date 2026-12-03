@@ -1,0 +1,23 @@
+## F6a model-level (tinker, throwaway DB)
+REJECTED "\/\/evil.com" -> {"to_path":["Target must not contain backslashes or control characters, or start with \/\/."]}
+REJECTED "\/\\evil.com" -> {"to_path":["Target must not contain backslashes or control characters, or start with \/\/."]}
+REJECTED "\/ok\r\nSet-Cookie: x=1" -> {"to_path":["Target must not contain backslashes or control characters, or start with \/\/."]}
+## F6b data: throwaway sqlite; raw rows via DB::table bypassing model; fresh frontend + store
+--- GET /qa-good
+HTTP/1.1 301 
+location: /product/qa-ea-live
+--- GET /qa-raw-crlf
+HTTP/1.1 404 
+--- GET /qa-raw-slash
+HTTP/1.1 404 
+--- GET /qa-raw-bs
+HTTP/1.1 404 
+--- GET /qa-raw-bs2
+HTTP/1.1 404 
+--- GET /qa-raw-uni
+HTTP/1.1 404 
+--- GET /about/
+HTTP/1.1 301 
+location: /about
+GET / -> 200
+GET /product/qa-ea-live -> 200

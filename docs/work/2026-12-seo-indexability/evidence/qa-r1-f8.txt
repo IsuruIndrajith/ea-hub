@@ -1,0 +1,10 @@
+## F8 data: throwaway sqlite; raw UPDATE set updated_at/created_at NULL
+pairs nulled: 6
+categories nulled: 1
+ea_categories nulled: 12
+C:/Program Files/Git/api/sitemap -> 200/n{"data":[{"type":"bundle","path":"\/ea-bundles\/qa-bundle","updated_at":"2026-12-03T05:50:23+00:00"},{"type":"currency_pair","path":"\/pairs\/audcad","updated_at":null},{"type":"currency_pair","path":"\/pairs\/btcusd","updated_at":null},{"type":"currency_pair","path":"\/pairs\/eurusd","updated_at":null},{"type":"currency_pair","path":"\/pairs\/gbpusd","updated_at":null},{"type":"currency_pair","pa
+HTTP/1.1 200 
+content-type: application/xml; charset=utf-8
+22
+  <url><loc>https://top10ea.com/pairs/eurusd</loc></url>
+  <url><loc>https://top10ea.com/forex-ea/mt4</loc></url>
