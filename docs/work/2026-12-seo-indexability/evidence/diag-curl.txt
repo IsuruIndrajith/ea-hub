@@ -1,0 +1,165 @@
+# DIAG-01 production curl evidence, 2026-12-03T04:56:04Z
+$ curl -sS -i -A Mozilla/5.0 (compatible; seo-diag) https://top10ea.com/robots.txt
+HTTP/1.1 200 OK
+Date: Thu, 03 Dec 2026 04:56:08 GMT
+Content-Type: text/plain; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=EWi7A7TEB%2F8QDs3V%2Favf%2FhWtny3B5hDLqFqV4Fnh7dPgP4MWd%2B4iAIk33kiJCq1DtGwegIZwJzn7C05DfxCf%2BdR469rurWWH4YSlDnCnC7UhzU%2B3yZ%2BWrvXLIocl4ubS4taa%2ByYiNCZ62Q%3D%3D"}]}
+last-modified: Wed, 02 Dec 2026 20:14:18 GMT
+vary: Accept-Encoding
+etag: W/"da-49mbLpCSssJ82M53r8a5nhif2HI"
+Server: cloudflare
+x-turbo-charged-by: LiteSpeed
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Cache-Control: max-age=14400
+cf-cache-status: MISS
+CF-RAY: a63ffb9eae073e2d-BOM
+alt-svc: h3=":443"; ma=86400
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://top10ea.com/sitemap.xml
+
+--- sitemap headers
+$ curl -sS -D - -o sm.xml https://top10ea.com/sitemap.xml
+HTTP/1.1 200 OK
+Date: Thu, 03 Dec 2026 04:56:10 GMT
+Content-Type: application/xml; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: public, max-age=900
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+vary: Accept-Encoding
+Server: cloudflare
+x-turbo-charged-by: LiteSpeed
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=KfZqik6lbWhK2sfM7olfvCLdpaD5TayfaOMbSFbKk1HfSPDC9VgrHH6F0rYmbrSiaLk8aLS8IdIO1UZDcIx1eM3IqrWgbBzh319Y2z0HsH6j%2FLd%2FVVhcyW5sYiaGAcCDRDi9eosdV7cjhg%3D%3D"}]}
+CF-RAY: a63ffbac9d7d8ef1-BOM
+alt-svc: h3=":443"; ma=86400
+
+--- first lines
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://top10ea.com/</loc></url>
+  <url><loc>https://top10ea.com/tools</loc></url>
+  <url><loc>https://top10ea.com/product/hedgehog-mt5</loc></url>
+  <url><loc>https://top10ea.com/product/vortex-ea-mt5</loc></url>
+  <url><loc>https://top10ea.com/product/shatter-mt5</loc></url>
+  <url><loc>https://top10ea.com/memberships</loc></url>
+  <url><loc>https://top10ea.com/ea-bundles</loc></url>
+</urlset>
+
+--- url count: 7  non-https://top10ea.com locs: 0  lastmod count: 0
+--- status + X-Robots-Tag + meta robots for every sitemap URL
+$ for u in <sitemap locs>; do curl -sS -D h -o b -w "%{http_code} %{content_type} %{time_total}s" $u; grep -i x-robots-tag h; grep -io "<meta[^>]*name=\"robots\"[^>]*>" b; done
+https://top10ea.com/ -> 200 text/html; charset=utf-8 1.773033s | X-Robots-Tag:  | meta robots: 
+https://top10ea.com/tools -> 200 text/html; charset=utf-8 0.915470s | X-Robots-Tag:  | meta robots: 
+https://top10ea.com/product/hedgehog-mt5 -> 200 text/html; charset=utf-8 1.647675s | X-Robots-Tag:  | meta robots: 
+https://top10ea.com/product/vortex-ea-mt5 -> 200 text/html; charset=utf-8 5.132072s | X-Robots-Tag:  | meta robots: 
+https://top10ea.com/product/shatter-mt5 -> 200 text/html; charset=utf-8 1.963791s | X-Robots-Tag:  | meta robots: 
+https://top10ea.com/memberships -> 404 text/html; charset=utf-8 1.712343s | X-Robots-Tag:  | meta robots: 
+https://top10ea.com/ea-bundles -> 404 text/html; charset=utf-8 1.327634s | X-Robots-Tag:  | meta robots: 
+
+--- redirects (hop chain)
+$ curl -sSIL --max-redirs 5 http://top10ea.com | grep -iE '^(HTTP|location)'
+HTTP/1.1 301 Moved Permanently
+location: https://top10ea.com/
+HTTP/1.1 200 OK
+
+$ curl -sSIL --max-redirs 5 http://www.top10ea.com | grep -iE '^(HTTP|location)'
+HTTP/1.1 301 Moved Permanently
+location: https://www.top10ea.com/
+HTTP/1.1 200 OK
+
+$ curl -sSIL --max-redirs 5 https://www.top10ea.com/ | grep -iE '^(HTTP|location)'
+HTTP/1.1 200 OK
+
+$ curl -sSIL --max-redirs 5 https://www.top10ea.com/product/hedgehog-mt5 | grep -iE '^(HTTP|location)'
+HTTP/1.1 200 OK
+
+--- trailing slash
+$ curl -sS -o /dev/null -w '%{http_code} redirect=%{redirect_url}' https://top10ea.com/tools
+200 redirect=
+$ curl -sS -o /dev/null -w '%{http_code} redirect=%{redirect_url}' https://top10ea.com/tools/
+307 redirect=https://top10ea.com/tools
+$ curl -sS -o /dev/null -w '%{http_code} redirect=%{redirect_url}' https://top10ea.com/product/hedgehog-mt5/
+307 redirect=https://top10ea.com/product/hedgehog-mt5
+
+--- unknown URLs
+$ curl -sS -o /dev/null -w '%{http_code}' https://top10ea.com/this-does-not-exist-xyz
+404
+$ curl -sS -o /dev/null -w '%{http_code}' https://top10ea.com/product/this-does-not-exist-xyz
+404
+$ curl -sS -o /dev/null -w '%{http_code}' https://top10ea.com/ea/this-does-not-exist-xyz
+404
+$ curl -sS -o /dev/null -w '%{http_code}' https://top10ea.com/setting-reviews/this-does-not-exist-xyz
+404
+
+--- other page types (status | X-Robots-Tag | meta robots | title)
+https://top10ea.com/forex-ea/mt5 -> 200 | XRT:  | robots: <meta name="robots" content="noindex"/> | <title>Forex EA - Meta Trader 5 — Top10EA
+https://top10ea.com/pairs/xauusd -> 200 | XRT:  | robots: <meta name="robots" content="noindex"/> | <title>XAUUSD — Top10EA
+https://top10ea.com/setting-reviews -> 200 | XRT:  | robots:  | <title>Setting Reviews — Top10EA
+https://top10ea.com/blog/test -> 404 | XRT:  | robots:  | <title>Top10EA.com | Top Forex EAs, Ranked and Reviewed
+https://top10ea.com/ea-bundles/test -> 404 | XRT:  | robots:  | <title>Top10EA.com | Top Forex EAs, Ranked and Reviewed
+grep: _https___top10ea_com_setting_reviews_.html: No such file or directory
+
+--- head of home (body from: curl -sS https://top10ea.com/)
+<title>Top10EA.com | Top Forex EAs, Ranked and Reviewed</title>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="description" content="Discover, test and run Expert Advisors for MT4 and MT5 with professional guides and tools."/>
+<meta property="og:title" content="Top10EA.com | Top Forex EAs, Ranked and Reviewed"/>
+<meta property="og:description" content="Professional Forex EAs, indicators and trading tools."/>
+JSON-LD blocks: 0 types: 
+
+--- head of EA page (body from: curl -sS https://top10ea.com/product/hedgehog-mt5)
+<title>Hedgehog MT5 Review - Automated Forex Hedging Strategy — Top10EA</title>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="description" content="Discover Hedgehog MT5, an automated trading expert advisor for MetaTrader 5 featuring structured hedging and real-time execution controls."/>
+<meta property="og:title" content="Hedgehog MT5 — Top10EA"/>
+<meta property="og:description" content="Discover Hedgehog MT5, an automated trading expert advisor for MetaTrader 5 featuring structured hedging and real-time execution controls."/>
+<meta property="og:type" content="product"/>
+JSON-LD blocks: 1 types:       1 "@type":"Offer"       1 "@type":"SoftwareApplication" 
+
+--- www duplicate check: canonical on https://www.top10ea.com/
+
+--- API host
+$ curl -sS -D - -o /dev/null https://api.top10ea.com/robots.txt | grep -iE '^(HTTP|content-type|x-robots-tag|location|access-control)'
+HTTP/1.1 200 OK
+Content-Type: text/plain
+meta robots:  | body head: User-agent: * Disallow: 
+
+$ curl -sS -D - -o /dev/null https://api.top10ea.com/api/products | grep -iE '^(HTTP|content-type|x-robots-tag|location|access-control)'
+HTTP/1.1 200 OK
+Content-Type: application/json
+meta robots:  | body head: {"data":[{"id":1,"slug":"hedgehog-mt5","name":"Hedgehog MT5","thumbnail_url":"https:\/\/api.top10ea.com\/images\/eas\/hedgehog-mt5\/Wjkby8pBPao27f3rkD
+
+$ curl -sS -D - -o /dev/null https://api.top10ea.com/admin/login | grep -iE '^(HTTP|content-type|x-robots-tag|location|access-control)'
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+meta robots:  | body head: <!DOCTYPE html> <html     lang="en"     dir="ltr"     class="fi min-h-screen" >     <head>                   <meta charset="utf-8" />         <meta na
+
+$ curl -sS -D - -o /dev/null https://api.top10ea.com/sitemap.xml | grep -iE '^(HTTP|content-type|x-robots-tag|location|access-control)'
+HTTP/1.1 404 Not Found
+Content-Type: text/html; charset=utf-8
+meta robots:  | body head: <!DOCTYPE html> <html lang="en">     <head>         <meta charset="utf-8">         <meta name="viewport" content="width=device-width, initial-scale=1"
+
+
+--- loose grep for canonical/og:image/og:url on home (b1) and EA page (b3): no matches
+$ grep -aoiE '<link[^>]*canonical[^>]*>|<meta[^>]*(og:image|og:url|og:site_name)[^>]*>' home.html ea.html
+(empty output)
+Notes: ~35 GET/HEAD requests total. UA: 'Mozilla/5.0 (compatible; seo-diag)'. Cloudflare NEL report tokens are per-request beacons, not secrets.
