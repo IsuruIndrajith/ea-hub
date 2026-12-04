@@ -118,7 +118,7 @@ class PublishSetReviewToStore
 
         $setFileMedia = $ea->getMedia('set_file_images')
             ->map(fn ($m) => [
-                'url' => $m->getUrl(),
+                'url' => Ea::storeUrl($m),
                 'alt_text' => $m->name,
                 'caption' => null,
                 'section' => 'set_file',

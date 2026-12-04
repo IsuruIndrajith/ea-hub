@@ -91,7 +91,7 @@ class PublishToStore
             ->merge($ea->getMedia('myfxbook_review_images'))
             ->merge($ea->getMedia('other_result_images'))
             ->map(fn ($m) => [
-                'url' => $m->getUrl(),
+                'url' => Ea::storeUrl($m),
                 'alt_text' => $m->name,
                 'caption' => null,
                 'section' => 'overview',
