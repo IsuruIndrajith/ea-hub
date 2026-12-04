@@ -39,7 +39,7 @@ class AssignTaxonomy
                 // Same active-only slug lists and $ea->slug that PublishToStore sends.
                 $cats = $ea->eaCategories()->where('is_active', true)->orderBy('sort_order')->pluck('slug')->all();
                 $pairs = $ea->currencyPairs()->where('is_active', true)->orderBy('sort_order')->pluck('slug')->all();
-                $response = $client->syncTaxonomy($ea->slug, $cats, $pairs);
+                $response = $client->syncTaxonomy($ea->slug, $cats, $pairs, 'ea-hub:ea:'.$ea->id);
 
                 if ($response->status() === 404) {
                     $counts['not_in_store']++;

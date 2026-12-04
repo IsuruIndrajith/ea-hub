@@ -65,7 +65,7 @@ class AssignTaxonomyBulkTest extends TestCase
             $this->assertSame(['eurusd'], $ea->currencyPairs()->pluck('slug')->all());
         }
         Http::assertSent(fn (Request $r) => str_ends_with($r->url(), "/products/{$a->slug}/taxonomy")
-            && $r['ea_categories'] === ['source-code'] && $r['currency_pairs'] === ['eurusd']);
+            && $r['external_id'] === 'ea-hub:ea:'.$a->id && $r['ea_categories'] === ['source-code'] && $r['currency_pairs'] === ['eurusd']);
         Http::assertSentCount(3);
     }
 

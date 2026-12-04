@@ -87,7 +87,7 @@ class BundleSupport
                         ->getSearchResultsUsing(fn (string $search) => self::publishedEas()->where('name', 'like', "%{$search}%")->limit(50)->get()->mapWithKeys(fn ($e) => [$e->id => self::eaLabel($e)]))
                         ->getOptionLabelUsing(fn ($value) => ($e = Ea::find($value)) ? self::eaLabel($e) : null)
                         ->rules([Rule::exists('product_pages', 'ea_id')->where('status', 'sent')])
-                        ->validationMessages(['exists' => 'Only EAs with a published product page can be attached.']),
+                        ->validationMessages(['exists' => 'Only EAs already sent to Top10EA can be attached.']),
                 ])->columnSpanFull(),
         ]);
     }
@@ -159,8 +159,8 @@ class BundleSupport
                 ->state(fn ($record) => $record->eas()->doesntExist() ? 'No EAs' : null)
                 ->tooltip('Add at least one EA before publishing.'),
             TextColumn::make('all_unpublished')->label('')->badge()->color('warning')
-                ->state(fn ($record) => $record->eas()->exists() && ! $record->eas()->whereHas('productPage', fn ($q) => $q->where('status', 'sent'))->exists() ? 'All EAs unpublished' : null)
-                ->tooltip('None of the included EAs is published, so visitors will see no EAs. Publishing is still allowed.'),
+                ->state(fn ($record) => $record->eas()->exists() && ! $record->eas()->whereHas('productPage', fn ($q) => $q->where('status', 'sent'))->exists() ? 'No EAs sent' : null)
+                ->tooltip('None of the included EAs has been sent to Top10EA, so visitors will see no EAs. Publishing is still allowed.'),
         ])->recordActions([EditAction::make()]);
     }
 

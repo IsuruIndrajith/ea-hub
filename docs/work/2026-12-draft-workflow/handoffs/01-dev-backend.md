@@ -55,3 +55,34 @@ Risks and follow-ups
 
 NEEDS: qa: DW-6 end to end (AC19/20) with the store served from this branch; sync a payload with status=published for a new external_id and check draft.
 OPEN QUESTIONS: 1. Should set reviews/bundles/memberships follow-up block the release of this change? 2. Is leaving the hub-side set review publish path active until the follow-up acceptable?
+
+## Fix cycle 1
+
+Branches: ea-store `feature/draft-workflow-backend` (db50ff2), ea-hub `feature/draft-workflow-backend`. `canAccessPanel` (reviewer B1) deliberately NOT changed here; it is the separate hotfix.
+
+| Finding | Fix | Test (ea-store `DraftWorkflowTest` unless noted) |
+|---|---|---|
+| M1 taxonomy | `ProductTaxonomyController` resolves by `external_id` (request body), slug fallback only for a product with `external_id` NULL; a non-draft returns `{data:{slug},skipped_locked:[],created_inactive:[],frozen:true}` and writes nothing. Validation still runs first. Hub `syncTaxonomy` now sends `external_id` (`ea-hub:ea:{id}`). | test_m1_* (3) + hub AssignTaxonomyBulkTest asserts external_id |
+| M2 set review / bundle | Both controllers ignore `is_published`/`status`/`published_at` (bundle no longer requires `is_published`), log `set review sync: ignored publish fields` / `bundle sync: ignored publish fields`. New row = unpublished, existing keeps the store value, so "Send Set Review" no longer unpublishes. | SetReviewContractTest (new + updated), test_m2_bundle_* (2). Bundle test helpers now publish in the DB themselves (the token cannot). |
+| m1 is_active | On an existing row a direct `is_active` write is ignored; status is the only source. A NEW row without status keeps the legacy mapping (factories/tests only; no app code creates rows that way). | test_m1_is_active_alone_cannot_publish... ; HomepageRedesignApiTest moved to `status` |
+| m2 identity | No `external_id` + slug owned by an existing draft -> 422 (was a match). Unowned live product claimed by slug: only `external_id` is set (as before) and `product sync: unowned live product claimed by slug` is logged. | test_m2_payload_without..., test_m2_claiming... |
+| m3 publish | Publish action saves the form first (validation errors stop it), so the gate sees what the admin sees. | test_m3_publish_validates_the_current_form... |
+| m4 slug | Sync rule is `regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/`, same as the form. Dev DB read-only check: 22 products, 22 match the rule, 0 offenders. | test_m4_sync_slug_rule... |
+| m7 | Frozen test with thumbnail, extended images/markdown, categories, taxonomy; `Http::assertNothingSent()`, row equality, no new category. | test_m7_frozen_reimport... |
+| QA B1 + n1 + n2 (hub) | Wording changed in EaForm (2), EasTable, BundleSupport (3 strings); action renamed `send_set_review`. (`ViewSetReview` keeps its own `publish_set_review`: set review flow, follow-up.) | DraftWorkflowTest (hub) asserts `send_set_review` exists, `publish_set_review` does not; BundlesFollowUpTest string |
+| QA B3 | `back_to_draft` and `unpublish` visible only for admins, plus status. | test_b3_... |
+
+### Results
+```
+ea-store  php artisan test           -> Tests: 194 passed (984 assertions)
+ea-store  ./vendor/bin/pint --test   -> {"tool":"pint","result":"passed"}
+ea-hub    php artisan test           -> Tests: 1 skipped, 100 passed (456 assertions)
+ea-hub    ./vendor/bin/pint --test   -> {"tool":"pint","result":"passed"}
+```
+
+### Left as follow-ups
+- m5 (concurrent first sync of one external_id returns 500 instead of retrying), m6 (hub `generating` can stick on a late failure), QA B2 (frontend `<figure>` inside `<p>` hydration errors; frontend repo).
+- Full draft workflow for set reviews and bundles (this cycle only blocks the token from changing visibility).
+- Reviewer B1 (panel access) is in the hotfix repo.
+- Note: ea-store Pint normalised line endings on touched files (CRLF -> LF), visible in the diff.
+- Deploy note: the store must be deployed before or with the hub, since the hub now sends `external_id` to the taxonomy endpoint (an old store ignores it, so order is not breaking).

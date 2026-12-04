@@ -127,7 +127,7 @@ class BundlesFollowUpTest extends TestCase
     {
         $b = Bundle::factory()->create(['status' => 'draft', 'checkout_product_id' => '1261']);
         $b->eas()->attach($this->ea('draft')->id, ['position' => 0]);
-        Livewire::test(ListBundles::class)->assertTableColumnStateSet('all_unpublished', 'All EAs unpublished', $b);
+        Livewire::test(ListBundles::class)->assertTableColumnStateSet('all_unpublished', 'No EAs sent', $b);
         Livewire::test(EditBundle::class, ['record' => $b->id])->callAction('publish');
         $this->assertSame('published', $b->fresh()->status);
         Http::assertSentCount(1);

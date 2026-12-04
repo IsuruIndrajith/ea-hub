@@ -137,6 +137,7 @@ class DraftWorkflowTest extends TestCase
 
         $ea = Livewire::test(ViewEa::class, ['record' => $page->ea->getRouteKey()]);
         $ea->assertActionDoesNotExist('publish_product_page');
+        $ea->assertActionExists('send_set_review')->assertActionDoesNotExist('publish_set_review');
         $ea->assertDontSee('Publish Product Page')->assertDontSee('Publish Set Review');
     }
 

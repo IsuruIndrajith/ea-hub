@@ -43,7 +43,7 @@ class ViewEa extends ViewRecord
                     }
                 }),
 
-            Action::make('publish_set_review')
+            Action::make('send_set_review')
                 ->label('Send Set Review to Top10EA')
                 ->icon(Heroicon::OutlinedDocumentText)
                 ->color('info')
