@@ -37,3 +37,10 @@ confirm it stays a draft.
 - Who may publish: **admins only**. Editors edit and move draft -> in_review; only admin approves and publishes.
 - ea-hub records currently "published" (and in_review): **map to `sent`**. No change in the backend or on the site.
 - Base branch: **build on the hub-images fix branch**; merge that fix first, then this.
+
+## GATE 1 decisions (user, 2026-12-04) - these override 01-spec.md where they differ
+- Spec approved with these changes:
+- **No editor/admin split in ea-store.** Only admins use the backend; every workflow transition and every edit requires the admin role. Drop the editor-specific transitions.
+- **No approval step.** Backend statuses are `draft -> in_review -> published` (no `approved`). Draft still cannot jump straight to published. Backward moves: in_review -> draft, published -> draft (Unpublish).
+- **Re-import freezes non-draft items:** when the product is in_review or published, a re-import updates nothing (content, SEO, images); only `draft` items take untouched-field updates. Editor-changed (locked) fields never change.
+- **Scope:** EA products only. Bundles, memberships and set reviews (hub Publish actions, `is_published` from the import token) are a follow-up ticket with the same rule.
