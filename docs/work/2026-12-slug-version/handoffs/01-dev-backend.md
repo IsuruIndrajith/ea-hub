@@ -34,3 +34,16 @@ the-invincible-mt5-ea-v122 -> the-invincible-mt5-ea | pink-volume-queen-mt5-v13 
 
 ## NEEDS: dev-frontend
 None for redirects: product paths are handled by the existing generic handling. Lean check "old URL 301, new URL 200, sitemap only new" needs QA against a running stack.
+
+## Fix cycle 1
+- M1: hub set-review payload now sends `external_id`; store resolves the product by external_id (fallback slug), then the set review by `product_id` (fallback `product_slug`), and always writes the current `product_slug`. Test: sync, rename, sync again gives 200, same record, no duplicate.
+- M2: `Ea::slugConflict` also matches legacy slugs whose version-free form equals the new slug (same platform = same EA). Test with `gold-titan-v10`.
+- M3: `Product` `created`/`updated` delete any redirect from `/product/{slug}`. The command treats redirect paths as available. Tests added.
+- M4: one end-anchored pattern (`config/slugs.php`, identical in both repos); only trailing mt4/mt5 may follow the version. Same table in both suites (V2 Trend, V3 Killer, Pro V8 Engine, v6_16, V 6.16, Gold EA v6 MT5, Forex 4 Hour). "Pro EA 2.0" -> `pro-ea-20` is NOT stripped (bare numbers are left alone; config follow-up for the user).
+- m1: both repos assert the same sha1 of the pattern list. m2: command wraps rename+redirect in `DB::transaction` (sync and Filament are already transactional). m6: soft-deleted EA gives a "deleted EA, restore it" message.
+- QA item: redirect is created when `published_at` is set OR current/original status is `published` (legacy rows have NULL `published_at`). No migration/backfill. Test: NULL published_at product renamed by command and by editor gets a 301.
+- Counts: store 229 passed (1100 assertions), pint passed. Hub 126 passed, 1 skipped (502 assertions), pint passed.
+- Throwaway copy of dev store DB (MariaDB 10.4, migrated; 22 products, 20 published, 17 with NULL published_at), dropped afterwards. Dry-run and apply list (0 collisions, 6 renamed; re-run finds none):
+  gold-breakout-pro-mt5-v17 -> gold-breakout-pro-mt5, trade-with-pat-mt5-v1142 -> trade-with-pat-mt5, the-invincible-mt5-ea-v122 -> the-invincible-mt5-ea, pink-volume-queen-mt5-v13 -> pink-volume-queen-mt5, 3x-combo-ai-mt5-v32 -> 3x-combo-ai-mt5, qa-hub-images-001-v10 -> qa-hub-images-001.
+  Redirects created: 6 rows, `/product/{old}` -> `/product/{new}`, 301 each, for those six paths.
+- Follow-ups left: m3 (re-point absolute/query targets), m4 (5-minute frontend redirect cache warning), m5 (stored markdown links not rewritten), n1, n2.

@@ -138,7 +138,11 @@ class Ea extends Model implements HasMedia
     public static function slugConflict(string $name, ?string $platform, ?int $ignoreId = null): ?string
     {
         $base = static::baseSlug($name);
-        $other = static::withTrashed()->where('slug', $base)->when($ignoreId, fn ($q) => $q->whereKeyNot($ignoreId))->first();
+        // Legacy slugs still carry the version (gold-titan-v10): compare their version-free form too.
+        $other = static::withTrashed()->where(fn ($q) => $q->where('slug', $base)->orWhere('slug', 'like', $base.'-%'))
+            ->when($ignoreId, fn ($q) => $q->whereKeyNot($ignoreId))->get()
+            ->filter(fn (Ea $e) => SlugVersion::strip($e->slug) === $base)
+            ->sortBy(fn (Ea $e) => $e->trashed() ? 1 : 0)->first();
         if (! $other) {
             return null;
         }
@@ -146,7 +150,11 @@ class Ea extends Model implements HasMedia
         while (static::withTrashed()->where('slug', $base.'-'.$suffix)->exists()) {
             $suffix++;
         }
-        $suggestion = "To make it a separate EA, change the name so the URL differs (for example add a word, giving {$base}-{$suffix}).";
+        $suggestion = "to make it a separate EA, change the name so the URL differs (for example add a word, giving {$base}-{$suffix}).";
+        if ($other->trashed()) {
+            return "The URL slug \"{$base}\" belongs to a deleted EA (\"{$other->name}\", #{$other->id}). Restore that EA instead of creating a new one, or {$suggestion}";
+        }
+        $suggestion = ucfirst($suggestion);
         if (strcasecmp((string) $other->platform, (string) $platform) === 0) {
             return "This looks like a new version of the existing EA \"{$other->name}\" (#{$other->id}, version {$other->version}), which already uses the URL slug \"{$base}\". Open that EA and update its version and content instead, so it stays the same product and URL. {$suggestion}";
         }

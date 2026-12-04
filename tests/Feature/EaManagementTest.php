@@ -73,11 +73,19 @@ class EaManagementTest extends TestCase
         return [
             ['One Shoot AI MT5 v616', 'one-shoot-ai-mt5'],
             ['ONE SHOOT AI MT5 v6.16', 'one-shoot-ai-mt5'],
+            ['Gold EA v6 MT5', 'gold-ea-mt5'],
             ['Gold EA V1.2.3', 'gold-ea'],
             ['Gold EA version 6', 'gold-ea'],
             ['Gold EA ver 2', 'gold-ea'],
+            ['Gold EA v6_16', 'gold-ea'],
+            ['Gold EA V 6.16', 'gold-ea'],
+            ['V2 Trend', 'v2-trend'],
+            ['V3 Killer', 'v3-killer'],
+            ['Pro V8 Engine', 'pro-v8-engine'],
             ['Gold Scalper 2000', 'gold-scalper-2000'],
             ['AI 3 Pairs', 'ai-3-pairs'],
+            ['Forex 4 Hour', 'forex-4-hour'],
+            ['Pro EA 2.0', 'pro-ea-20'],
             ['Trade MT5 Robot', 'trade-mt5-robot'],
             ['v2', 'ea'],
         ];
@@ -87,6 +95,35 @@ class EaManagementTest extends TestCase
     public function test_slug_strips_version_tokens_but_keeps_numbers_in_the_name(string $name, string $slug): void
     {
         $this->assertSame($slug, Ea::baseSlug($name));
+    }
+
+    public function test_pattern_list_matches_the_store_copy(): void
+    {
+        // Same hash is asserted in ea-store tests/Feature/SlugVersionTest.php. Change both copies together.
+        $this->assertSame('9bbeb713729d7bd306681d9585524f636c003b01', sha1(json_encode(config('slugs.version_patterns'))));
+    }
+
+    public function test_legacy_versioned_slug_is_detected_as_the_same_ea(): void
+    {
+        $old = Ea::create(['name' => 'Gold Titan v10', 'platform' => 'MT5']);
+        Ea::whereKey($old->id)->update(['slug' => 'gold-titan-v10']);
+
+        try {
+            Ea::create(['name' => 'Gold Titan v11', 'platform' => 'MT5']);
+            $this->fail('expected a validation error');
+        } catch (ValidationException $e) {
+            $this->assertStringContainsString("existing EA \"Gold Titan v10\" (#{$old->id}", $e->errors()['name'][0]);
+        }
+        $this->assertSame(1, Ea::count());
+    }
+
+    public function test_message_for_a_soft_deleted_ea_says_restore_it(): void
+    {
+        Ea::create(['name' => 'Gold Titan', 'platform' => 'MT5'])->delete();
+
+        $msg = Ea::slugConflict('Gold Titan v2', 'MT5');
+        $this->assertStringContainsString('deleted EA', $msg);
+        $this->assertStringContainsString('Restore', $msg);
     }
 
     public function test_patterns_come_from_config(): void
