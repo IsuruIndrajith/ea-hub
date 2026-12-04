@@ -35,10 +35,10 @@ class BundleSupport
         return auth()->user()?->hasRole('admin') ?? false;
     }
 
-    /** Attachable EA = ProductPage.status published (spec P2.3). */
+    /** Attachable EA = ProductPage.status sent (spec P2.3). */
     public static function publishedEas(): Builder
     {
-        return Ea::query()->whereHas('productPage', fn ($q) => $q->where('status', 'published'));
+        return Ea::query()->whereHas('productPage', fn ($q) => $q->where('status', 'sent'));
     }
 
     public static function eaLabel(Ea $ea): string
@@ -86,7 +86,7 @@ class BundleSupport
                     Select::make('ea_id')->label('EA')->required()->searchable()->distinct()
                         ->getSearchResultsUsing(fn (string $search) => self::publishedEas()->where('name', 'like', "%{$search}%")->limit(50)->get()->mapWithKeys(fn ($e) => [$e->id => self::eaLabel($e)]))
                         ->getOptionLabelUsing(fn ($value) => ($e = Ea::find($value)) ? self::eaLabel($e) : null)
-                        ->rules([Rule::exists('product_pages', 'ea_id')->where('status', 'published')])
+                        ->rules([Rule::exists('product_pages', 'ea_id')->where('status', 'sent')])
                         ->validationMessages(['exists' => 'Only EAs with a published product page can be attached.']),
                 ])->columnSpanFull(),
         ]);
@@ -159,7 +159,7 @@ class BundleSupport
                 ->state(fn ($record) => $record->eas()->doesntExist() ? 'No EAs' : null)
                 ->tooltip('Add at least one EA before publishing.'),
             TextColumn::make('all_unpublished')->label('')->badge()->color('warning')
-                ->state(fn ($record) => $record->eas()->exists() && ! $record->eas()->whereHas('productPage', fn ($q) => $q->where('status', 'published'))->exists() ? 'All EAs unpublished' : null)
+                ->state(fn ($record) => $record->eas()->exists() && ! $record->eas()->whereHas('productPage', fn ($q) => $q->where('status', 'sent'))->exists() ? 'All EAs unpublished' : null)
                 ->tooltip('None of the included EAs is published, so visitors will see no EAs. Publishing is still allowed.'),
         ])->recordActions([EditAction::make()]);
     }

@@ -34,7 +34,7 @@ class EditEa extends EditRecord
                 ->color('gray')
                 ->action(function (): void {
                     $page = $this->record->productPage
-                        ?? ProductPage::create(['ea_id' => $this->record->id, 'status' => 'draft']);
+                        ?? ProductPage::create(['ea_id' => $this->record->id, 'status' => 'generated']);
                     $this->redirect(ProductPageResource::getUrl('edit', ['record' => $page]));
                 }),
             Action::make('set_review')

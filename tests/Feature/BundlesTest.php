@@ -39,7 +39,7 @@ class BundlesTest extends TestCase
         $this->actingAs($u);
     }
 
-    private function ea(string $status = 'published'): Ea
+    private function ea(string $status = 'sent'): Ea
     {
         $ea = Ea::factory()->create();
         ProductPage::create(['ea_id' => $ea->id, 'status' => $status]);
@@ -91,7 +91,7 @@ class BundlesTest extends TestCase
     public function test_p2_ac12_unpublished_ea_cannot_be_attached(): void
     {
         $this->login();
-        $bad = $this->ea('draft');
+        $bad = $this->ea('generated');
         $b = Bundle::factory()->create();
         Livewire::test(EditBundle::class, ['record' => $b->id])
             ->fillForm(['items' => [['ea_id' => $bad->id]]])

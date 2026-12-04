@@ -16,8 +16,8 @@ class ProductPageInfolist
                 TextEntry::make('meta_description')->columnSpanFull(), TextEntry::make('intro')->columnSpanFull(),
                 TextEntry::make('status')->badge()->color(fn ($state) => match ($state) {
                     'generated' => 'info',
-                    'in_review' => 'warning',
-                    'published' => 'success',
+                    'sent' => 'success',
+                    'generating' => 'warning',
                     default => 'gray',
                 }), TextEntry::make('updated_at')->dateTime(),
             ]);

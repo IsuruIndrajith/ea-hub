@@ -37,7 +37,7 @@ class BundlesFollowUpTest extends TestCase
         $this->actingAs($u);
     }
 
-    private function ea(string $status = 'published', array $attrs = []): Ea
+    private function ea(string $status = 'sent', array $attrs = []): Ea
     {
         $ea = Ea::factory()->create($attrs);
         ProductPage::create(['ea_id' => $ea->id, 'status' => $status]);
@@ -57,9 +57,9 @@ class BundlesFollowUpTest extends TestCase
 
     public function test_ac2_picker_label_published_only(): void
     {
-        $this->ea('published', ['name' => 'Alpha', 'platform' => 'MT5']);
-        $this->ea('draft', ['name' => 'Alpine']);
-        $this->ea('published', ['name' => 'Alpaca', 'platform' => null]);
+        $this->ea('sent', ['name' => 'Alpha', 'platform' => 'MT5']);
+        $this->ea('generated', ['name' => 'Alpine']);
+        $this->ea('sent', ['name' => 'Alpaca', 'platform' => null]);
         $labels = BundleSupport::publishedEas()->where('name', 'like', '%Alp%')->get()->map(fn ($e) => BundleSupport::eaLabel($e))->all();
         $this->assertEqualsCanonicalizing(['Alpha (MT5)', 'Alpaca'], $labels);
     }

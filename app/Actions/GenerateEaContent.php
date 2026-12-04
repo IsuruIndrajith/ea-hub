@@ -27,14 +27,31 @@ class GenerateEaContent
             throw new RuntimeException("No active prompt template found for type: {$type}.");
         }
 
-        $prompt = $this->substitute($template->body, $ea);
-        $rawJson = $this->client->chat($prompt);
+        // Product pages show `generating` during the AI call and return to their previous status on failure.
+        $page = $type === GeneratedContent::TYPE_PRODUCT_PAGE ? ProductPage::where('ea_id', $ea->id)->first() : null;
+        $previous = $page?->status;
+        $page?->update(['status' => 'generating']);
+
+        try {
+            $prompt = $this->substitute($template->body, $ea);
+            $rawJson = $this->client->chat($prompt);
+        } catch (\Throwable $e) {
+            $page?->update(['status' => $previous]);
+
+            throw $e;
+        }
 
         // Strip markdown fences if the model wraps the response despite instructions.
         $rawJson = preg_replace('/^```(?:json)?\s*/i', '', trim($rawJson));
         $rawJson = preg_replace('/\s*```$/', '', $rawJson);
 
-        $decoded = json_decode($rawJson, true, 512, JSON_THROW_ON_ERROR);
+        try {
+            $decoded = json_decode($rawJson, true, 512, JSON_THROW_ON_ERROR);
+        } catch (\JsonException $e) {
+            $page?->update(['status' => $previous]);
+
+            throw $e;
+        }
 
         $gen = GeneratedContent::updateOrCreate(
             ['ea_id' => $ea->id, 'type' => $type],

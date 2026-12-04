@@ -43,8 +43,9 @@ class ProductPage extends Model
     protected static function booted(): void
     {
         static::updating(function (self $model) {
-            if ($model->getOriginal('status') === 'published' && ! $model->isDirty('status')) {
-                $model->status = 'in_review';
+            // Editing a sent draft makes it a draft again; it must be re-sent to Top10EA.
+            if ($model->getOriginal('status') === 'sent' && ! $model->isDirty('status')) {
+                $model->status = 'generated';
             }
         });
     }
