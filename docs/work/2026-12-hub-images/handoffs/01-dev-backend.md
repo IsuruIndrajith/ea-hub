@@ -38,3 +38,10 @@ Results: ea-store `php artisan test` 148 passed before adding nothing else (713 
 - Committed QA's `QaHubImagesFilamentTest.php` (4 Livewire EditProduct tests for AC2/AC4) unchanged.
 - Results: ea-store `php artisan test` 155 passed (760 assertions); `pint --test` passed. Commit on ea-store branch (see git log).
 - Note: `EA_HUB_URL` must include the right scheme/port; http hub on a different scheme is now refused.
+
+## Fix cycle 2
+- B1: `tests/report.md` removed from git (hub commit bc31dbd). Nothing in phpunit.xml/composer regenerates it, so no .gitignore entry.
+- M1: `web` conversion is now `fit(Fit::Max, 1600, 1600)->keepOriginalImageFormat()`; new test: 800px PNG stays 800px PNG (the 2400px case still gives 1600).
+- m1: store downloads moved out of the DB transaction (`ProductSyncController::localizeImages`), `connectTimeout(5)` added; hub `syncProduct` and `syncSetReview` use `timeout(120)`.
+- m2: locked `extended.*`/`short_description`/`thumbnail_url` are skipped before download; test `test_locked_fields_are_not_downloaded` (Http::assertNothingSent).
+- Results: ea-store 156 passed (763 assertions), ea-hub 88 passed + 1 skipped (385 assertions); pint --test passed in both.
