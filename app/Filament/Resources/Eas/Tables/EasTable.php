@@ -80,7 +80,7 @@ class EasTable
                             $records, $cats, array_map('intval', $data['tax_pairs'] ?? []), ($data['mode'] ?? 'add') === 'replace', $store);
 
                         $body = $store
-                            ? "{$c['updated']} updated / {$c['not_in_store']} not in store / {$c['kept']} kept by editor / {$c['failed']} failed"
+                            ? "{$c['updated']} updated / {$c['not_in_store']} not in store / {$c['kept']} kept by editor / {$c['skipped_live']} skipped (live) / {$c['failed']} failed"
                             : "{$c['updated']} updated in ea-hub only (store not touched)";
                         $n = Notification::make()->title('Categories and pairs assigned')->body($body);
                         ($c['failed'] ? $n->warning() : $n->success())->send();

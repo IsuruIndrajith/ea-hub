@@ -71,7 +71,6 @@ class PublishSetReviewToStore
             'meta_title' => $setReview->recommended_meta_title ?? $setReview->meta_title_1,
             'meta_description' => $setReview->meta_description,
             'focus_keyword' => $setReview->focus_keyword,
-            'is_published' => $isPublished,
             'content' => $content,
         ];
 

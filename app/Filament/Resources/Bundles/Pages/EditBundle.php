@@ -13,8 +13,7 @@ class EditBundle extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            BundleSupport::statusAction('publish', 'Publish', 'published', 'success'),
-            BundleSupport::statusAction('unpublish', 'Unpublish', 'draft', 'gray'),
+            BundleSupport::sendAction(),
             BundleSupport::deleteAction(),
         ];
     }
