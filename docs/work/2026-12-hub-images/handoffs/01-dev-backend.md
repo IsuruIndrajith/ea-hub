@@ -30,3 +30,11 @@ Results: ea-store `php artisan test` 148 passed before adding nothing else (713 
 
 ## NEEDS
 - Ops: set `EA_HUB_URL=https://ea-hub.top10ea.com` in the store production env (GATE).
+
+## Fix cycle 1
+- M1: backfill `--apply` now writes a hub row's file only after the duplicate check passes; test `test_backfill_apply_leaves_no_orphan_file_for_dropped_duplicate` asserts only the original local file remains.
+- M2: sync validates `slug` with `alpha_dash:ascii` (422, no HTTP, nothing written); test `test_hostile_slug_is_rejected_with_422`.
+- M3: `HubImageLocalizer::isHubUrl` compares scheme + host + port (default 80/443) against `EA_HUB_URL`; test `test_allow_list_requires_same_scheme_host_and_port`.
+- Committed QA's `QaHubImagesFilamentTest.php` (4 Livewire EditProduct tests for AC2/AC4) unchanged.
+- Results: ea-store `php artisan test` 155 passed (760 assertions); `pint --test` passed. Commit on ea-store branch (see git log).
+- Note: `EA_HUB_URL` must include the right scheme/port; http hub on a different scheme is now refused.
