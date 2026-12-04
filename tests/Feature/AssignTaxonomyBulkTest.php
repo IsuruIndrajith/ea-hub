@@ -47,6 +47,14 @@ class AssignTaxonomyBulkTest extends TestCase
     }
 
     // P1-AC13
+    public function test_frozen_store_answer_counts_as_skipped_live_not_updated(): void
+    {
+        $a = Ea::factory()->create(['name' => 'Alpha']);
+        Http::fake(["*/products/{$a->slug}/taxonomy" => Http::response(['data' => ['slug' => $a->slug], 'skipped_locked' => [], 'created_inactive' => [], 'frozen' => true])]);
+
+        $this->runBulk([$a], [])->assertNotified($this->note('0 updated / 0 not in store / 0 kept by editor / 1 skipped (live) / 0 failed'));
+    }
+
     public function test_ac13_three_eas_mixed_store_outcomes_as_editor(): void
     {
         $a = Ea::factory()->create(['name' => 'Alpha']);
@@ -58,7 +66,7 @@ class AssignTaxonomyBulkTest extends TestCase
             "*/products/{$c->slug}/taxonomy" => Http::response(['message' => 'Product not found.'], 404),
         ]);
 
-        $this->runBulk([$a, $b, $c], [])->assertNotified($this->note('1 updated / 1 not in store / 1 kept by editor / 0 failed'));
+        $this->runBulk([$a, $b, $c], [])->assertNotified($this->note('1 updated / 1 not in store / 1 kept by editor / 0 skipped (live) / 0 failed'));
 
         foreach ([$a, $b, $c] as $ea) {
             $this->assertSame(['source-code'], $ea->eaCategories()->pluck('slug')->all());
@@ -116,7 +124,7 @@ class AssignTaxonomyBulkTest extends TestCase
         ]);
 
         $this->runBulk([$a, $b], [])
-            ->assertNotified($this->note('1 updated / 0 not in store / 0 kept by editor / 1 failed', true));
+            ->assertNotified($this->note('1 updated / 0 not in store / 0 kept by editor / 0 skipped (live) / 1 failed', true));
 
         Http::assertSentCount(2);
         $this->assertSame(['source-code'], $a->eaCategories()->pluck('slug')->all());

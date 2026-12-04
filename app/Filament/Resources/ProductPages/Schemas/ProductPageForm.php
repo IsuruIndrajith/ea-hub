@@ -40,7 +40,7 @@ class ProductPageForm
                     Textarea::make('reviewed_by_closer'), Textarea::make('related_categories_paragraph'),
                 ]),
                 Section::make('CSV output')->columns(2)->schema([
-                    TextInput::make('csv_name'), TextInput::make('csv_published'), Textarea::make('csv_short_description'),
+                    TextInput::make('csv_name'), TextInput::make('csv_published')->label('CSV status'), Textarea::make('csv_short_description'),
                     Textarea::make('csv_description'), Textarea::make('csv_meta_tg_message'), Textarea::make('csv_meta_faq'),
                 ]),
             ]);

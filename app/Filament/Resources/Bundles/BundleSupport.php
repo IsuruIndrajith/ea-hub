@@ -160,7 +160,7 @@ class BundleSupport
                 ->tooltip('Add at least one EA before publishing.'),
             TextColumn::make('all_unpublished')->label('')->badge()->color('warning')
                 ->state(fn ($record) => $record->eas()->exists() && ! $record->eas()->whereHas('productPage', fn ($q) => $q->where('status', 'sent'))->exists() ? 'No EAs sent' : null)
-                ->tooltip('None of the included EAs has been sent to Top10EA, so visitors will see no EAs. Publishing is still allowed.'),
+                ->tooltip('None of the included EAs has been sent to Top10EA, so visitors will see no EAs. Sending is still allowed.'),
         ])->recordActions([EditAction::make()]);
     }
 
@@ -191,19 +191,18 @@ class BundleSupport
         }
     }
 
-    public static function statusAction(string $name, string $label, string $status, string $color): Action
+    /** Visibility is decided in the Top10EA admin; the hub only sends the content. */
+    public static function sendAction(): Action
     {
-        return Action::make($name)->label($label)->color($color)->requiresConfirmation()
-            ->visible(fn ($livewire) => self::isAdmin() && $livewire->getRecord()->status !== $status)
-            ->action(function ($livewire) use ($status) {
+        return Action::make('send_to_top10ea')->label('Send to Top10EA')->color('success')->requiresConfirmation()
+            ->modalDescription('Sends this record to Top10EA. An admin publishes or unpublishes it there.')
+            ->action(function ($livewire) {
                 $record = $livewire->getRecord();
-                if ($status === 'published' && ($error = self::publishError($record->checkout_product_id, $record->eas()->count()))) {
+                if ($error = self::publishError($record->checkout_product_id, $record->eas()->count())) {
                     self::notifyBlocked($error);
 
                     return;
                 }
-                $record->update(['status' => $status]);
-                $livewire->refreshFormData(['status']);
                 app(SyncBundleToStore::class)->run($record);
             });
     }

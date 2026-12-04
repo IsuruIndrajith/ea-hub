@@ -86,3 +86,24 @@ ea-hub    ./vendor/bin/pint --test   -> {"tool":"pint","result":"passed"}
 - Reviewer B1 (panel access) is in the hotfix repo.
 - Note: ea-store Pint normalised line endings on touched files (CRLF -> LF), visible in the diff.
 - Deploy note: the store must be deployed before or with the hub, since the hub now sends `external_id` to the taxonomy endpoint (an old store ignores it, so order is not breaking).
+
+## Fix cycle 2
+
+| Item | Fix |
+|---|---|
+| R1 (blocker) | ea-store `BundleResource` (bundles and memberships share `EditBundle`) now has admin-only `Publish` and `Unpublish` header actions: visible only when `is_admin`, and the write goes through `Bundle::setPublished($bool, $user)`, which throws `AuthorizationException` for non-admins (server-side). Bundles have no `published_at` column, so only `is_published` is written. Publish saves the form first and refuses without a product ID or EAs ("Cannot publish. ..." plus "Your changes were saved."). `BundleApiTest`/`BundleFollowUpTest` helpers now call `setPublished` with an admin instead of writing the DB. Tests: `test_r1_*` in DraftWorkflowTest (non-admin refused and action hidden, admin publishes, `/api/memberships/mem` 404 -> 200 -> 404, refusal message). Hub: `EditBundle` and `EditMembership` show one `Send to Top10EA` action (no status change; hub status field unchanged). |
+| QA M1 | `SetReviewSyncController`: a set review that is published in the store returns `frozen:true`, changes nothing (slug, content), logs `set review sync: re-import skipped, set review is published`. Unpublished ones update as before. Test: live URL 200 after a send, new slug 404. |
+| R2 | A refused Publish (product, after save-first) notifies with body "Your changes were saved." |
+| QA M2 | Hub `AssignTaxonomy` counts `frozen:true` as `skipped_live`; notification reads "... / N skipped (live) / ...". Test added. |
+| R3 | Hub no longer sends `is_published` in bundle and set-review payloads. |
+| QA M3 | `csv_published` field on the product page form is now labelled "CSV status" (hub UI label only; data column unchanged). |
+
+Hub tests updated for the new bundle action (`send_to_top10ea`), the payload and the notification text.
+
+```
+ea-store  php artisan test           -> Tests: 199 passed (1028 assertions)
+ea-store  ./vendor/bin/pint --test   -> {"tool":"pint","result":"passed"}
+ea-hub    php artisan test           -> Tests: 1 skipped, 101 passed (461 assertions)
+ea-hub    ./vendor/bin/pint --test   -> {"tool":"pint","result":"passed"}
+```
+Notes: set reviews sent from the hub for the first time land unpublished and are published in the store toggle (unchanged). Deploy the store before the hub (hub no longer sends `is_published`; the old store would treat a missing value on bundles as a validation error).
