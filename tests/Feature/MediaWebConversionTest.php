@@ -42,4 +42,20 @@ class MediaWebConversionTest extends TestCase
         $this->assertSame(800, $info[0]);
         $this->assertSame(IMAGETYPE_PNG, $info[2]);
     }
+
+    public function test_only_width_is_capped_tall_images_keep_their_height(): void
+    {
+        ini_set('memory_limit', '1G'); // GD needs ~60MB per 2400x6000 bitmap
+        Storage::fake('public');
+        $ea = Ea::factory()->create();
+        $web = function (int $w, int $h) use ($ea) {
+            $m = $ea->addMedia(UploadedFile::fake()->image("t{$w}.png", $w, $h))->toMediaCollection('live_signal_images');
+            $info = getimagesize(Storage::disk('public')->path($m->getPathRelativeToRoot('web')));
+
+            return [$info[0], $info[1], $info[2]];
+        };
+
+        $this->assertSame([1200, 3000, IMAGETYPE_PNG], $web(1200, 3000));
+        $this->assertSame([1600, 4000, IMAGETYPE_PNG], $web(2400, 6000));
+    }
 }

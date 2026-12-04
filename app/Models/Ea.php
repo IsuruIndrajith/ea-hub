@@ -106,7 +106,7 @@ class Ea extends Model implements HasMedia
     public function registerMediaConversions(?Media $media = null): void
     {
         // Resized copy sent to the store; non-queued so it exists as soon as the upload finishes.
-        $this->addMediaConversion('web')->fit(Fit::Max, 1600, 1600)->keepOriginalImageFormat()->nonQueued();
+        $this->addMediaConversion('web')->fit(Fit::Max, 1600, null)->keepOriginalImageFormat()->nonQueued();
     }
 
     /** URL sent to the store: the resized conversion when generated, else the original. */

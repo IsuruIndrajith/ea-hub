@@ -45,3 +45,7 @@ Results: ea-store `php artisan test` 148 passed before adding nothing else (713 
 - m1: store downloads moved out of the DB transaction (`ProductSyncController::localizeImages`), `connectTimeout(5)` added; hub `syncProduct` and `syncSetReview` use `timeout(120)`.
 - m2: locked `extended.*`/`short_description`/`thumbnail_url` are skipped before download; test `test_locked_fields_are_not_downloaded` (Http::assertNothingSent).
 - Results: ea-store 156 passed (763 assertions), ea-hub 88 passed + 1 skipped (385 assertions); pint --test passed in both.
+
+## Fix cycle 3
+- N1: `web` conversion is now `fit(Fit::Max, 1600, null)` (width cap only, no upsize, aspect and format kept). Test `test_only_width_is_capped_tall_images_keep_their_height`: 1200x3000 PNG stays 1200x3000 PNG; 2400x6000 becomes 1600x4000 PNG (test raises memory_limit to 1G for the GD bitmaps).
+- Results: ea-hub 89 passed, 1 skipped (387 assertions); pint --test passed.
