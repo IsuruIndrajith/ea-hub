@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\SlugVersion;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
 use Spatie\Image\Enums\Fit;
@@ -123,19 +125,46 @@ class Ea extends Model implements HasMedia
         $this->addMediaCollection('set_file_images')->useDisk('public');
     }
 
+    /** Version-free slug for a name, e.g. "One Shoot AI MT5 v6.16" becomes one-shoot-ai-mt5. */
+    public static function baseSlug(string $name): string
+    {
+        return SlugVersion::strip(Str::slug($name)) ?: 'ea';
+    }
+
+    /**
+     * Blocks a second Ea on the same URL slug (never a silent -2 suffix). Same version-free slug and platform
+     * means a new version of the same EA: update the existing record (same product and URL) instead of adding one.
+     */
+    public static function slugConflict(string $name, ?string $platform, ?int $ignoreId = null): ?string
+    {
+        $base = static::baseSlug($name);
+        $other = static::withTrashed()->where('slug', $base)->when($ignoreId, fn ($q) => $q->whereKeyNot($ignoreId))->first();
+        if (! $other) {
+            return null;
+        }
+        $suffix = 2;
+        while (static::withTrashed()->where('slug', $base.'-'.$suffix)->exists()) {
+            $suffix++;
+        }
+        $suggestion = "To make it a separate EA, change the name so the URL differs (for example add a word, giving {$base}-{$suffix}).";
+        if (strcasecmp((string) $other->platform, (string) $platform) === 0) {
+            return "This looks like a new version of the existing EA \"{$other->name}\" (#{$other->id}, version {$other->version}), which already uses the URL slug \"{$base}\". Open that EA and update its version and content instead, so it stays the same product and URL. {$suggestion}";
+        }
+
+        return "Another EA (\"{$other->name}\", #{$other->id}) already uses the URL slug \"{$base}\". {$suggestion}";
+    }
+
     protected static function booted(): void
     {
         static::saving(function (Ea $ea): void {
-            $base = Str::slug(trim($ea->name.' '.$ea->version));
-            $base = $base !== '' ? $base : 'ea';
-            $slug = $base;
-            $suffix = 2;
-
-            while (static::withTrashed()->where('slug', $slug)->when($ea->exists, fn ($query) => $query->whereKeyNot($ea->getKey()))->exists()) {
-                $slug = $base.'-'.$suffix++;
+            // The slug is version-free and only follows the name (the version has its own field).
+            // Existing records keep their slug unless the name changes, so unrelated edits never fail.
+            if (! $ea->exists || $ea->isDirty('name') || blank($ea->slug)) {
+                if ($message = static::slugConflict((string) $ea->name, $ea->platform, $ea->exists ? $ea->getKey() : null)) {
+                    throw ValidationException::withMessages(['name' => $message]);
+                }
+                $ea->slug = static::baseSlug((string) $ea->name);
             }
-
-            $ea->slug = $slug;
 
             if (! $ea->exists && auth()->check()) {
                 $ea->created_by = auth()->id();
