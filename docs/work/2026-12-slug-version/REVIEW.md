@@ -112,3 +112,73 @@ ReDoS: 150k-char input stripped in 0.002s (fixed-width lookarounds, no nested qu
 - No `--apply` against a MariaDB copy.
 - The frontend sitemap and canonical code were taken from the handoff and the API shape, not re-read.
 - Hub UI not exercised in a browser.
+
+---
+
+# Re-review - fix cycle 1 (hub 8ec475e, store 2b0bfeb) - 2026-12-04
+
+## Verdict: REQUEST CHANGES
+
+All the findings from the first review are fixed. Re-checking them found one new Blocker, in the rollout path for legacy rows. It must be fixed before `--apply` runs on real data.
+
+## Commands run (worktrees)
+```
+ea-store-slug  php artisan test           Tests: 229 passed (1100 assertions)
+ea-store-slug  ./vendor/bin/pint --test   {"result":"passed"}
+ea-hub-slug    php artisan test           Tests: 1 skipped, 126 passed (502 assertions)
+ea-hub-slug    ./vendor/bin/pint --test   {"result":"passed"}
+diff config/slugs.php + SlugVersion.php hub vs store: IDENTICAL; both suites assert sha1 9bbeb713...3b01
+```
+
+## Previous findings
+| # | Status | Evidence |
+|---|---|---|
+| M1 | Fixed when the product has an `external_id`. Still fails for products without one (see B1). | `probe2`: "5) with external_id: ok, set reviews=1, product_slug=silver". "5b) no external_id (legacy unowned product): UniqueConstraintViolationException" |
+| M2 | Fixed | `hub.php`: creating "Gold Titan v11" on MT5 next to the legacy `gold-titan-v10` now throws a ValidationException that names EA #1 |
+| M3 | Fixed | `probe`: "2) new product slug gold-v1 exists, redirect still: no" (`Product.php` created/updated hooks) |
+| M4 | Fixed | "V2 Trend" gives `v2-trend` and "Pro V8 Engine" gives `pro-v8-engine`. "V 6.16", "v6_16" and "Version6" all give `gold-ea`. "Gold Scalper 2000", "AI 3 Pairs", "Forex 4 Hour", "1-Minute Scalper" and "MT5" are kept. A 150k-char input takes 0.001s, so no ReDoS. Accepted limits: "Volume Viper V3" gives `volume-viper` (a version at the end is treated as a version), and "Gold EA 2.0" gives `gold-ea-20` (bare numbers are left alone, as the handoff says) |
+| m1 | Fixed | Both suites assert the same sha1 (hub `tests/Feature/EaManagementTest.php:103`, store `tests/Feature/SlugVersionTest.php:74`) |
+| m2 | Fixed | `StripSlugVersions.php:38` uses `DB::transaction`, so the redirect is written in the same transaction |
+| m6 | Fixed | `Ea.php` returns a "deleted EA ... Restore that EA" message |
+
+## QA legacy item: redirect when `published_at` is set or the status is or was published (`Product.php:80`)
+Probe results (`probe2`):
+```
+/product/n-draft     -> none          (draft, never public)
+/product/n-in_review -> none          (in_review only)
+/product/r2          -> none          (in_review -> draft + rename in one save)
+/product/u           -> /product/u-x  (published -> draft + rename in one save)
+/product/lg          -> /product/lg-x (published, published_at NULL legacy row)
+```
+All five cases are correct. One limit remains: a legacy row that was unpublished before this change has status `draft` and `published_at` NULL, so renaming it creates no redirect. Accept it, or backfill `published_at`.
+
+## Blocker
+
+**B1. A hub re-sync after `--apply` creates a duplicate product and deletes the 301 when the product has no `external_id`.**
+- Where:
+  - ea-store-slug `app/Http/Controllers/Api/ProductSyncController.php` `match()` (external_id lookup first, then slug)
+  - `app/Http/Controllers/Api/SetReviewSyncController.php:36-42`
+  - `app/Models/Product.php` `created` hook
+- Why it applies now: the dev store DB has no `external_id` column yet (`php artisan tinker`: "Unknown column 'external_id'"). After the migration, every existing product therefore has a NULL `external_id`. Old hub EAs keep their versioned slug (`Ea.php`, where the slug is recomputed only when the name changes).
+- What happens:
+  1. The command renames `legacy-mt5-v13` to `legacy-mt5` and creates the 301.
+  2. The next hub product sync sends `external_id=ea-hub:ea:5, slug=legacy-mt5-v13`. Neither lookup matches, so the sync creates a new draft product with the old slug.
+  3. The `created` hook (M3 fix) then deletes the 301.
+  4. The set review sync for that EA throws a UniqueConstraintViolationException (5b above).
+- Proven (`probe3`):
+  ```
+  after apply: ...,legacy-mt5 | redirect: {"/product/legacy-mt5-v13":"/product/legacy-mt5"}
+  after hub re-sync: products=4 [... {"slug":"legacy-mt5","status":"published","external_id":null}, {"slug":"legacy-mt5-v13","status":"draft","external_id":"ea-hub:ea:5"}] redirects=0
+  ```
+- Fix (smallest): in both sync controllers, when neither external_id nor slug matches, follow an active redirect from `/product/{slug}` and match that product. In the product sync, do this only if the product is unowned, then let the existing `frozen()` or update path adopt the `external_id`. Add a test: apply, then re-sync with the old slug, and assert one product, the 301 still in place, and a set review sync that returns 200.
+- An alternative is a documented runbook: re-sync every EA from the hub before `--apply`, so that each product gets its `external_id`. Nothing in the code enforces this today, so the redirect fallback is the safer fix.
+
+## Nit
+- **n3.** For a legacy match the M2 message says the existing EA "already uses the URL slug gold-titan", but its stored slug is `gold-titan-v10`. This is only a wording issue.
+
+Still open from the first review, accepted as follow-ups: m3, m4, m5, n1, n2.
+
+## Not reviewed
+- No E2E check of the 301, the 200 or the sitemap.
+- Not re-run on MariaDB (the dev handoff reports a run on a throwaway copy).
+- The hub-side REVIEW.md and QA report were committed in 8ec475e. This re-review section is not committed.
