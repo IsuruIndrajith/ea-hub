@@ -36,6 +36,7 @@ class EaStoreClient
     public function syncProduct(array $payload): array
     {
         $response = Http::withToken($this->token)
+            ->timeout(120) // the store downloads the images during sync
             ->acceptJson()
             ->post("{$this->baseUrl}/api/internal/products/sync", $payload);
 
@@ -95,6 +96,7 @@ class EaStoreClient
     public function syncSetReview(array $payload): array
     {
         $response = Http::withToken($this->token)
+            ->timeout(120) // the store downloads the images during sync
             ->acceptJson()
             ->post("{$this->baseUrl}/api/internal/set-reviews/sync", $payload);
 

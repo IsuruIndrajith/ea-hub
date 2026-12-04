@@ -30,4 +30,16 @@ class MediaWebConversionTest extends TestCase
         $this->assertFalse($txt->hasGeneratedConversion('web'));
         $this->assertSame($txt->getUrl(), Ea::storeUrl($txt));
     }
+
+    public function test_small_image_is_not_upsized_and_keeps_its_format(): void
+    {
+        Storage::fake('public');
+        $m = Ea::factory()->create()->addMedia(UploadedFile::fake()->image('small.png', 800, 400))->toMediaCollection('live_signal_images');
+
+        $path = Storage::disk('public')->path($m->getPathRelativeToRoot('web'));
+        $this->assertStringEndsWith('.png', $path);
+        $info = getimagesize($path);
+        $this->assertSame(800, $info[0]);
+        $this->assertSame(IMAGETYPE_PNG, $info[2]);
+    }
 }
