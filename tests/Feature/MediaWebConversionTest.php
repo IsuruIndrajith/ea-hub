@@ -25,7 +25,9 @@ class MediaWebConversionTest extends TestCase
         [$w] = getimagesize(Storage::disk('public')->path($big->getPathRelativeToRoot('web')));
         $this->assertSame(1600, $w);
 
-        $big->markAsConversionGenerated('web', false);
-        $this->assertSame($big->getUrl(), Ea::storeUrl($big));
+        // a file that cannot be converted falls back to the original
+        $txt = $ea->addMedia(UploadedFile::fake()->create('a.pdf', 10, 'application/pdf'))->toMediaCollection('other_result_images');
+        $this->assertFalse($txt->hasGeneratedConversion('web'));
+        $this->assertSame($txt->getUrl(), Ea::storeUrl($txt));
     }
 }
