@@ -36,3 +36,9 @@ the page show it.
 ## Orchestrator notes
 - Public display: not judged a bad idea (no secret); only reveals catalogue size via sequential numbers. Noted to user.
 - Context: store has only admins (draft-workflow GATE 1), so "admin override" = an explicit unlock action with a confirmation, not a role difference.
+
+## GATE 1 decisions (user, 2026-12-04) - spec approved with:
+- JSON-LD: `offers.sku` (page stays SoftwareApplication; no SKU in JSON-LD when there is no offers block).
+- Format final: `T10EA-` + 4-digit zero pad (grows to T10EA-10000+).
+- Add a **model-level lock guard**: Product refuses to change a locked SKU except through the explicit "Change EA ID" override path.
+- Backfill `--apply` on production waits for the user's approval of the dry-run list (GATE 2).
