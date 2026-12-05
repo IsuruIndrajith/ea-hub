@@ -38,6 +38,10 @@ class EaInfolist
         }
         $when = $row->last_sent_at->format('d M H:i');
 
+        if ($row->last_send_ok === null) {
+            return "not changed (in review/published) – {$when}";
+        }
+
         return $row->last_send_ok
             ? "sent ✓ {$when}".($row->last_send_message ? " – {$row->last_send_message}" : '')
             : "failed – {$row->last_send_message} ({$when})";

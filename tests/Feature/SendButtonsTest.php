@@ -13,7 +13,9 @@ use Filament\Notifications\Livewire\Notifications;
 use Filament\Notifications\NotificationMailbox;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Schema;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -113,20 +115,110 @@ class SendButtonsTest extends TestCase
             ->assertSchemaStateSet(['price_cents' => 9900, 'sale_price_cents' => 4900, 'hue' => 120]);
     }
 
-    public function test_frozen_is_reported(): void
+    public function test_frozen_is_reported_as_not_changed_and_keeps_status(): void
     {
         Http::fake(['*' => Http::response(['data' => ['id' => 7], 'frozen' => true])]);
         $ea = $this->ea();
-        $this->page($ea);
+        $page = $this->page($ea);
         $this->open($ea)->callAction('send_product_page', self::PRICES);
-        $this->assertStringContainsString('did not change', $this->notification()['body']);
+        $n = $this->notification();
+        $this->assertSame('Not changed in Top10EA', $n['title']);
+        $this->assertStringContainsString('move it back to draft', $n['body']);
+        $page->refresh();
+        $this->assertSame(['generated', null], [$page->status, $page->last_send_ok]);
+        $this->open($ea)->assertSee('not changed (in review/published)')->assertDontSee('sent ✓');
 
         $review = SetReview::create(['ea_id' => $ea->id]);
         $this->open($ea->fresh())->callAction('send_set_review');
         $n = $this->notification();
-        $this->assertStringContainsString('did not change', $n['body']);
+        $this->assertSame('Not changed in Top10EA', $n['title']);
         $this->assertSame(self::STORE.'/admin/set-reviews/7/edit', $n['actions'][0]['url']);
-        $this->assertTrue($review->fresh()->last_send_ok);
+        $this->assertNull($review->fresh()->last_send_ok);
+    }
+
+    public function test_failed_image_copies_are_a_warning_not_a_success(): void
+    {
+        Http::fake(['*' => Http::response(['data' => ['id' => 3], 'images' => ['localized' => 1, 'failed' => 2, 'failed_urls' => ['a', 'b']]])]);
+        $ea = $this->ea();
+        $page = $this->page($ea);
+
+        $this->open($ea)->callAction('send_product_page', self::PRICES);
+
+        $n = $this->notification();
+        $this->assertSame('warning', $n['status']);
+        $this->assertStringContainsString('Sent, but 2 image(s) could not be copied to Top10EA. The store still links to the hub copy. Resend after fixing image access.', $n['body']);
+        $this->assertStringContainsString('Sent, but 2 image(s)', $page->fresh()->last_send_message);
+    }
+
+    public function test_timeout_adds_resend_and_local_hints(): void
+    {
+        $ea = $this->ea();
+        $this->page($ea);
+        Http::fake(fn () => throw new ConnectionException('cURL error 28: Operation timed out'));
+
+        $this->open($ea)->callAction('send_product_page', self::PRICES);
+
+        $body = $this->notification()['body'];
+        $this->assertStringContainsString('The store may still have saved it; it is safe to resend.', $body);
+        $this->assertStringContainsString('docs/LOCAL_SETUP.md', $body);
+    }
+
+    public function test_status_is_not_set_to_sent_when_the_page_was_edited_during_the_send(): void
+    {
+        $ea = $this->ea();
+        $page = $this->page($ea);
+        Http::fake(function () use ($page) {
+            // another editor saves while the store is working
+            DB::table('product_pages')->where('id', $page->id)->update(['updated_at' => now()->addMinute()]);
+
+            return Http::response(['data' => ['id' => 3]]);
+        });
+
+        $this->open($ea)->callAction('send_product_page', self::PRICES);
+
+        $this->assertSame('generated', $page->fresh()->status);
+        $this->assertTrue($page->fresh()->last_send_ok);
+    }
+
+    public function test_price_above_the_cap_is_rejected(): void
+    {
+        $ea = $this->ea();
+        $this->page($ea);
+        Http::fake();
+        $this->open($ea)->callAction('send_product_page', ['price_cents' => 100000000] + self::PRICES)->assertHasActionErrors(['price_cents']);
+        Http::assertNothingSent();
+    }
+
+    public function test_database_error_after_send_is_reported_not_a_500(): void
+    {
+        $ea = $this->ea();
+        $this->page($ea);
+        Http::fake(['*' => Http::response(['data' => ['id' => 3]])]);
+        Schema::table('product_pages', fn ($t) => $t->dropColumn('last_send_hue')); // makes the bookkeeping write fail
+
+        $this->open($ea)->callAction('send_product_page', self::PRICES);
+
+        $this->assertSame('danger', $this->notification()['status']);
+    }
+
+    public function test_edit_page_saves_the_form_first_and_a_validation_error_stops_the_send(): void
+    {
+        Http::fake(['*' => Http::response(['data' => ['id' => 3]])]);
+        $ea = $this->ea(['checkout_product_id' => null]);
+        $this->page($ea);
+        config(['checkout.enabled' => true]);
+
+        Livewire::test(EditEa::class, ['record' => $ea->getRouteKey()])
+            ->fillForm(['checkout_product_id' => '555'])
+            ->callAction('send_product_page', self::PRICES);
+        $this->assertSame('555', $ea->fresh()->checkout_product_id);
+        Http::assertSentCount(1);
+
+        Livewire::test(EditEa::class, ['record' => $ea->getRouteKey()])
+            ->fillForm(['name' => ''])
+            ->callAction('send_product_page', self::PRICES)
+            ->assertHasErrors();
+        Http::assertSentCount(1);
     }
 
     public function test_set_review_success_sends_set_files(): void

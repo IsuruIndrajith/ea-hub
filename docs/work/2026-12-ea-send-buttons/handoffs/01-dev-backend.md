@@ -28,3 +28,14 @@ Branch: feature/ea-send-buttons (worktree ea-hub-send, from main 2ae3aa9). Store
 - Not checked: real browser run against a live store; the store admin paths `/admin/products/{id}/edit` and `/admin/set-reviews/{id}/edit` assume default Filament slugs of ea-store resources.
 
 NEEDS: none.
+
+## Fix cycle 1
+- Store (ea-store-send, branch feature/ea-send-buttons): `HubImageLocalizer` counts `localized` and `failedUrls`; ProductSyncController adds `images: {localized, failed, failed_urls}` (max 20 urls) to the response and calls `set_time_limit(120)`; SetReviewSyncController calls `set_time_limit(120)` (it does not localize images, so no report there). Frozen responses carry no `images` key (hub treats missing as 0).
+- Hub: failed images -> warning "Sent, but N image(s) could not be copied to Top10EA. The store still links to the hub copy. Resend after fixing image access." and stored in last_send_message.
+- Frozen: title "Not changed in Top10EA", status untouched, `last_send_ok = NULL` (tri-state, means "not changed"); EA page reads "not changed (in review/published) – time".
+- m1: status -> sent only if the row's `updated_at` is unchanged since the send started.
+- m2: price maxValue 99999999; bookkeeping is inside the try (DB errors become a danger notification).
+- m4: EditEa saves the form first (`beforeSend` hook); a validation error stops the send.
+- m5: timeout/connection/max-execution errors append "The store may still have saved it; it is safe to resend."; timeouts also append the LOCAL_SETUP.md hint.
+- docs/LOCAL_SETUP.md added.
+- Not done: m3 (STORE_ADMIN_URL), nits n1-n3.

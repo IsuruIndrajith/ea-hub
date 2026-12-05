@@ -9,6 +9,8 @@ use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Validation\ValidationException;
 
 /** The two synchronous "send to Top10EA" header actions, shared by the EA View and Edit pages. */
 trait SendsToStore
@@ -34,9 +36,9 @@ trait SendsToStore
                 ])
                 ->form([
                     TextInput::make('price_cents')->label('Original price (cents)')
-                        ->helperText('e.g. 84900 = $849.00')->numeric()->required()->minValue(0),
+                        ->helperText('e.g. 84900 = $849.00')->numeric()->required()->minValue(0)->maxValue(99999999),
                     TextInput::make('sale_price_cents')->label('Sale price (cents)')
-                        ->helperText('e.g. 4999 = $49.99')->numeric()->required()->minValue(0),
+                        ->helperText('e.g. 4999 = $49.99')->numeric()->required()->minValue(0)->maxValue(99999999),
                     TextInput::make('hue')->label('Card colour hue (0–360)')
                         ->numeric()->minValue(0)->maxValue(360)->default(60),
                 ])
@@ -77,50 +79,79 @@ trait SendsToStore
         ];
     }
 
+    /** Hook: the Edit page saves the form first (a validation error stops the send). */
+    protected function beforeSend(): void {}
+
     /** @param  array<string, mixed>  $onSuccess  extra columns written only when the store accepted the send */
     private function sendToStore(string $label, ?Model $row, \Closure $send, string $adminPath, array $onSuccess = []): void
     {
+        $this->beforeSend();
         set_time_limit(300); // the store downloads images during the sync
+        $before = $row?->updated_at;
 
         try {
             $result = $send();
+
+            $frozen = ! empty($result['frozen']);
+            $failedImages = (int) ($result['images']['failed'] ?? 0);
+            $notes = [];
+            if ($frozen) {
+                $notes[] = 'It is already in review or published there; move it back to draft to update it.';
+            }
+            if ($failedImages > 0) {
+                $notes[] = "Sent, but {$failedImages} image(s) could not be copied to Top10EA. The store still links to the hub copy. Resend after fixing image access.";
+            }
+            if (! empty($result['ignored_fields'])) {
+                $notes[] = 'Ignored fields: '.implode(', ', (array) $result['ignored_fields']).'.';
+            }
+
+            // Frozen: nothing changed in the store, so the hub status stays as it is (ok = null means "not changed").
+            // Status becomes sent only if nobody edited the row while the send was running.
+            $edited = $row && $row->newQuery()->whereKey($row->getKey())->value('updated_at') != $before;
+            $row?->forceFill([
+                'last_sent_at' => now(),
+                'last_send_ok' => $frozen ? null : true,
+                'last_send_message' => mb_substr(implode(' ', $notes), 0, 500) ?: null,
+            ] + ($frozen || $edited ? [] : $onSuccess))->saveQuietly();
+
+            $notification = Notification::make()
+                ->title($frozen ? 'Not changed in Top10EA' : ($failedImages > 0 ? "{$label} sent with a problem" : "{$label} sent to Top10EA"))
+                ->body($notes ? implode("\n", $notes) : null)
+                ->{$notes ? 'warning' : 'success'}()->persistent();
+            if ($id = (int) ($result['data']['id'] ?? 0)) {
+                $url = rtrim((string) config('services.ea_store.url'), '/')."/admin/{$adminPath}/{$id}/edit";
+                $notification->actions([Action::make('open')->label('Open in Top10EA admin')->url($url)->openUrlInNewTab()]);
+            }
+            $notification->send();
+        } catch (ValidationException $e) {
+            throw $e;
         } catch (\Throwable $e) {
             report($e);
-            // saveQuietly: the "edited a sent page -> generated" model hook must not fire for bookkeeping.
-            $row?->forceFill([
-                'last_sent_at' => now(), 'last_send_ok' => false, 'last_send_message' => mb_substr($e->getMessage(), 0, 500),
-            ])->saveQuietly();
-            Notification::make()->title("{$label} send failed")->body($e->getMessage())->danger()->persistent()->send();
-            $this->refreshRecord();
-
-            return;
+            $message = $this->withHints($e);
+            try {
+                // saveQuietly: the "edited a sent page -> generated" model hook must not fire for bookkeeping.
+                $row?->forceFill([
+                    'last_sent_at' => now(), 'last_send_ok' => false, 'last_send_message' => mb_substr($message, 0, 500),
+                ])->saveQuietly();
+            } catch (\Throwable $inner) {
+                report($inner);
+            }
+            Notification::make()->title("{$label} send failed")->body($message)->danger()->persistent()->send();
         }
-
-        $notes = [];
-        if (! empty($result['frozen'])) {
-            $notes[] = 'The store did not change it because it is already in review or published there.';
-        }
-        if (! empty($result['ignored_fields'])) {
-            $notes[] = 'Ignored fields: '.implode(', ', (array) $result['ignored_fields']).'.';
-        }
-        $row?->forceFill([
-            'last_sent_at' => now(), 'last_send_ok' => true,
-            'last_send_message' => mb_substr(implode(' ', $notes), 0, 500) ?: null,
-        ] + $onSuccess)->saveQuietly();
-
-        $notification = Notification::make()->title("{$label} sent to Top10EA")
-            ->body($notes ? implode("\n", $notes) : null)
-            ->{$notes ? 'warning' : 'success'}()->persistent();
-        if ($id = $result['data']['id'] ?? null) {
-            $url = rtrim((string) config('services.ea_store.url'), '/')."/admin/{$adminPath}/{$id}/edit";
-            $notification->actions([Action::make('open')->label('Open in Top10EA admin')->url($url)->openUrlInNewTab()]);
-        }
-        $notification->send();
-        $this->refreshRecord();
+        $this->record->unsetRelations();
     }
 
-    private function refreshRecord(): void
+    private function withHints(\Throwable $e): string
     {
-        $this->record->unsetRelations();
+        $m = $e->getMessage();
+        $timeout = (bool) preg_match('/timed out|timeout|cURL error 28|Maximum execution time/i', $m);
+        if ($e instanceof ConnectionException || $timeout) {
+            $m .= ' The store may still have saved it; it is safe to resend.';
+        }
+        if ($timeout) {
+            $m .= " Running locally? Serve the hub's /storage on a second server; see docs/LOCAL_SETUP.md";
+        }
+
+        return $m;
     }
 }

@@ -74,6 +74,13 @@ class EditEa extends EditRecord
         ];
     }
 
+    /** Send what is on screen: save the form first; a validation error stops the send. */
+    protected function beforeSend(): void
+    {
+        $this->save(shouldRedirect: false, shouldSendSavedNotification: false);
+        $this->record->unsetRelations();
+    }
+
     protected function afterSave(): void
     {
         $this->syncTaxonomy();
