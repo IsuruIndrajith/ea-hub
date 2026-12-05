@@ -5,8 +5,6 @@ namespace Tests\Feature;
 use App\Actions\GenerateEaContent;
 use App\Actions\PublishSetReviewToStore;
 use App\Actions\PublishToStore;
-use App\Jobs\SyncProductToStore;
-use App\Jobs\SyncSetReviewToStore;
 use App\Models\Ea;
 use App\Models\GeneratedContent;
 use App\Models\ProductPage;
@@ -18,8 +16,6 @@ use App\Services\EaStoreClient;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\ConnectionException;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Queue;
 use Tests\TestCase;
 
 /**
@@ -170,7 +166,7 @@ class GoldenPathTest extends TestCase
         // Note: detailed auto-revert coverage lives in ContentPipelineTest — not duplicated here
     }
 
-    // ─── Stage 5: SyncProductToStore job payload ──────────────────────────────
+    // ─── Stage 5: PublishToStore payload ──────────────────────────────
 
     public function test_stage5_sync_product_to_store_calls_client_with_correct_payload(): void
     {
@@ -203,11 +199,10 @@ class GoldenPathTest extends TestCase
                 return ['data' => ['id' => 1, 'slug' => $payload['slug']]];
             });
 
-        $job = new SyncProductToStore($ea->id, $page->id, [
+        app(PublishToStore::class)->run($ea, [
             'price_cents' => 9900,
             'sale_price_cents' => 4900,
         ]);
-        $job->handle(app(PublishToStore::class));
 
         $this->assertNotNull($capturedPayload, 'EaStoreClient::syncProduct was not called');
         $this->assertSame($ea->slug, $capturedPayload['slug']);
@@ -227,75 +222,6 @@ class GoldenPathTest extends TestCase
         foreach (['is_active', 'status', 'published_at'] as $forbidden) {
             $this->assertArrayNotHasKey($forbidden, $capturedPayload);
         }
-
-        // ProductPage status updated to sent after handle()
-        $this->assertSame('sent', $page->fresh()->status);
-    }
-
-    // ─── Negative: Queue fake — job is dispatched, then completes ────────────
-
-    public function test_negative_sync_job_is_queued_and_completes_on_handle(): void
-    {
-        Queue::fake();
-
-        $ea = Ea::create([
-            'name' => 'QA Test EA 001',
-            'version' => 'v1.0',
-            'platform' => 'MT5',
-            'checkout_product_id' => '1261',
-        ]);
-        $page = ProductPage::create(['ea_id' => $ea->id, 'status' => 'in_review']);
-
-        SyncProductToStore::dispatch($ea->id, $page->id, [
-            'price_cents' => 100, 'sale_price_cents' => 100,
-        ]);
-
-        Queue::assertPushed(SyncProductToStore::class);
-
-        // Now actually run handle() with a mock client
-        $this->mock(EaStoreClient::class)
-            ->shouldReceive('syncProduct')
-            ->once()
-            ->andReturn([]);
-
-        $job = new SyncProductToStore($ea->id, $page->id, [
-            'price_cents' => 100, 'sale_price_cents' => 100,
-        ]);
-        $job->handle(app(PublishToStore::class));
-
-        $this->assertSame('sent', $page->fresh()->status);
-    }
-
-    // ─── Negative: Job failure resets status ─────────────────────────────────
-
-    public function test_negative_job_failure_resets_product_page_to_generated(): void
-    {
-        Log::spy();
-
-        $ea = Ea::factory()->create();
-        $page = ProductPage::create(['ea_id' => $ea->id, 'status' => 'in_review']);
-
-        $this->mock(EaStoreClient::class)
-            ->shouldReceive('syncProduct')
-            ->andThrow(new \RuntimeException('store down'));
-
-        $job = new SyncProductToStore($ea->id, $page->id, [
-            'price_cents' => 100, 'sale_price_cents' => 100,
-        ]);
-
-        try {
-            $job->handle(app(PublishToStore::class));
-        } catch (\RuntimeException) {
-            // expected
-        }
-
-        // Simulate the job framework calling failed()
-        $job->failed(new \RuntimeException('store down'));
-
-        $this->assertSame('generated', $page->fresh()->status);
-        Log::shouldHaveReceived('error')->once()->with('SyncProductToStore failed after retries', \Mockery::on(
-            fn ($ctx) => isset($ctx['ea_id']) && $ctx['ea_id'] === $ea->id
-        ));
     }
 
     // ─── Negative: Concurrent updateOrCreate → one ProductPage row ───────────
@@ -499,68 +425,6 @@ class GoldenPathTest extends TestCase
         app(GenerateEaContent::class)->run($ea, GeneratedContent::TYPE_PRODUCT_PAGE);
     }
 
-    // ─── Stage 5.3: SyncSetReviewToStore handle with isPublished=true ────────
-
-    public function test_sync_set_review_handle_sets_published_when_is_published_true(): void
-    {
-        $ea = Ea::factory()->create();
-        $review = SetReview::create(['ea_id' => $ea->id, 'status' => 'in_review']);
-
-        $this->mock(EaStoreClient::class)
-            ->shouldReceive('syncSetReview')
-            ->once()
-            ->andReturn([]);
-
-        $job = new SyncSetReviewToStore($ea->id, $review->id, true);
-        $job->handle(app(PublishSetReviewToStore::class));
-
-        $this->assertSame('published', $review->fresh()->status);
-    }
-
-    // ─── Stage 5.4: SyncSetReviewToStore handle with isPublished=false ───────
-
-    public function test_sync_set_review_handle_sets_draft_when_is_published_false(): void
-    {
-        $ea = Ea::factory()->create();
-        $review = SetReview::create(['ea_id' => $ea->id, 'status' => 'published']);
-
-        $this->mock(EaStoreClient::class)
-            ->shouldReceive('syncSetReview')
-            ->once()
-            ->andReturn([]);
-
-        $job = new SyncSetReviewToStore($ea->id, $review->id, false);
-        $job->handle(app(PublishSetReviewToStore::class));
-
-        $this->assertSame('draft', $review->fresh()->status);
-    }
-
-    // ─── Stage 5.5: SyncSetReviewToStore failed() resets to in_review ────────
-
-    public function test_sync_set_review_failed_resets_status_to_in_review(): void
-    {
-        Log::spy();
-
-        $ea = Ea::factory()->create();
-        $review = SetReview::create(['ea_id' => $ea->id, 'status' => 'in_review']);
-
-        $this->mock(EaStoreClient::class)
-            ->shouldReceive('syncSetReview')
-            ->andThrow(new \RuntimeException('store down'));
-
-        $job = new SyncSetReviewToStore($ea->id, $review->id, true);
-
-        try {
-            $job->handle(app(PublishSetReviewToStore::class));
-        } catch (\RuntimeException) {
-            // expected
-        }
-
-        $job->failed(new \RuntimeException('store down'));
-
-        $this->assertSame('in_review', $review->fresh()->status);
-    }
-
     // ─── Stage 5.7: resolveCategories returns gold-ea for XAUUSD ────────────
 
     public function test_resolve_categories_includes_gold_ea_for_xauusd(): void
@@ -585,10 +449,9 @@ class GoldenPathTest extends TestCase
                 return [];
             });
 
-        $job = new SyncProductToStore($ea->id, $page->id, [
+        app(PublishToStore::class)->run($ea, [
             'price_cents' => 100, 'sale_price_cents' => 100,
         ]);
-        $job->handle(app(PublishToStore::class));
 
         $this->assertContains('gold-ea', $capturedPayload['categories']);
         $this->assertContains('forex-ea', $capturedPayload['categories']);
@@ -615,8 +478,7 @@ class GoldenPathTest extends TestCase
                 return [];
             });
 
-        $job = new SyncSetReviewToStore($ea->id, $review->id, true);
-        $job->handle(app(PublishSetReviewToStore::class));
+        app(PublishSetReviewToStore::class)->run($ea);
 
         $steps = $capturedPayload['content']['load_set_steps'];
         $this->assertIsArray($steps);

@@ -7,11 +7,12 @@ use App\Actions\PublishToStore;
 use App\Filament\Resources\Bundles\BundleSupport;
 use App\Filament\Resources\Eas\Pages\ViewEa;
 use App\Filament\Resources\ProductPages\Pages\ViewProductPage;
-use App\Jobs\SyncProductToStore;
+use App\Filament\Resources\SetReviews\Pages\ViewSetReview;
 use App\Models\Ea;
 use App\Models\GeneratedContent;
 use App\Models\ProductPage;
 use App\Models\PromptTemplate;
+use App\Models\SetReview;
 use App\Models\User;
 use App\Services\DeepSeekClient;
 use App\Services\EaStoreClient;
@@ -19,7 +20,6 @@ use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Queue;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -130,14 +130,18 @@ class DraftWorkflowTest extends TestCase
         $this->actAs($role);
         $page = $this->page('generated');
         $test = Livewire::test(ViewProductPage::class, ['record' => $page->getRouteKey()]);
-        foreach (['publish_to_store', 'submit_for_review', 'reject', 'unpublish'] as $gone) {
+        foreach (['publish_to_store', 'submit_for_review', 'reject', 'unpublish', 'send_to_top10ea'] as $gone) {
             $test->assertActionDoesNotExist($gone);
         }
-        $test->assertActionExists('send_to_top10ea');
+        $review = SetReview::create(['ea_id' => $page->ea_id]);
+        $rt = Livewire::test(ViewSetReview::class, ['record' => $review->getRouteKey()]);
+        foreach (['submit_for_review', 'reject', 'publish_set_review', 'unpublish'] as $gone) {
+            $rt->assertActionDoesNotExist($gone);
+        }
 
         $ea = Livewire::test(ViewEa::class, ['record' => $page->ea->getRouteKey()]);
         $ea->assertActionDoesNotExist('publish_product_page');
-        $ea->assertActionExists('send_set_review')->assertActionDoesNotExist('publish_set_review');
+        $ea->assertActionExists('send_set_review')->assertActionExists('send_product_page')->assertActionDoesNotExist('publish_set_review');
         $ea->assertDontSee('Publish Product Page')->assertDontSee('Publish Set Review');
     }
 
@@ -147,33 +151,6 @@ class DraftWorkflowTest extends TestCase
     }
 
     // ─── AC4 send ────────────────────────────────────────────────────────────
-
-    public function test_ac4_editor_can_send_generated_and_sent_but_not_while_generating(): void
-    {
-        $this->actAs('editor');
-        foreach (['generated' => true, 'sent' => true, 'generating' => false] as $status => $visible) {
-            $page = $this->page($status);
-            $t = Livewire::test(ViewProductPage::class, ['record' => $page->getRouteKey()]);
-            $visible ? $t->assertActionVisible('send_to_top10ea') : $t->assertActionHidden('send_to_top10ea');
-        }
-    }
-
-    public function test_ac4_send_queues_the_job_without_an_is_active_option(): void
-    {
-        Queue::fake();
-        $this->actAs('editor');
-        $page = $this->page('generated');
-
-        Livewire::test(ViewProductPage::class, ['record' => $page->getRouteKey()])
-            ->callAction('send_to_top10ea', ['price_cents' => 9900, 'sale_price_cents' => 4900, 'hue' => 60])
-            ->assertHasNoActionErrors();
-
-        Queue::assertPushed(SyncProductToStore::class, function ($job) {
-            $o = (fn () => $this->overrides)->call($job);
-
-            return $o === ['price_cents' => 9900, 'sale_price_cents' => 4900, 'hue' => 60];
-        });
-    }
 
     public function test_ac4_payload_has_external_id_slug_seo_and_no_publish_keys(): void
     {
@@ -186,7 +163,7 @@ class DraftWorkflowTest extends TestCase
             return [];
         });
 
-        (new SyncProductToStore($ea->id, $page->id, ['price_cents' => 1, 'sale_price_cents' => 1]))->handle(app(PublishToStore::class));
+        app(PublishToStore::class)->run($ea, ['price_cents' => 1, 'sale_price_cents' => 1]);
 
         $this->assertSame('ea-hub:ea:'.$ea->id, $sent['external_id']);
         $this->assertSame($ea->slug, $sent['slug']);
@@ -195,14 +172,6 @@ class DraftWorkflowTest extends TestCase
         foreach (['is_active', 'status', 'published_at'] as $k) {
             $this->assertArrayNotHasKey($k, $sent);
         }
-        $this->assertSame('sent', $page->fresh()->status);
-    }
-
-    public function test_ac4_final_failure_returns_to_generated_even_when_it_was_sent_before(): void
-    {
-        $page = $this->page('sent');
-        (new SyncProductToStore($page->ea_id, $page->id, []))->failed(new \RuntimeException('x'));
-        $this->assertSame('generated', $page->fresh()->status);
     }
 
     // ─── AC5 edit sent -> generated ──────────────────────────────────────────

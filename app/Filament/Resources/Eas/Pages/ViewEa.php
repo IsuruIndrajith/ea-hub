@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\Eas\Pages;
 
 use App\Actions\GenerateEaContent;
-use App\Actions\PublishSetReviewToStore;
 use App\Filament\Resources\Eas\EaResource;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
@@ -14,6 +13,8 @@ use Filament\Support\Icons\Heroicon;
 
 class ViewEa extends ViewRecord
 {
+    use SendsToStore;
+
     protected static string $resource = EaResource::class;
 
     protected function getHeaderActions(): array
@@ -43,37 +44,7 @@ class ViewEa extends ViewRecord
                     }
                 }),
 
-            Action::make('send_set_review')
-                ->label('Send Set Review to Top10EA')
-                ->icon(Heroicon::OutlinedDocumentText)
-                ->color('info')
-                ->requiresConfirmation(true)
-                ->modalHeading('Send Set Review to Top10EA')
-                ->modalDescription('This will sync the set review blog post to the EA Store. You can publish or un-publish it in the EA Store Filament admin afterward.')
-                ->action(function (): void {
-                    try {
-                        $result = app(PublishSetReviewToStore::class)->run($this->record);
-
-                        $storeUrl = rtrim((string) config('services.ea_store.url', ''), '/');
-                        $slug = $result['data']['slug'] ?? null;
-                        $blogUrl = $slug ? "{$storeUrl}/blog/{$slug}" : null;
-
-                        Notification::make()
-                            ->title('Set Review Sent')
-                            ->body($blogUrl
-                                ? "Saved to EA Store. <a href=\"{$blogUrl}\" target=\"_blank\" class=\"underline\">View /blog/{$slug}</a>. Toggle \"Published\" in EA Store admin to make it live."
-                                : 'Set review saved to EA Store as a draft. Toggle "Published" in EA Store admin to make it live.'
-                            )
-                            ->success()
-                            ->send();
-                    } catch (\Throwable $e) {
-                        Notification::make()
-                            ->title('Set Review Send Failed')
-                            ->body($e->getMessage())
-                            ->danger()
-                            ->send();
-                    }
-                }),
+            ...$this->sendActions(),
 
             Action::make('preview_in_store')
                 ->label('Preview in Store')
