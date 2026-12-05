@@ -120,7 +120,7 @@ btx-precision-ai-mt5-v2-4-setfiles-settings 404
 ```
 Result: rows 1-3 published, same slugs, same product_id, pages still 200, sitemap set-review list identical minus row 4.
 Row 4: draft, product_id=31, gone from the API and the sitemap, page 404. Product status counts unchanged (draft 2, published 21).
-Row 4 keeps `published_at` 2026-12-05 06:07:31 (the created_at approximation), so its slug field is locked in the editor.
+SUPERSEDED by Fix cycle 1 below: row 4's published_at is now cleared.
 
 ## Rollback and re-migrate (same copy)
 ```
@@ -137,3 +137,31 @@ Rolling back does not put row 4 back live (is_published stays 0, product_id stay
 ## Also proven by tests (SQLite)
 `SetReviewWorkflowTest::test_ac2_migration_backfills_status_and_keeps_urls_and_links` (rollback + migrate with seeded rows) and
 `SetReviewWorkflowTest::test_link_published_orphans_command_dry_run_then_real_and_generic`.
+
+## Fix cycle 1 re-run (fresh throwaway copy `ea_store_srw_proof2`, dropped afterwards; dev `ea_store` untouched)
+Changes since the first run: the data step (`set-reviews:link-published-orphans`) now goes through `SetReview::linkTo()`, which
+sets product_id, moves a published orphan to draft and clears published_at. It also skips products that already have a set
+review and orphans owned by another external_id. The product API returns no set_review_data for a non-published set review.
+Rows 1-3 keep published_at = created_at. The leftover QA DB `ea_store_srw_qa` did not exist (checked with `show databases like 'ea_store%'`).
+
+Migrate -> `DONE`; dry run listed only row 4 -> product 31 and wrote nothing; real run: "Changed 1 set review(s)."
+
+Before / after for rows 1-4 (is_published, status, published_at, product_id):
+```
+BEFORE (pre-migration)  1 gold-breakout-pro-mt5-settings 1 -> product 10 | 2 hedgehog-mt5-settings 1 -> 15 | 3 qa-p2fu-ea-a-set 1 -> 24 | 4 btx-...-settings 1 -> NULL
+AFTER
+1  published  2026-11-14 10:30:06  10
+2  published  2026-11-14 10:55:36  15
+3  published  2026-12-02 08:45:41  24
+4  draft      NULL                 31     (is_published 0)
+```
+`/api/set-reviews`: 4 slugs before, 3 after (row 4 gone). Sitemap set-review URLs: 4 before, 3 after (row 4 gone). Pages 1-3: 200 before and after; row 4: 200 -> 404.
+
+Product 31 API (`/api/products/btx-precision-ai-mt5`):
+```
+BEFORE: set_review_slug = btx-precision-ai-mt5-v2-4-setfiles-settings | set_review_data = {specs_table: ..., "not specified in available documentation" ..., suggested_h1: ..., images: [...]}   <- leak
+AFTER:  set_review_slug = None | set_review_data = None
+```
+Rollback (`migrate:rollback --step=1`) -> DONE; columns back to the original 14; rows 1-3 is_published=1, row 4 is_published=0 product_id=31.
+Re-migrate -> DONE: 1-3 published with their published_at, row 4 draft, published_at NULL, product_id 31.
+Server on :9100 stopped by PID (curl -> 000). DB dropped: `show databases like 'ea_store%'` -> only `ea_store`.

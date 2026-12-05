@@ -54,3 +54,16 @@ Risks and follow-ups:
 
 NEEDS: none. (dev-frontend: none, contract unchanged.)
 OPEN QUESTIONS: 1. Should row 4 keep `published_at` (2026-12-05 06:07:31) or be cleared so its slug is editable again? Currently kept.
+
+## Fix cycle 1
+Store commit b4ae9c7. Fixes (each has a test in SetReviewWorkflowTest):
+- B1: ProductResource returns set_review_data null for a set review that is not published (AC9 test extended: draft, in_review; published still shows).
+  Note: when no set review row exists the legacy column was already not returned (whenLoaded yields null for a null relation); unchanged.
+- M1: lock check `every(fn ($x) => is_scalar($x))`; test saves hub-shaped content (who_should_use array, set_files, faqs, load_set_steps) and locks nothing.
+- m1: product-sync slug match only takes orphans with external_id NULL; owned orphans match by their external_id. Test.
+- m2: command skips products that already have a set review and orphans owned by another external_id (warning line per skip). Test.
+- m3: auto-unpublish also covers a review with no product_id joined by product_slug (original or new slug). Test.
+- m4 / M2: new `SetReview::linkTo()` used by the command and the product sync: links, and a published orphan goes to draft with published_at cleared. Tests for both.
+- Row 4 now ends with published_at NULL (slug editable). Rows 1-3 keep published_at = created_at.
+Evidence: store `php artisan test` 287 passed (1559 assertions), pint --test passed. Hub (STORE_API_URL/TOKEN set) 145 passed, 1 skipped (678 assertions), pint --test passed; no hub change.
+GATE 2 proof re-run: MIGRATION_PLAN.md "Fix cycle 1 re-run". Open question 1 above is resolved by item m4.
