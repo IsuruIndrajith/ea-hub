@@ -37,7 +37,14 @@ class EaForm
                             ->rules(function (Get $get, ?Model $record): array {
                                 $rule = Rule::unique('eas', 'name')->where('version', $get('version'));
 
-                                return [$record ? $rule->ignore($record->getKey()) : $rule];
+                                return [$record ? $rule->ignore($record->getKey()) : $rule, function (string $attribute, $value, \Closure $fail) use ($get, $record) {
+                                    if ($record && $record->name === $value) {
+                                        return; // unchanged name: the slug is not recomputed
+                                    }
+                                    if ($message = Ea::slugConflict((string) $value, $get('platform'), $record?->getKey())) {
+                                        $fail($message);
+                                    }
+                                }];
                             }),
                         TextInput::make('version')->nullable()->maxLength(255)->live(onBlur: true),
                         TextInput::make('vendor_url')->label('Vendor site URL')->nullable()->url()->maxLength(255),

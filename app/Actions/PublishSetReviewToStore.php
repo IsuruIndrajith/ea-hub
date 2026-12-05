@@ -65,6 +65,7 @@ class PublishSetReviewToStore
         ], fn ($v) => $v !== null);
 
         $payload = [
+            'external_id' => 'ea-hub:ea:'.$ea->id,
             'product_slug' => $ea->slug,
             'slug' => $setReview->recommended_slug ?? Str::slug($ea->slug.'-settings-guide'),
             'h1' => $setReview->suggested_h1,

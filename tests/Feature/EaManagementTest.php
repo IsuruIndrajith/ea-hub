@@ -2,11 +2,15 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Resources\Eas\Pages\CreateEa;
 use App\Models\Ea;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
 use Filament\Panel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Validation\ValidationException;
+use Livewire\Livewire;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class EaManagementTest extends TestCase
@@ -30,7 +34,7 @@ class EaManagementTest extends TestCase
             'primary_keywords' => ['trend trading'],
         ]);
 
-        $this->assertSame('atlas-trend-ea-21', $ea->slug);
+        $this->assertSame('atlas-trend-ea', $ea->slug);
         $this->assertSame(['trend trading'], $ea->fresh()->primary_keywords);
     }
 
@@ -62,15 +66,139 @@ class EaManagementTest extends TestCase
         $this->assertFalse($unassigned->canAccessPanel($panel));
     }
 
-    // ─── Stage 2.2: Duplicate slug gets numeric suffix ────────────────────────
+    // ─── Slug: version-free, collisions blocked (never a silent suffix) ──────
 
-    public function test_duplicate_slug_gets_numeric_suffix(): void
+    public static function slugCases(): array
     {
-        $ea1 = Ea::create(['name' => 'Gold Titan', 'version' => 'v10']);
-        $ea2 = Ea::create(['name' => 'Gold Titan', 'version' => 'v1.0']);
+        return [
+            ['One Shoot AI MT5 v616', 'one-shoot-ai-mt5'],
+            ['ONE SHOOT AI MT5 v6.16', 'one-shoot-ai-mt5'],
+            ['Gold EA v6 MT5', 'gold-ea-mt5'],
+            ['Gold EA V1.2.3', 'gold-ea'],
+            ['Gold EA version 6', 'gold-ea'],
+            ['Gold EA ver 2', 'gold-ea'],
+            ['Gold EA v6_16', 'gold-ea'],
+            ['Gold EA V 6.16', 'gold-ea'],
+            ['V2 Trend', 'v2-trend'],
+            ['V3 Killer', 'v3-killer'],
+            ['Pro V8 Engine', 'pro-v8-engine'],
+            ['Gold Scalper 2000', 'gold-scalper-2000'],
+            ['AI 3 Pairs', 'ai-3-pairs'],
+            ['Forex 4 Hour', 'forex-4-hour'],
+            ['Pro EA 2.0', 'pro-ea-20'],
+            ['Trade MT5 Robot', 'trade-mt5-robot'],
+            ['v2', 'ea'],
+        ];
+    }
 
-        $this->assertSame('gold-titan-v10', $ea1->slug);
-        $this->assertSame('gold-titan-v10-2', $ea2->slug);
+    #[DataProvider('slugCases')]
+    public function test_slug_strips_version_tokens_but_keeps_numbers_in_the_name(string $name, string $slug): void
+    {
+        $this->assertSame($slug, Ea::baseSlug($name));
+    }
+
+    public function test_pattern_list_matches_the_store_copy(): void
+    {
+        // Same hash is asserted in ea-store tests/Feature/SlugVersionTest.php. Change both copies together.
+        $this->assertSame('9bbeb713729d7bd306681d9585524f636c003b01', sha1(json_encode(config('slugs.version_patterns'))));
+    }
+
+    public function test_legacy_versioned_slug_is_detected_as_the_same_ea(): void
+    {
+        $old = Ea::create(['name' => 'Gold Titan v10', 'platform' => 'MT5']);
+        Ea::whereKey($old->id)->update(['slug' => 'gold-titan-v10']);
+
+        try {
+            Ea::create(['name' => 'Gold Titan v11', 'platform' => 'MT5']);
+            $this->fail('expected a validation error');
+        } catch (ValidationException $e) {
+            $this->assertStringContainsString("existing EA \"Gold Titan v10\" (#{$old->id}", $e->errors()['name'][0]);
+            $this->assertStringContainsString('URL slug "gold-titan-v10"', $e->errors()['name'][0]);
+        }
+        $this->assertSame(1, Ea::count());
+    }
+
+    public function test_message_for_a_soft_deleted_ea_says_restore_it(): void
+    {
+        Ea::create(['name' => 'Gold Titan', 'platform' => 'MT5'])->delete();
+
+        $msg = Ea::slugConflict('Gold Titan v2', 'MT5');
+        $this->assertStringContainsString('deleted EA', $msg);
+        $this->assertStringContainsString('Restore', $msg);
+    }
+
+    public function test_patterns_come_from_config(): void
+    {
+        config(['slugs.version_patterns' => []]);
+        $this->assertSame('one-shoot-ai-mt5-v616', Ea::baseSlug('One Shoot AI MT5 v616'));
+    }
+
+    public function test_version_stays_in_its_own_field_and_slug_ignores_it(): void
+    {
+        $ea = Ea::create(['name' => 'One Shoot AI MT5 v616', 'version' => 'v6.16', 'platform' => 'MT5']);
+        $this->assertSame('one-shoot-ai-mt5', $ea->slug);
+        $this->assertSame('v6.16', $ea->fresh()->version);
+        $this->assertSame('One Shoot AI MT5 v616', $ea->fresh()->name); // title keeps the version
+
+        $ea->update(['version' => 'v7']);
+        $this->assertSame('one-shoot-ai-mt5', $ea->fresh()->slug);
+    }
+
+    public function test_new_version_of_the_same_ea_is_blocked_with_pointer_to_the_existing_record(): void
+    {
+        $first = Ea::create(['name' => 'Gold Titan v10', 'version' => 'v10', 'platform' => 'MT5']);
+
+        try {
+            Ea::create(['name' => 'Gold Titan v11', 'version' => 'v11', 'platform' => 'MT5']);
+            $this->fail('expected a validation error');
+        } catch (ValidationException $e) {
+            $msg = $e->errors()['name'][0];
+            $this->assertStringContainsString("new version of the existing EA \"Gold Titan v10\" (#{$first->id}", $msg);
+            $this->assertStringContainsString('gold-titan-2', $msg);
+        }
+        $this->assertSame(1, Ea::count());
+    }
+
+    public function test_different_ea_with_the_same_slug_is_blocked_with_a_suggestion(): void
+    {
+        Ea::create(['name' => 'Gold Titan', 'platform' => 'MT5']);
+
+        try {
+            Ea::create(['name' => 'Gold Titan v2', 'platform' => 'MT4']);
+            $this->fail('expected a validation error');
+        } catch (ValidationException $e) {
+            $this->assertStringContainsString('Another EA', $e->errors()['name'][0]);
+            $this->assertStringContainsString('gold-titan-2', $e->errors()['name'][0]);
+        }
+    }
+
+    public function test_unrelated_edit_of_an_old_versioned_slug_does_not_change_or_fail(): void
+    {
+        $ea = Ea::create(['name' => 'Old Bot', 'platform' => 'MT5']);
+        Ea::whereKey($ea->id)->update(['slug' => 'old-bot-v1']);
+        Ea::create(['name' => 'Other', 'platform' => 'MT5']);
+
+        $ea->fresh()->update(['myfxbook_gain' => '12%']);
+        $this->assertSame('old-bot-v1', $ea->fresh()->slug);
+    }
+
+    public function test_create_form_shows_the_collision_message_on_the_name_field(): void
+    {
+        $this->seed(RoleSeeder::class);
+        $user = User::factory()->create(['is_active' => true]);
+        $user->assignRole('admin');
+        $this->actingAs($user);
+        Ea::create(['name' => 'Gold Titan', 'platform' => 'MT5']);
+
+        Livewire::test(CreateEa::class)
+            ->fillForm(['name' => 'Gold Titan v2', 'platform' => 'MT5'])
+            ->call('create')->assertHasFormErrors(['name']);
+        $this->assertSame(1, Ea::count());
+
+        Livewire::test(CreateEa::class)
+            ->fillForm(['name' => 'Silver Titan v2', 'platform' => 'MT5', 'signals' => []])
+            ->call('create')->assertHasNoFormErrors();
+        $this->assertSame('silver-titan', Ea::where('name', 'Silver Titan v2')->value('slug'));
     }
 
     // ─── Stage 2.3: vendor_url and vendor_link stay in sync ──────────────────

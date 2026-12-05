@@ -59,7 +59,7 @@ class GoldenPathTest extends TestCase
         ]);
 
         // Str::slug('QA Test EA 001 v1.0') = 'qa-test-ea-001-v10' (dot stripped by Laravel Str::slug)
-        $this->assertSame('qa-test-ea-001-v10', $ea->slug);
+        $this->assertSame('qa-test-ea-001', $ea->slug);
         $this->assertTrue(Ea::where('slug', $ea->slug)->exists());
         $this->assertSame('QA Test EA 001', $ea->fresh()->name);
         $this->assertSame('MT5', $ea->fresh()->platform);
