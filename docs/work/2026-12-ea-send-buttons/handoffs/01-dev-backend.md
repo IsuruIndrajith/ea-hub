@@ -39,3 +39,8 @@ NEEDS: none.
 - m5: timeout/connection/max-execution errors append "The store may still have saved it; it is safe to resend."; timeouts also append the LOCAL_SETUP.md hint.
 - docs/LOCAL_SETUP.md added.
 - Not done: m3 (STORE_ADMIN_URL), nits n1-n3.
+
+## Fix cycle 2
+- R1: `scripts/local-static-server.php` (router for `php -S`, run from hub root). Serves existing files under public/ from an extension allow-list (php/phtml/phar/dotfiles/unknown -> 404, never executed), `..` and realpath containment, CORS header for `HUB_ADMIN_ORIGIN` (default http://127.0.0.1:8000), answers OPTIONS with 204. Tests: `tests/Unit/LocalStaticServerTest.php` (serve + CORS, preflight, traversal incl. encoded and backslash, .php not served, missing/dir). Also smoke-tested on a real `php -S`: txt 200 + CORS, .php 404, traversal 404, OPTIONS 204.
+- R3: LOCAL_SETUP production section now says the store needs read timeout >= 120s (130 suggested) and FPM terminate >= 150s/0. `withHints()` regex includes `HTTP 50[234]`; test `test_gateway_errors_get_the_resend_hint_but_a_422_does_not`.
+- R2: chose the doc note, not a store change. `images.url` is a free-text URL typed by editors (TextInput->url() in both ImagesRelationManagers), not generated from APP_URL, so only a human can know it is stale; counting every non-hub-origin URL as failed would also flag legitimate external images. Media uploads are built from APP_URL at send time and are safe.

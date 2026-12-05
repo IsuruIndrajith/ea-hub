@@ -144,7 +144,7 @@ trait SendsToStore
     private function withHints(\Throwable $e): string
     {
         $m = $e->getMessage();
-        $timeout = (bool) preg_match('/timed out|timeout|cURL error 28|Maximum execution time/i', $m);
+        $timeout = (bool) preg_match('/timed out|timeout|cURL error 28|Maximum execution time|HTTP 50[234]/i', $m);
         if ($e instanceof ConnectionException || $timeout) {
             $m .= ' The store may still have saved it; it is safe to resend.';
         }

@@ -163,6 +163,24 @@ class SendButtonsTest extends TestCase
         $this->assertStringContainsString('docs/LOCAL_SETUP.md', $body);
     }
 
+    public function test_gateway_errors_get_the_resend_hint_but_a_422_does_not(): void
+    {
+        $ea = $this->ea();
+        $this->page($ea);
+        Http::fake(['*' => Http::sequence()->push('<html>gateway</html>', 502)->push('<html>gateway</html>', 503)->push('<html>gateway</html>', 504)
+            ->push(['message' => 'Slug taken.'], 422)]);
+        foreach ([502, 503, 504] as $code) {
+            $this->open($ea)->callAction('send_product_page', self::PRICES);
+            $body = $this->notification()['body'];
+            $this->assertStringContainsString("HTTP {$code} from EA Store.", $body);
+            $this->assertStringContainsString('safe to resend', $body);
+            $this->assertStringContainsString('docs/LOCAL_SETUP.md', $body);
+        }
+
+        $this->open($ea)->callAction('send_product_page', self::PRICES);
+        $this->assertStringNotContainsString('safe to resend', $this->notification()['body']);
+    }
+
     public function test_status_is_not_set_to_sent_when_the_page_was_edited_during_the_send(): void
     {
         $ea = $this->ea();
