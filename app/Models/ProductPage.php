@@ -38,6 +38,8 @@ class ProductPage extends Model
         'risk_controls' => 'array',
         'optimized_settings_table' => 'array',
         'install_steps' => 'array',
+        'last_sent_at' => 'datetime',
+        'last_send_ok' => 'boolean',
     ];
 
     protected static function booted(): void

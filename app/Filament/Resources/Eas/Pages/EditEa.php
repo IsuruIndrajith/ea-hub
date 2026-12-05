@@ -20,7 +20,7 @@ use Filament\Support\Icons\Heroicon;
 
 class EditEa extends EditRecord
 {
-    use SavesTaxonomy;
+    use SavesTaxonomy, SendsToStore;
 
     protected static string $resource = EaResource::class;
 
@@ -67,6 +67,7 @@ class EditEa extends EditRecord
                         Notification::make()->title('Generation failed')->body($e->getMessage())->danger()->send();
                     }
                 }),
+            ...$this->sendActions(),
             DeleteAction::make(),
             ForceDeleteAction::make(),
             RestoreAction::make(),

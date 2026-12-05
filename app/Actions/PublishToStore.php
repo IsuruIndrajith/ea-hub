@@ -5,7 +5,6 @@ namespace App\Actions;
 use App\Models\Ea;
 use App\Models\ProductPage;
 use App\Services\EaStoreClient;
-use Filament\Notifications\Notification;
 use RuntimeException;
 
 class PublishToStore
@@ -25,12 +24,6 @@ class PublishToStore
     public function run(Ea $ea, array $overrides): array
     {
         if (config('checkout.enabled') && empty($ea->checkout_product_id)) {
-            Notification::make()
-                ->title('Checkout ID required')
-                ->body('Set a BestForexTool Product ID before sending.')
-                ->danger()
-                ->send();
-
             throw new RuntimeException('Checkout product ID is required before sending.');
         }
 

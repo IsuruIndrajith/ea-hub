@@ -39,6 +39,8 @@ class SetReview extends Model
         'customization_guidance' => 'array',
         'customization_cautions' => 'array',
         'who_should_use' => 'array',
+        'last_sent_at' => 'datetime',
+        'last_send_ok' => 'boolean',
     ];
 
     protected static function booted(): void
