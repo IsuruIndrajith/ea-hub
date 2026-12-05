@@ -70,4 +70,83 @@ class LocalStaticServerTest extends TestCase
         $this->assertSame(404, $this->get('/nope.png')['status']);
         $this->assertSame(404, $this->get('/storage')['status']);
     }
+
+    /** Real directory link (junction on Windows, symlink elsewhere); null when it cannot be created. */
+    private function link(string $link, string $target): bool
+    {
+        if (PHP_OS_FAMILY === 'Windows') {
+            exec('mklink /J '.escapeshellarg(str_replace('/', chr(92), $link)).' '.escapeshellarg(str_replace('/', chr(92), $target)).' 2>&1', $o, $code);
+
+            return $code === 0 && is_dir($link);
+        }
+
+        return @symlink($target, $link);
+    }
+
+    private function unlink(string $link): void
+    {
+        PHP_OS_FAMILY === 'Windows' ? @rmdir($link) : @unlink($link);
+    }
+
+    public function test_storage_link_pointing_outside_public_is_served_under_storage_only(): void
+    {
+        $this->assertTrue(@mkdir($this->root.'/app'));
+        file_put_contents($this->root.'/app/b.png', 'PNG');
+        @unlink($this->root.'/public/storage/a.png');
+        @rmdir($this->root.'/public/storage');
+        if (! $this->link($this->root.'/public/storage', $this->root.'/app')) {
+            @unlink($this->root.'/app/b.png');
+            @rmdir($this->root.'/app');
+            $this->markTestSkipped('cannot create a directory link');
+        }
+        // a second link, not named storage, pointing at the same folder, and one pointing at the secret
+        $this->link($this->root.'/public/other', $this->root.'/app');
+
+        try {
+            $r = $this->get('/storage/b.png');
+            $this->assertSame(200, $r['status']);
+            $this->assertSame(self::ORIGIN, $r['headers']['Access-Control-Allow-Origin']);
+            $this->assertSame('image/png', $r['headers']['Content-Type']);
+            $this->assertSame(404, $this->get('/other/b.png')['status']);
+        } finally {
+            $this->unlink($this->root.'/public/other');
+            $this->unlink($this->root.'/public/storage');
+            @unlink($this->root.'/app/b.png');
+            @rmdir($this->root.'/app');
+            mkdir($this->root.'/public/storage');
+            file_put_contents($this->root.'/public/storage/a.png', 'x');
+        }
+    }
+
+    public function test_link_inside_public_pointing_elsewhere_is_404(): void
+    {
+        mkdir($this->root.'/outside');
+        file_put_contents($this->root.'/outside/c.png', 'PNG');
+        $made = $this->link($this->root.'/public/evil', $this->root.'/outside');
+        try {
+            if (! $made) {
+                $this->markTestSkipped('cannot create a directory link');
+            }
+            $this->assertSame(404, $this->get('/evil/c.png')['status']);
+        } finally {
+            $this->unlink($this->root.'/public/evil');
+            @unlink($this->root.'/outside/c.png');
+            @rmdir($this->root.'/outside');
+        }
+    }
+
+    public function test_dot_segments_are_404_even_with_an_allowed_extension(): void
+    {
+        file_put_contents($this->root.'/public/.x.json', '{}');
+        mkdir($this->root.'/public/.hidden');
+        file_put_contents($this->root.'/public/.hidden/a.png', 'x');
+        try {
+            $this->assertSame(404, $this->get('/.x.json')['status']);
+            $this->assertSame(404, $this->get('/.hidden/a.png')['status']);
+        } finally {
+            @unlink($this->root.'/public/.x.json');
+            @unlink($this->root.'/public/.hidden/a.png');
+            @rmdir($this->root.'/public/.hidden');
+        }
+    }
 }
