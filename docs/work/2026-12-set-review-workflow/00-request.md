@@ -26,3 +26,14 @@ for the set review publishing like the product page publishing"
   product_slug = ea slug, so the set review did not link to it. Hub set_review 3 (EA 23) last send = "not changed" (frozen).
 - SetReviewSyncController: lookup external_id -> product slug -> Redirect::claimableBehind; freezes if is_published;
   new rows land is_published=false. So row 4 being published needs a root cause (debugger).
+
+## GATE 1 decisions (user, 2026-12-05) - override 01-spec.md where they differ
+- Spec 01-spec.md approved.
+- Publish guard: the linked product must be **published** first ("Linked product not published"), and a non-empty
+  **risk disclaimer** is required.
+- **Auto-unpublish: yes.** Moving a product out of `published` (Unpublish / back to draft) also moves its set review
+  from published (or in_review) to draft.
+- Row 4 (BTX): the migration links it to product 31 (by product_slug / ea-hub:ea:23) and sets it to **draft**
+  (it was published by hand with empty content, see DIAGNOSIS.md). Rows 1-3 stay published, URLs unchanged.
+- Also in scope (DIAGNOSIS.md fix 2): a set review sent before its product gets linked when that product arrives
+  (product sync attaches orphan set reviews with the same external_id / product_slug).
