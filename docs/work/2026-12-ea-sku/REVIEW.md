@@ -133,3 +133,55 @@ Fix: none needed now. Note in the spec §10 that query-builder and quiet saves b
 - No live SSR or browser check of the product page.
 - The merged result (sku branch on top of slug-version 62b7c9a) was checked for conflicts only. Its test suite was not run.
 - Production backfill (GATE 2) is out of scope.
+
+## Re-review - fix cycle 1 (2026-12-05)
+
+Scope: the fix commit `34a582c` in ea-store-sku, a sanity check of the merge `bd70acc`, and hub docs `812d6af`. Read-only.
+
+### Verdict: APPROVE
+
+### Commands (output)
+```
+ea-store-sku @34a582c  php artisan test                        -> Tests: 252 passed (1369 assertions)
+                       php artisan test --filter ProductSkuTest -> 17 passed (207 assertions)
+                       ./vendor/bin/pint --test                 -> {"tool":"pint","result":"passed"}
+iconv -f utf-8 on every file changed in 34a582c                 -> all valid UTF-8
+placeholder bytes (ProductResource.php:243)                     -> 27 e2 80 94 27  ('—', UTF-8)
+```
+
+### Merge sanity check (bd70acc)
+- `git diff c186742 bd70acc --stat` matches the original SKU diff exactly (10 files, +483/-10).
+- `git diff 8bd89c4 bd70acc --stat` contains only the slug-version changes (7 files, +153/-6).
+- The merge resolved nothing by hand. `git grep` finds no conflict markers in app, tests, config, database or routes.
+- `fix/slug-version-backend` (c186742) is an ancestor of HEAD.
+
+### Findings
+- **M1 fixed.** `app/Filament/Resources/ProductResource.php:243` now has the UTF-8 em dash. The whole file is valid UTF-8 again.
+  - The "×" in "800×600px" is intact. Because of the new `use` line it is now at line 168 (it was at 161). The count of "×" in the file is the same as in the base.
+  - `test_fc1_table_shows_dash_for_empty_sku` asserts the dash.
+- **M2 fixed.** `config/sku.php:8` adds `max_digits` = 6, and `Product::skuPattern()` (`Product.php:48-54`) builds `[1-9]\d{pad,max_digits-1}` from config. I checked every overflow path:
+  - **Form and table:** input goes through `skuRule`, which uses the capped regex.
+  - **`nextSkuNumber`:** it only counts SKUs that match the capped regex, so a value is at most 6 digits and can never overflow an int.
+  - **`formatSku`** (`Product.php:57-63`): a number with more than `max(pad, max_digits)` digits throws a `DomainException`.
+  - **"Suggest next ID":** it catches that exception and shows a notification (`ProductResource.php:119-125`).
+  - **Backfill:** `formatSku` throws inside `DB::transaction`, so everything rolls back. The command catches the exception, prints "... Nothing was written." and exits with code 1 (`AssignProductSkus.php:20-41`).
+  - **Sync:** it uses only `skuPattern()`, so a 20-digit suggestion is ignored (tested).
+  - **`changeSku`:** it validates against the capped rule (tested with 20 digits).
+  - Tests: `test_fc1_digits_are_capped_and_suggest_does_not_500`.
+- **Nits fixed:**
+  - `changeSku` (`Product.php:112-127`) now normalizes, runs `required` plus `skuRule`, and throws `InvalidArgumentException` for an empty, invalid or taken value. A same-value change returns early, with no update and no log line. Tested.
+  - `.env.example` now documents `SKU_REQUIRED_FOR_PUBLISH`.
+  - Spec §4 and §10 are updated.
+
+### Remaining nits (non-blocking, no action needed for merge)
+- With a misconfiguration where `max_digits <= pad`, `skuPattern()` still allows `pad+1` digits (`max($pad + 1, ...)`, `Product.php:51`), but `formatSku` caps at `pad`. This cannot happen with the shipped config (pad 4, max 6).
+- `tests/Feature/ProductSkuTest.php:284-285`: the same `assertNull` line appears twice.
+- Spec §10 (`01-spec.md:61`) says "tinker or a command cannot bypass the lock". Query-builder updates and `saveQuietly`/`withoutEvents` still bypass it (m3). No code path does this today.
+- The `change_sku` action (`EditProduct.php:124-129`) does not catch the new `InvalidArgumentException`. It is only reachable in a race after the form rule has passed, which is the same accepted risk as m2.
+- From the first review, still open and accepted: the frontend import order (`product.$slug.tsx:1`), and the backfill reading `nextSkuNumber()` before taking the lock.
+
+### Not re-reviewed
+- The frontend: it is unchanged since ceaf957, which was already approved above.
+- MariaDB migrate/rollback (unchanged).
+- The slug-version content itself, beyond confirming the merge is clean.
+- `REVIEW.md` was committed in hub `812d6af` by someone else. This appended section is uncommitted.
