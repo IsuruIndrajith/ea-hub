@@ -64,3 +64,10 @@ Note for GATE 2: this list comes from a dev DB copy with QA rows (ids 24-30). Pr
 
 NEEDS: dev-frontend: `sku` on the Product type, "EA ID: <sku>" line, `offers.sku` in JSON-LD (see API_CONTRACT.md).
 Leftover processes: none started.
+
+## Fix cycle 1 (review M1, M2, nits; m1-m3 left accepted)
+Merge of final slug-version: clean, no conflicts.
+- M1: lone 0x97 byte in `ProductResource.php` `->placeholder()` replaced with UTF-8 "—" (the valid UTF-8 "×" at line 161 is untouched). `iconv -f utf-8 -t utf-8` over every php file in app, config, database, tests: no bad files. Test `fc1 table shows dash for empty sku` (assertSee "—").
+- M2: `config/sku.php` `max_digits` = 6. Regex `^T10EA-(\d{pad}|[1-9]\d{pad,max-1})$` from config (`T10EA-10000` and `T10EA-999999` valid; 7+ digits invalid). `formatSku()` throws DomainException past max_digits; "Suggest next ID" shows a danger notification (no 500); the backfill prints the error, writes nothing, exits 1. Test `fc1 digits are capped...`: 20-digit form value rejected, 7-digit rejected, `T10EA-999999` accepted, 20-digit `sku_suggestion` ignored with 200, suggest at max notifies, backfill exit 1. Spec 01-spec.md format line updated.
+- Nits: `changeSku()` validates with `skuRule` and refuses empty (InvalidArgumentException); same value is a no-op with no log line (test `fc1 change sku validates empty and noop`). `SKU_REQUIRED_FOR_PUBLISH=true` added to .env.example. Spec section 10 now describes the model-level guard.
+- Counts: `php artisan test` 252 passed (1369 assertions); `./vendor/bin/pint --test` {"result":"passed"}.

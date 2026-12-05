@@ -13,7 +13,7 @@ IN: ea-store migration, config, model, Filament field, suggest/lock/change actio
 OUT: ea-hub code (the hub has no SKU field; it sends nothing yet, and the store contract is ready for it); bundles, memberships and set reviews; showing the SKU on cards or listings; search by SKU on the frontend.
 
 ## 4. Decisions (settled)
-- **Config** `config/sku.php`: `prefix` = `T10EA-`, `pad` = 4, `required_for_publish` = `env('SKU_REQUIRED_FOR_PUBLISH', true)`. Regex derived from config: `^{prefix}(\d{pad}|[1-9]\d{pad+1,})$`. `T10EA-10000` and above are valid. `T10EA-00001`/`T10EA-001` are invalid, so one number has exactly one spelling.
+- **Config** `config/sku.php`: `prefix` = `T10EA-`, `pad` = 4, `required_for_publish` = `env('SKU_REQUIRED_FOR_PUBLISH', true)`. Regex derived from config: `^{prefix}(\d{pad}|[1-9]\d{pad,max_digits-1})$` with `max_digits` = 6 (config, default). `T10EA-10000` up to `T10EA-999999` are valid; longer numbers are rejected, and Suggest next ID and the backfill show an error instead of a 500 once the next number would exceed `max_digits`. `T10EA-00001`/`T10EA-001` are invalid, so one number has exactly one spelling.
 - **Case:** input is trimmed and uppercased before validation and on save (model mutator). `t10ea-0012` is stored as `T10EA-0012`.
 - **Column:** `products.sku` varchar(32), nullable, unique index (well below 191). Products have no soft deletes and no delete action, so "reserved after soft delete" does not apply. A hard-deleted row frees its SKU.
 - **Next ID** (`Product::nextSku()`): the highest number among SKUs that match the current format, plus 1, or 1 if there are none, zero-padded. Gaps are not filled. Two admins who save the same number at the same time: the unique rule gives a form error, and the unique index guarantees that no duplicate is stored (a rare raw error in a true same-millisecond race is acceptable).
@@ -58,7 +58,7 @@ No affiliate disclosure. The risk warning near the buy button stays untouched. T
 - **GATE 2:** `--apply` on live data. Run the dry-run on prod, the user approves the list, then apply. Agents run it only on test or copy DBs.
 - Changing `prefix`/`pad` after the backfill makes old SKUs fail the regex on draft saves, and they are no longer counted by nextSku. Fix the format before the backfill.
 - Deleting the product with the highest SKU lets nextSku reuse that number (there is no delete action today).
-- The lock is enforced in the form (disabled, not dehydrated) and the sync never writes `sku`. There is no model-level guard, so tinker or a command can still change it.
+- The lock is enforced in the form (disabled, not dehydrated) and the sync never writes `sku`. GATE 1 added a model-level guard: `Product` throws on a locked SKU change unless it goes through `changeSku()`, so tinker or a command cannot bypass the lock.
 
 ## 11. Rollout and rollback
 Merge after slug-version. Migrate, deploy the API, deploy the frontend (null-safe in either order), run the dry-run on prod, wait for GATE 2 approval, then `--apply`. Rollback: revert the frontend (it ignores the field), then `migrate:rollback --step=1` (this loses the assigned SKUs, so export them first with `SELECT id, sku`).
