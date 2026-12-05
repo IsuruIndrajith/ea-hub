@@ -47,14 +47,14 @@ class ContentPipelineTest extends TestCase
 
     // ─── Status workflow auto-transition ─────────────────────────────────────
 
-    public function test_saving_published_product_page_without_touching_status_moves_to_in_review(): void
+    public function test_editing_a_sent_product_page_sets_it_back_to_generated(): void
     {
         $ea = Ea::factory()->create();
-        $page = ProductPage::create(['ea_id' => $ea->id, 'status' => 'published', 'intro' => 'old']);
+        $page = ProductPage::create(['ea_id' => $ea->id, 'status' => 'sent', 'intro' => 'old']);
 
         $page->update(['intro' => 'new content']);
 
-        $this->assertSame('in_review', $page->fresh()->status);
+        $this->assertSame('generated', $page->fresh()->status);
     }
 
     public function test_saving_published_set_review_without_touching_status_moves_to_in_review(): void
@@ -67,26 +67,24 @@ class ContentPipelineTest extends TestCase
         $this->assertSame('in_review', $review->fresh()->status);
     }
 
-    public function test_job_transitioning_from_in_review_to_published_is_not_blocked(): void
+    public function test_explicit_status_change_from_sent_is_not_overridden(): void
     {
-        // SyncProductToStore sets status=published after a successful sync.
-        // The record is in_review at that point (the publish action's visible() guard enforces it),
-        // so getOriginal('status') is 'in_review', not 'published' — auto-transition guard never fires.
+        // The send job sets status explicitly; the sent -> generated edit hook only fires when status is untouched.
         $ea = Ea::factory()->create();
-        $page = ProductPage::create(['ea_id' => $ea->id, 'status' => 'in_review']);
+        $page = ProductPage::create(['ea_id' => $ea->id, 'status' => 'sent']);
 
-        $page->update(['status' => 'published']);
+        $page->update(['status' => 'generating']);
 
-        $this->assertSame('published', $page->fresh()->status);
+        $this->assertSame('generating', $page->fresh()->status);
     }
 
-    public function test_saving_non_published_page_does_not_change_status(): void
+    public function test_saving_a_generated_page_does_not_change_status(): void
     {
         $ea = Ea::factory()->create();
-        $page = ProductPage::create(['ea_id' => $ea->id, 'status' => 'in_review', 'intro' => 'old']);
+        $page = ProductPage::create(['ea_id' => $ea->id, 'status' => 'generated', 'intro' => 'old']);
 
         $page->update(['intro' => 'new content']);
 
-        $this->assertSame('in_review', $page->fresh()->status);
+        $this->assertSame('generated', $page->fresh()->status);
     }
 }

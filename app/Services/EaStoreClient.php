@@ -54,11 +54,12 @@ class EaStoreClient
      * @param  array<int, string>  $categories
      * @param  array<int, string>  $pairs
      */
-    public function syncTaxonomy(string $slug, array $categories, array $pairs): Response
+    public function syncTaxonomy(string $slug, array $categories, array $pairs, ?string $externalId = null): Response
     {
         return Http::withToken($this->token)
             ->acceptJson()
             ->post("{$this->baseUrl}/api/internal/products/".rawurlencode($slug).'/taxonomy', [
+                'external_id' => $externalId,
                 'ea_categories' => array_values($categories),
                 'currency_pairs' => array_values($pairs),
             ]);

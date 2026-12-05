@@ -37,7 +37,7 @@ class BundlesFollowUpTest extends TestCase
         $this->actingAs($u);
     }
 
-    private function ea(string $status = 'published', array $attrs = []): Ea
+    private function ea(string $status = 'sent', array $attrs = []): Ea
     {
         $ea = Ea::factory()->create($attrs);
         ProductPage::create(['ea_id' => $ea->id, 'status' => $status]);
@@ -57,9 +57,9 @@ class BundlesFollowUpTest extends TestCase
 
     public function test_ac2_picker_label_published_only(): void
     {
-        $this->ea('published', ['name' => 'Alpha', 'platform' => 'MT5']);
-        $this->ea('draft', ['name' => 'Alpine']);
-        $this->ea('published', ['name' => 'Alpaca', 'platform' => null]);
+        $this->ea('sent', ['name' => 'Alpha', 'platform' => 'MT5']);
+        $this->ea('generated', ['name' => 'Alpine']);
+        $this->ea('sent', ['name' => 'Alpaca', 'platform' => null]);
         $labels = BundleSupport::publishedEas()->where('name', 'like', '%Alp%')->get()->map(fn ($e) => BundleSupport::eaLabel($e))->all();
         $this->assertEqualsCanonicalizing(['Alpha (MT5)', 'Alpaca'], $labels);
     }
@@ -97,7 +97,7 @@ class BundlesFollowUpTest extends TestCase
         foreach (['bundle' => EditBundle::class, 'membership' => EditMembership::class] as $type => $page) {
             $b = Bundle::factory()->create(['type' => $type, 'status' => 'draft', 'checkout_product_id' => null]);
             $b->eas()->attach($this->ea()->id, ['position' => 0]);
-            Livewire::test($page, ['record' => $b->id])->callAction('publish')->assertNotified('Cannot publish');
+            Livewire::test($page, ['record' => $b->id])->callAction('send_to_top10ea')->assertNotified('Cannot publish');
             $this->assertSame('draft', $b->fresh()->status);
         }
         Http::assertNothingSent();
@@ -109,7 +109,7 @@ class BundlesFollowUpTest extends TestCase
         $this->assertSame('Add at least one EA before publishing.', BundleSupport::publishError('1261', 0));
         $this->assertNull(BundleSupport::publishError('1261', 1));
         $b = Bundle::factory()->create(['status' => 'draft', 'checkout_product_id' => '1261']);
-        Livewire::test(EditBundle::class, ['record' => $b->id])->callAction('publish')->assertNotified('Cannot publish');
+        Livewire::test(EditBundle::class, ['record' => $b->id])->callAction('send_to_top10ea')->assertNotified('Cannot publish');
         $this->assertSame('draft', $b->fresh()->status);
         Http::assertNothingSent();
     }
@@ -123,13 +123,13 @@ class BundlesFollowUpTest extends TestCase
         Http::assertNothingSent();
     }
 
-    public function test_ac7_all_unpublished_badge_and_publish_allowed(): void
+    public function test_ac7_no_eas_sent_badge_and_send_allowed(): void
     {
         $b = Bundle::factory()->create(['status' => 'draft', 'checkout_product_id' => '1261']);
         $b->eas()->attach($this->ea('draft')->id, ['position' => 0]);
-        Livewire::test(ListBundles::class)->assertTableColumnStateSet('all_unpublished', 'All EAs unpublished', $b);
-        Livewire::test(EditBundle::class, ['record' => $b->id])->callAction('publish');
-        $this->assertSame('published', $b->fresh()->status);
+        Livewire::test(ListBundles::class)->assertTableColumnStateSet('all_unpublished', 'No EAs sent', $b);
+        Livewire::test(EditBundle::class, ['record' => $b->id])->callAction('send_to_top10ea');
+        $this->assertSame('draft', $b->fresh()->status); // sending never changes the hub status
         Http::assertSentCount(1);
     }
 
@@ -157,7 +157,7 @@ class BundlesFollowUpTest extends TestCase
     {
         $b = Bundle::factory()->create(['checkout_product_id' => '1261']);
         $b->eas()->attach($this->ea()->id, ['position' => 0]);
-        Livewire::test(EditBundle::class, ['record' => $b->id])->callAction('publish');
+        Livewire::test(EditBundle::class, ['record' => $b->id])->callAction('send_to_top10ea');
         app(NotificationMailbox::class)->flush();
         $c = new Notifications;
         $c->mount();

@@ -49,7 +49,7 @@ class EaForm
                         TagsInput::make('secondary_keywords')->columnSpanFull(),
                     ]),
                 Section::make('Categories and pairs')
-                    ->description('Tick every category and currency pair this EA belongs to. These are sent to the store when you publish.')
+                    ->description('Tick every category and currency pair this EA belongs to. These are sent to Top10EA when you send the EA.')
                     ->schema([
                         ...self::categoryFields(),
                         CheckboxList::make('tax_pairs')->label('Currency pairs')
@@ -79,7 +79,7 @@ class EaForm
                     SpatieMediaLibraryFileUpload::make('other_result_images')->collection('other_result_images')->label('Other result images')->multiple()->reorderable()->deletable(fn () => auth()->user()?->hasRole('admin') ?? false)->image()->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->maxSize(5120)->columnSpanFull(),
                 ]),
                 Section::make('Checkout (BestForexTool)')
-                    ->description('Required before publishing. Product IDs are numeric WooCommerce IDs.')
+                    ->description('Required before sending to Top10EA. Product IDs are numeric WooCommerce IDs.')
                     ->columns(2)
                     ->schema([
                         TextInput::make('checkout_product_id')

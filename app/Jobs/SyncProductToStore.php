@@ -30,7 +30,7 @@ class SyncProductToStore implements ShouldQueue
     {
         $ea = Ea::findOrFail($this->eaId);
         $action->run($ea, $this->overrides);
-        ProductPage::findOrFail($this->productPageId)->update(['status' => 'published']);
+        ProductPage::findOrFail($this->productPageId)->update(['status' => 'sent']);
     }
 
     public function failed(\Throwable $e): void
@@ -40,7 +40,7 @@ class SyncProductToStore implements ShouldQueue
             'product_page_id' => $this->productPageId,
             'error' => $e->getMessage(),
         ]);
-        // Reset so the admin can re-attempt from the UI.
-        ProductPage::find($this->productPageId)?->update(['status' => 'in_review']);
+        // Back to generated so the editor can send again from the UI.
+        ProductPage::find($this->productPageId)?->update(['status' => 'generated']);
     }
 }

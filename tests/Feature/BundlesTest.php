@@ -39,7 +39,7 @@ class BundlesTest extends TestCase
         $this->actingAs($u);
     }
 
-    private function ea(string $status = 'published'): Ea
+    private function ea(string $status = 'sent'): Ea
     {
         $ea = Ea::factory()->create();
         ProductPage::create(['ea_id' => $ea->id, 'status' => $status]);
@@ -91,7 +91,7 @@ class BundlesTest extends TestCase
     public function test_p2_ac12_unpublished_ea_cannot_be_attached(): void
     {
         $this->login();
-        $bad = $this->ea('draft');
+        $bad = $this->ea('generated');
         $b = Bundle::factory()->create();
         Livewire::test(EditBundle::class, ['record' => $b->id])
             ->fillForm(['items' => [['ea_id' => $bad->id]]])
@@ -126,7 +126,7 @@ class BundlesTest extends TestCase
         $this->assertSame($b->id, $p2['hub_id']);
         $this->assertSame($p1['hub_id'], $p2['hub_id']);
         $this->assertSame('new', $p2['slug']);
-        $this->assertTrue($p2['is_published']);
+        $this->assertArrayNotHasKey('is_published', $p2);
         $this->assertArrayNotHasKey('image_url', $p2);
     }
 
@@ -140,20 +140,17 @@ class BundlesTest extends TestCase
         $this->assertSame($md, app(SyncBundleToStore::class)->payload($b->fresh())['long_description']);
     }
 
-    public function test_publish_and_unpublish_admin_only_and_sync(): void
+    public function test_send_to_top10ea_replaces_publish_and_unpublish_and_never_sends_is_published(): void
     {
         $this->login('editor');
         $b = Bundle::factory()->create(['checkout_product_id' => '1261']);
         $b->eas()->attach($this->ea()->id, ['position' => 0]);
-        Livewire::test(EditBundle::class, ['record' => $b->id])->assertActionHidden('publish');
+        Livewire::test(EditBundle::class, ['record' => $b->id])
+            ->assertActionDoesNotExist('publish')->assertActionDoesNotExist('unpublish')->assertActionExists('send_to_top10ea');
 
         $this->login('admin');
-        Livewire::test(EditBundle::class, ['record' => $b->id])->callAction('publish');
-        $this->assertSame('published', $b->fresh()->status);
-        Http::assertSent(fn (Request $r) => $r['is_published'] === true);
-
-        Livewire::test(EditBundle::class, ['record' => $b->id])->callAction('unpublish');
-        Http::assertSent(fn (Request $r) => $r['is_published'] === false);
+        Livewire::test(EditBundle::class, ['record' => $b->id])->callAction('send_to_top10ea');
+        Http::assertSent(fn (Request $r) => ! array_key_exists('is_published', $r->data()) && $r['hub_id'] === $b->id);
     }
 
     public function test_store_failure_does_not_throw(): void

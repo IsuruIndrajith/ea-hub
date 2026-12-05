@@ -17,7 +17,7 @@ class PublishToStore
      * ProductPage is the source of truth; GeneratedContent is kept only as a FAQ fallback
      * when no FAQ relation records exist yet.
      *
-     * @param  array{price_cents: int, sale_price_cents: int, hue?: int, is_active?: bool}  $overrides
+     * @param  array{price_cents: int, sale_price_cents: int, hue?: int}  $overrides
      * @return array<string, mixed> The store's response data.
      *
      * @throws RuntimeException
@@ -27,11 +27,11 @@ class PublishToStore
         if (config('checkout.enabled') && empty($ea->checkout_product_id)) {
             Notification::make()
                 ->title('Checkout ID required')
-                ->body('Set a BestForexTool Product ID before publishing.')
+                ->body('Set a BestForexTool Product ID before sending.')
                 ->danger()
                 ->send();
 
-            throw new RuntimeException('Checkout product ID is required before publishing.');
+            throw new RuntimeException('Checkout product ID is required before sending.');
         }
 
         $ea->loadMissing([
@@ -47,6 +47,7 @@ class PublishToStore
         $ea->setRelation('productPage', $productPage);
 
         $payload = [
+            'external_id' => 'ea-hub:ea:'.$ea->id, // stable key; the backend decides status, never the hub
             'slug' => $ea->slug,
             'name' => $ea->name,
             'version' => $ea->version ?? 'v1.0',
@@ -66,7 +67,6 @@ class PublishToStore
             'features' => array_values(array_filter((array) ($productPage->key_features ?? []))),
             'vendor_url' => $ea->vendor_url ?? '',
             'myfxbook_link' => $ea->myfxbook_link ?? '',
-            'is_active' => $overrides['is_active'] ?? true,
             'checkout_product_id' => $ea->checkout_product_id,
             'checkout_variation_id' => $ea->checkout_variation_id,
             'extended' => $this->buildExtended($productPage, $ea),

@@ -36,7 +36,7 @@ class EasTable
                 TextColumn::make('vendor_url')->label('Vendor')->limit(35)->url(fn ($state) => $state)->openUrlInNewTab(),
                 IconColumn::make('checkout_product_id')
                     ->label('BFX')
-                    ->tooltip(fn ($state) => $state ? 'Checkout ID set' : 'No checkout ID — cannot publish')
+                    ->tooltip(fn ($state) => $state ? 'Checkout ID set' : 'No checkout ID — cannot be sold')
                     ->icon(fn ($state) => $state ? Heroicon::OutlinedCheckCircle : Heroicon::OutlinedExclamationTriangle)
                     ->color(fn ($state) => $state ? 'success' : 'warning'),
                 TextColumn::make('signals_count')->counts('signals')->label('Signals')->sortable(),
@@ -80,7 +80,7 @@ class EasTable
                             $records, $cats, array_map('intval', $data['tax_pairs'] ?? []), ($data['mode'] ?? 'add') === 'replace', $store);
 
                         $body = $store
-                            ? "{$c['updated']} updated / {$c['not_in_store']} not in store / {$c['kept']} kept by editor / {$c['failed']} failed"
+                            ? "{$c['updated']} updated / {$c['not_in_store']} not in store / {$c['kept']} kept by editor / {$c['skipped_live']} skipped (live) / {$c['failed']} failed"
                             : "{$c['updated']} updated in ea-hub only (store not touched)";
                         $n = Notification::make()->title('Categories and pairs assigned')->body($body);
                         ($c['failed'] ? $n->warning() : $n->success())->send();

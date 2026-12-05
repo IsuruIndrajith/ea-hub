@@ -24,7 +24,6 @@ class SyncBundleToStore
             'slug' => $bundle->slug,
             'short_description' => $bundle->short_description,
             'long_description' => $bundle->long_description,
-            'is_published' => $bundle->status === 'published',
             'meta_title' => $bundle->meta_title,
             'meta_description' => $bundle->meta_description,
             'price_cents' => $bundle->price_cents,

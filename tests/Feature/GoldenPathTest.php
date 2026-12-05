@@ -161,17 +161,12 @@ class GoldenPathTest extends TestCase
         $ea = Ea::factory()->create();
         $page = ProductPage::create(['ea_id' => $ea->id, 'status' => 'generated']);
 
-        // generated → in_review
-        $page->update(['status' => 'in_review']);
-        $this->assertSame('in_review', $page->fresh()->status);
+        // generated -> sent (set by the send job), editing a sent page returns it to generated
+        $page->update(['status' => 'sent']);
+        $this->assertSame('sent', $page->fresh()->status);
 
-        // in_review → published (no auto-revert because original is not 'published')
-        $page->update(['status' => 'published']);
-        $this->assertSame('published', $page->fresh()->status);
-
-        // editing a published page reverts to in_review
         $page->update(['intro' => 'edited content']);
-        $this->assertSame('in_review', $page->fresh()->status);
+        $this->assertSame('generated', $page->fresh()->status);
         // Note: detailed auto-revert coverage lives in ContentPipelineTest — not duplicated here
     }
 
@@ -190,7 +185,7 @@ class GoldenPathTest extends TestCase
 
         $page = ProductPage::create([
             'ea_id' => $ea->id,
-            'status' => 'in_review',
+            'status' => 'generated',
             'short_description' => 'Fully automated gold EA for MT5.',
             'meta_title_1' => 'QA Test EA 001 — Best Gold EA',
             'meta_description' => 'QA Test EA 001 is a gold EA for MT5.',
@@ -211,7 +206,6 @@ class GoldenPathTest extends TestCase
         $job = new SyncProductToStore($ea->id, $page->id, [
             'price_cents' => 9900,
             'sale_price_cents' => 4900,
-            'is_active' => true,
         ]);
         $job->handle(app(PublishToStore::class));
 
@@ -229,8 +223,13 @@ class GoldenPathTest extends TestCase
         $this->assertSame('1261', $capturedPayload['checkout_product_id']);
         $this->assertNull($capturedPayload['checkout_variation_id']);
 
-        // ProductPage status updated to published after handle()
-        $this->assertSame('published', $page->fresh()->status);
+        $this->assertSame('ea-hub:ea:'.$ea->id, $capturedPayload['external_id']);
+        foreach (['is_active', 'status', 'published_at'] as $forbidden) {
+            $this->assertArrayNotHasKey($forbidden, $capturedPayload);
+        }
+
+        // ProductPage status updated to sent after handle()
+        $this->assertSame('sent', $page->fresh()->status);
     }
 
     // ─── Negative: Queue fake — job is dispatched, then completes ────────────
@@ -264,12 +263,12 @@ class GoldenPathTest extends TestCase
         ]);
         $job->handle(app(PublishToStore::class));
 
-        $this->assertSame('published', $page->fresh()->status);
+        $this->assertSame('sent', $page->fresh()->status);
     }
 
     // ─── Negative: Job failure resets status ─────────────────────────────────
 
-    public function test_negative_job_failure_resets_product_page_to_in_review(): void
+    public function test_negative_job_failure_resets_product_page_to_generated(): void
     {
         Log::spy();
 
@@ -293,7 +292,7 @@ class GoldenPathTest extends TestCase
         // Simulate the job framework calling failed()
         $job->failed(new \RuntimeException('store down'));
 
-        $this->assertSame('in_review', $page->fresh()->status);
+        $this->assertSame('generated', $page->fresh()->status);
         Log::shouldHaveReceived('error')->once()->with('SyncProductToStore failed after retries', \Mockery::on(
             fn ($ctx) => isset($ctx['ea_id']) && $ctx['ea_id'] === $ea->id
         ));
@@ -498,22 +497,6 @@ class GoldenPathTest extends TestCase
         $this->expectException(ConnectionException::class);
 
         app(GenerateEaContent::class)->run($ea, GeneratedContent::TYPE_PRODUCT_PAGE);
-    }
-
-    // ─── Stage 4.7: Unpublish only sets local status=draft; no store call ────
-
-    public function test_unpublish_action_sets_draft_without_calling_store(): void
-    {
-        $ea = Ea::factory()->create();
-        $page = ProductPage::create(['ea_id' => $ea->id, 'status' => 'published']);
-
-        // EaStoreClient must NOT be called — bind a strict mock
-        $this->mock(EaStoreClient::class)->shouldNotReceive('syncProduct');
-
-        // Directly execute the action code (identical to ViewProductPage unpublish action)
-        $page->update(['status' => 'draft']);
-
-        $this->assertSame('draft', $page->fresh()->status);
     }
 
     // ─── Stage 5.3: SyncSetReviewToStore handle with isPublished=true ────────
