@@ -241,3 +241,56 @@ m3, m4, m5, n1, n2 from cycle 1, and m-C and m-D from QA.
 ## Not reviewed
 - No E2E or MariaDB re-run in this cycle.
 - `probe4.php` builds its payloads with a PHP array union, so every product in it is named "X". This does not affect the ownership results.
+
+---
+
+# Re-review 3 - fix cycle 3 (store cdd288b, hub 7993823 docs only) - 2026-12-05
+
+## Verdict: APPROVE
+
+R1, R2 and R3 are fixed and the legacy rollout path still works. Nothing blocks the merge. What is left is in "Follow-ups" below. None of it writes to or reassigns another owner's product, and every item fails closed or has a small, documented trigger.
+
+## Commands run (worktrees)
+```
+ea-store-slug  php artisan test           Tests: 234 passed (1124 assertions)
+ea-store-slug  ./vendor/bin/pint --test   {"result":"passed"}
+ea-hub-slug    php artisan test           Tests: 1 skipped, 126 passed (503 assertions)
+ea-hub-slug    ./vendor/bin/pint --test   {"result":"passed"}
+```
+I wrote my own probe instead of using dev's probe34.php: `C:\Users\isuru\AppData\Local\Temp\claude\s\914255284959\scratchpad\rv3\probe5.php` (in-memory SQLite, run from ea-store-slug at cdd288b). Output:
+```
+L0 strip: gold-breakout-pro-mt5
+L1 after apply: [{"id":1,...,"status":"published","external_id":null}] 301: /product/gold-breakout-pro-mt5
+L2 hub product re-sync (ext 10, old slug): 200 | products=1 [...,"external_id":"ea-hub:ea:10"] 301: /product/gold-breakout-pro-mt5
+L3 hub set review re-sync (ext 10, old slug) x2: 200, 200 | set reviews=1 product_id=1 h1=v3
+L4 second re-sync of product: 200 products=1
+A product: 422 owned-v1-2 | products at owned-v1: [] | owner ext: ea-hub:ea:1 | 301: /product/owned
+A set review: UniqueConstraintViolationException ... | owner set review h1: owner-review | INJECTED rows: []
+N product, no ext, owned old slug: 422 owned-v1-2 | set review: UniqueConstraintViolationException | owner h1: owner-review
+N product, no ext, unowned version-strip rename: 200 | products=1 ext: NULL
+C product: 200 | unrelated ext: NULL | new product: [{"id":5,"name":"Discontinued","status":"draft","external_id":"ea-hub:ea:77"}] | manual 301: none
+C2 set review for manual-redirect slug: 200 | attached to unrelated: no
+T 301: /product/twice-pro | hub re-sync old slug: 200 | products named Twice: 2 | 301 now: none
+```
+
+## Result per check
+- **Legacy rollout (QA product #10), lines L0-L4: OK.**
+  - The scenario: a product with no external_id and `published_at` NULL is renamed by `--apply` from `gold-breakout-pro-mt5-v17` to `gold-breakout-pro-mt5`. The hub keeps the versioned slug.
+  - `strip('gold-breakout-pro-mt5-v17') === 'gold-breakout-pro-mt5'` holds, because the command and the guard both call the same `SlugVersion::strip`.
+  - On re-sync the product is claimed, the 301 is kept, and set review re-syncs return 200 with one record. Repeating the sync is idempotent.
+  - This also holds when the hub EA's name later changes: the hub slug then becomes version-free and matches the product directly by slug.
+- **R3, another external_id sends the old slug (A, product): fixed.** The sync returns 422 with `suggested_slug`, creates nothing, and keeps the 301 (`ProductSyncController.php:58-60,89`).
+- **R1, the same case for the set review (A, set review): fixed for safety.** The owner's set review is untouched and nothing is attached to the owner. The request still ends in a 500 (see F1).
+- **Payload without external_id (N):** an owned product is never claimed and the sync returns 422. An unowned version-strip rename is claimed, which matches the existing unowned-slug claim policy (AC9).
+- **R2, manual redirect to an unrelated product (C, C2): fixed.** The unrelated product stays unowned and no set review is attached to it (`Redirect.php:58-69`, the strip-equality check).
+- **Non-product targets and stale or inactive redirects:** these still go through `productBehind`, which returns null for them (checked in re-review 2; the code is unchanged).
+
+## Follow-ups (not blockers)
+- **F1. Set review sync from another external_id with an owned old slug returns a 500.** Where: `SetReviewSyncController.php:37-42`. When the guard returns `false`, the code falls back to `firstOrNew(product_slug = old)` and hits the unique index on `set_reviews.slug`. It fails closed and no data changes, but the hub sees a 500 instead of a 422. Fix: when `claimableBehind` returns false, respond with a 422 like the product sync does.
+- **F2. A hub sync for a slug that an admin redirect points elsewhere creates a new draft and deletes that redirect (C).** This comes from the M3 "a product wins over a redirect" rule, and the URL stays a 404 while the draft is unpublished. It only happens when the hub still syncs an EA the admin has retired. Decide the policy later (for example, a 422 when the slug is the source of a manual redirect).
+- **F3. A legacy product renamed twice before its first hub re-sync is duplicated (T).** The sequence is: `--apply`, then an editor rename, then the hub sync. The strip check no longer matches, so the sync creates a duplicate draft and deletes the 301. Runbook: after `--apply`, re-sync every EA from the hub (which sets `external_id`) before any editor renames a slug. A real fix would follow the redirect table's history, which nothing records today.
+- Still open from earlier rounds: m3, m4, m5, n1, n2, m-C, m-D.
+
+## Not reviewed
+- No E2E or MariaDB run in this cycle (QA covers both).
+- I did not use dev's probe34.php. The results above come only from probe5.php.
