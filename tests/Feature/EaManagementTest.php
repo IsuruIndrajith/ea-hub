@@ -113,6 +113,7 @@ class EaManagementTest extends TestCase
             $this->fail('expected a validation error');
         } catch (ValidationException $e) {
             $this->assertStringContainsString("existing EA \"Gold Titan v10\" (#{$old->id}", $e->errors()['name'][0]);
+            $this->assertStringContainsString('URL slug "gold-titan-v10"', $e->errors()['name'][0]);
         }
         $this->assertSame(1, Ea::count());
     }

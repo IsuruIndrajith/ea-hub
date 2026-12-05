@@ -107,3 +107,9 @@ ea-hub    php artisan test           -> Tests: 1 skipped, 101 passed (461 assert
 ea-hub    ./vendor/bin/pint --test   -> {"tool":"pint","result":"passed"}
 ```
 Notes: set reviews sent from the hub for the first time land unpublished and are published in the store toggle (unchanged). Deploy the store before the hub (hub no longer sends `is_published`; the old store would treat a missing value on bundles as a validation error).
+
+## Fix cycle 3
+
+- Bug: the store bundle/membership edit page returned 500 for any record with included EAs (Filament 3.3 cannot resolve `fn ($v)` in `getOptionLabelUsing`). Fixed in `BundleResource.php`: `getOptionLabelUsing(fn ($value) ...)` and also `getSearchResultsUsing(fn (string $search) ...)` (it had `$s`, same bug on search). Audit of all closures in `app/Filament`: the other non-standard parameter names are plain collection/query callbacks, not Filament-injected, so nothing else needed changing.
+- Why the old tests missed it: the label and search are fetched by the browser through the Livewire calls `getFormSelectOptionLabel` / `getFormSelectSearchResults`, not at render time. `test_r1_edit_page_renders_with_included_eas...` (bundle and membership, one page class) now loads the page over HTTP, calls both Livewire methods, then clicks Publish and Unpublish and asserts `is_published` changes. Verified it fails with the old `$v` (BindingResolutionException) and passes with the fix.
+- ea-store: `php artisan test` -> Tests: 200 passed (1066 assertions); `./vendor/bin/pint --test` -> passed. Commit: ff30bf3 fix: bundle edit page 500, Select closures use Filament parameter names.

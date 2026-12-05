@@ -47,3 +47,19 @@ None for redirects: product paths are handled by the existing generic handling. 
   gold-breakout-pro-mt5-v17 -> gold-breakout-pro-mt5, trade-with-pat-mt5-v1142 -> trade-with-pat-mt5, the-invincible-mt5-ea-v122 -> the-invincible-mt5-ea, pink-volume-queen-mt5-v13 -> pink-volume-queen-mt5, 3x-combo-ai-mt5-v32 -> 3x-combo-ai-mt5, qa-hub-images-001-v10 -> qa-hub-images-001.
   Redirects created: 6 rows, `/product/{old}` -> `/product/{new}`, 301 each, for those six paths.
 - Follow-ups left: m3 (re-point absolute/query targets), m4 (5-minute frontend redirect cache warning), m5 (stored markdown links not rewritten), n1, n2.
+
+## Fix cycle 2
+- B1: when neither external_id nor slug matches, the product sync and the set-review sync resolve the active redirect `/product/{payload slug}` to its target product (`Redirect::productBehind`). The product sync accepts it only when that product has no external_id or the same one, then claims it (external_id written, slug and 301 untouched). Test: legacy product (external_id NULL), `--apply`, hub re-sync with the old slug gives one product, 301 still present, external_id set; set-review sync with the old slug twice gives 200 and one set review on the same product. probe3 result: `after hub re-sync: products=3 [gold, gold-v1, legacy-mt5 (external_id ea-hub:ea:5)] redirects=1` (no duplicate, redirect kept).
+- m-A: the command table shows the original slug in "old slug"; asserted in a test on the output.
+- m-B/n3: the legacy-block message names the stored slug (`gold-titan-v10`); asserted.
+- Counts: store 231 passed (1112 assertions), hub 126 passed + 1 skipped (503 assertions); pint --test passed in both.
+- Follow-ups left: m-C, m-D, plus m3, m4, m5, n1, n2 from cycle 1.
+
+## Fix cycle 3
+- R2: one shared guard `Redirect::claimableBehind($slug, $ext)`, used by the product sync and the set-review sync. A redirect hands over a product only when `SlugVersion::strip(payload slug) === product slug` (the version-strip rename) AND the product's external_id is null or equal to the payload's.
+- R1: the set-review sync uses the same guard, so another external_id can never attach to an owned product (its set review stays untouched; the payload gets no product).
+- R3: when the old slug is held by a 301 to a product owned by another external_id, the product sync returns 422 with `suggested_slug` (owner named in the message); nothing is created and the 301 stays.
+- Tests (store SlugVersionTest): R3, R1 and R2 scenarios, plus the cycle 2 legacy rollout test, all pass.
+- The original probe3/probe4 files were no longer in the scratchpad; I wrote `probe34.php` there with the same scenarios. Result: P3 (legacy rollout re-sync) 200, 1 product, external_id set, 301 kept. P4A (other ext, old slug of an owned product) 422, still 1 product, 301 kept. P4C (manual redirect to an unrelated product) 200, unrelated product's external_id stays NULL, the hub EA gets its own product.
+- Counts: store 234 passed (1124 assertions), hub 126 passed + 1 skipped (503 assertions); pint --test passed in both.
+- Follow-ups left: m-C, m-D, m3, m4, m5, n1, n2.

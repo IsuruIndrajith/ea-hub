@@ -156,10 +156,10 @@ class Ea extends Model implements HasMedia
         }
         $suggestion = ucfirst($suggestion);
         if (strcasecmp((string) $other->platform, (string) $platform) === 0) {
-            return "This looks like a new version of the existing EA \"{$other->name}\" (#{$other->id}, version {$other->version}), which already uses the URL slug \"{$base}\". Open that EA and update its version and content instead, so it stays the same product and URL. {$suggestion}";
+            return "This looks like a new version of the existing EA \"{$other->name}\" (#{$other->id}, version {$other->version}), which already uses the URL slug \"{$other->slug}\". Open that EA and update its version and content instead, so it stays the same product and URL. {$suggestion}";
         }
 
-        return "Another EA (\"{$other->name}\", #{$other->id}) already uses the URL slug \"{$base}\". {$suggestion}";
+        return "Another EA (\"{$other->name}\", #{$other->id}) already uses the URL slug \"{$other->slug}\". {$suggestion}";
     }
 
     protected static function booted(): void
