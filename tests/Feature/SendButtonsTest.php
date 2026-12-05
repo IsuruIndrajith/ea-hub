@@ -1,0 +1,193 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Filament\Resources\Eas\Pages\EditEa;
+use App\Filament\Resources\Eas\Pages\ViewEa;
+use App\Models\Ea;
+use App\Models\ProductPage;
+use App\Models\SetReview;
+use App\Models\User;
+use Database\Seeders\RoleSeeder;
+use Filament\Notifications\Livewire\Notifications;
+use Filament\Notifications\NotificationMailbox;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Facades\Http;
+use Livewire\Livewire;
+use Tests\TestCase;
+
+/** 2026-12-ea-send-buttons. Store is faked with Http::fake; records are created per test. */
+class SendButtonsTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private const STORE = 'https://store.test';
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        config(['services.ea_store.url' => self::STORE, 'services.ea_store.token' => 't']);
+        $this->seed(RoleSeeder::class);
+        $u = User::factory()->create();
+        $u->assignRole('editor');
+        $this->actingAs($u);
+    }
+
+    private function ea(array $o = []): Ea
+    {
+        return Ea::factory()->create($o + ['checkout_product_id' => '1261']);
+    }
+
+    private function page(Ea $ea, string $status = 'generated'): ProductPage
+    {
+        return ProductPage::create(['ea_id' => $ea->id, 'status' => $status]);
+    }
+
+    private function open(Ea $ea)
+    {
+        return Livewire::test(ViewEa::class, ['record' => $ea->getRouteKey()]);
+    }
+
+    private const PRICES = ['price_cents' => 9900, 'sale_price_cents' => 4900, 'hue' => 120];
+
+    private function notification(): array
+    {
+        // pulling consumes the notifications: call once per send
+        app(NotificationMailbox::class)->flush();
+        $c = new Notifications;
+        $c->mount();
+        $c->pullNotifications();
+
+        return $c->notifications->last()->toArray();
+    }
+
+    public function test_both_actions_visible_on_view_and_edit(): void
+    {
+        $ea = $this->ea();
+        foreach ([ViewEa::class, EditEa::class] as $page) {
+            Livewire::test($page, ['record' => $ea->getRouteKey()])
+                ->assertActionVisible('send_product_page')->assertActionVisible('send_set_review');
+        }
+    }
+
+    public function test_disabled_without_product_page_or_set_review(): void
+    {
+        $ea = $this->ea();
+        $this->open($ea)->assertActionDisabled('send_product_page')->assertActionDisabled('send_set_review');
+
+        $this->page($ea, 'generating');
+        $this->open($ea->fresh())->assertActionDisabled('send_product_page');
+
+        $ea2 = $this->ea();
+        $this->page($ea2);
+        SetReview::create(['ea_id' => $ea2->id]);
+        $this->open($ea2)->assertActionEnabled('send_product_page')->assertActionEnabled('send_set_review');
+    }
+
+    public function test_product_page_success_marks_sent_records_result_and_links_to_store_admin(): void
+    {
+        Http::fake(['*' => Http::response(['data' => ['id' => 31, 'slug' => 'x'], 'ignored_fields' => ['is_active']])]);
+        $ea = $this->ea();
+        $page = $this->page($ea);
+
+        $this->open($ea)->callAction('send_product_page', self::PRICES)->assertHasNoActionErrors();
+
+        $page->refresh();
+        $this->assertSame('sent', $page->status);
+        $this->assertTrue($page->last_send_ok);
+        $this->assertNotNull($page->last_sent_at);
+        $this->assertSame([9900, 4900, 120], [$page->last_send_price_cents, $page->last_send_sale_price_cents, $page->last_send_hue]);
+        $n = $this->notification();
+        $this->assertSame('Product page sent to Top10EA', $n['title']);
+        $this->assertStringContainsString('is_active', $n['body']);
+        $this->assertSame(self::STORE.'/admin/products/31/edit', $n['actions'][0]['url']);
+        Http::assertSent(fn ($r) => $r['price_cents'] === 9900 && $r['external_id'] === 'ea-hub:ea:'.$ea->id);
+    }
+
+    public function test_form_is_prefilled_from_last_successful_send(): void
+    {
+        $ea = $this->ea();
+        $this->page($ea)->forceFill(['last_send_price_cents' => 9900, 'last_send_sale_price_cents' => 4900, 'last_send_hue' => 120])->save();
+        $this->open($ea)->mountAction('send_product_page')
+            ->assertSchemaStateSet(['price_cents' => 9900, 'sale_price_cents' => 4900, 'hue' => 120]);
+    }
+
+    public function test_frozen_is_reported(): void
+    {
+        Http::fake(['*' => Http::response(['data' => ['id' => 7], 'frozen' => true])]);
+        $ea = $this->ea();
+        $this->page($ea);
+        $this->open($ea)->callAction('send_product_page', self::PRICES);
+        $this->assertStringContainsString('did not change', $this->notification()['body']);
+
+        $review = SetReview::create(['ea_id' => $ea->id]);
+        $this->open($ea->fresh())->callAction('send_set_review');
+        $n = $this->notification();
+        $this->assertStringContainsString('did not change', $n['body']);
+        $this->assertSame(self::STORE.'/admin/set-reviews/7/edit', $n['actions'][0]['url']);
+        $this->assertTrue($review->fresh()->last_send_ok);
+    }
+
+    public function test_set_review_success_sends_set_files(): void
+    {
+        Http::fake(['*' => Http::response(['data' => ['id' => 5]])]);
+        $ea = $this->ea();
+        $review = SetReview::create(['ea_id' => $ea->id]);
+        $review->setFiles()->create(['name' => 'a.set', 'body' => 'x', 'sort_order' => 1]);
+
+        $this->open($ea)->callAction('send_set_review');
+
+        Http::assertSent(fn ($r) => str_ends_with($r->url(), '/api/internal/set-reviews/sync') && $r['content']['set_files'][0]['name'] === 'a.set');
+        $this->assertSame('Set review sent to Top10EA', $this->notification()['title']);
+        $this->assertTrue($review->fresh()->last_send_ok);
+    }
+
+    public function test_failures_show_exact_message_keep_status_and_record_failure(): void
+    {
+        $ea = $this->ea();
+        $page = $this->page($ea, 'sent');
+
+        Http::fake(['*' => Http::response(['message' => 'Slug taken. Suggested free slug: foo-2.', 'suggested_slug' => 'foo-2'], 422)]);
+        $this->open($ea)->callAction('send_product_page', self::PRICES);
+        $n = $this->notification();
+        $this->assertSame('danger', $n['status']);
+        $this->assertSame('Slug taken. Suggested free slug: foo-2.', $n['body']);
+        $page->refresh();
+        $this->assertSame(['sent', false, 'Slug taken. Suggested free slug: foo-2.'], [$page->status, $page->last_send_ok, $page->last_send_message]);
+
+        Http::fake(fn () => throw new ConnectionException('cURL error 7: refused'));
+        $this->open($ea)->callAction('send_product_page', self::PRICES);
+        $this->assertStringContainsString('refused', $this->notification()['body']);
+        $this->assertSame('sent', $page->fresh()->status);
+
+        $review = SetReview::create(['ea_id' => $ea->id]);
+        $this->open($ea->fresh())->callAction('send_set_review');
+        $this->assertSame('danger', $this->notification()['status']);
+        $this->assertFalse($review->fresh()->last_send_ok);
+    }
+
+    public function test_missing_checkout_product_id_is_shown_and_not_sent(): void
+    {
+        config(['checkout.enabled' => true]);
+        Http::fake();
+        $ea = $this->ea(['checkout_product_id' => null]);
+        $page = $this->page($ea);
+
+        $this->open($ea)->callAction('send_product_page', self::PRICES);
+
+        $this->assertSame('Checkout product ID is required before sending.', $this->notification()['body']);
+        $page->refresh();
+        $this->assertSame(['generated', false], [$page->status, $page->last_send_ok]);
+        Http::assertNothingSent();
+    }
+
+    public function test_last_send_is_shown_on_the_view_page(): void
+    {
+        Http::fake(['*' => Http::response(['data' => ['id' => 1]])]);
+        $ea = $this->ea();
+        $this->page($ea);
+        $this->open($ea)->assertSee('Not sent yet')->callAction('send_product_page', self::PRICES);
+        $this->open($ea->fresh())->assertSee('sent ✓');
+    }
+}
