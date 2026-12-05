@@ -182,3 +182,62 @@ Still open from the first review, accepted as follow-ups: m3, m4, m5, n1, n2.
 - No E2E check of the 301, the 200 or the sitemap.
 - Not re-run on MariaDB (the dev handoff reports a run on a throwaway copy).
 - The hub-side REVIEW.md and QA report were committed in 8ec475e. This re-review section is not committed.
+
+---
+
+# Re-review 2 - fix cycle 2 (hub 0dbd2b7, store 62b7c9a) - 2026-12-05
+
+## Verdict: REQUEST CHANGES
+
+B1 is fixed, and so are m-A and m-B/n3. The new `Redirect::productBehind` fallback still has two problems I could exploit. Both are one-line guards (R1, R2).
+
+## Commands run (worktrees)
+```
+ea-store-slug  php artisan test           Tests: 231 passed (1112 assertions)
+ea-store-slug  ./vendor/bin/pint --test   {"result":"passed"}
+ea-hub-slug    php artisan test           Tests: 1 skipped, 126 passed (503 assertions)
+ea-hub-slug    ./vendor/bin/pint --test   {"result":"passed"}
+```
+
+## Previous findings
+- **B1 fixed.** I re-ran `probe3.php`: `after hub re-sync: products=3 [... {"slug":"legacy-mt5","status":"published","external_id":"ea-hub:ea:5"}] redirects=1`. There is no duplicate, the 301 is kept and the product is claimed. The test `test_hub_resync_with_the_old_slug_after_apply_claims_the_same_product` covers it.
+- **m-A fixed.** The command table now shows the original slug (`StripSlugVersions.php:31`). This is asserted in `test_apply_table_shows_old_slug_in_the_old_column`.
+- **m-B/n3 fixed.** The message names the stored slug (`Ea.php:159,162`). This is asserted in EaManagementTest (`URL slug "gold-titan-v10"`).
+
+## productBehind abuse checks (`probe4.php`, in-memory SQLite)
+```
+A product sync by other ext with old slug: 200 | owner ext still: ea-hub:ea:1 | product at owned-v1: [{"id":4,"status":"draft","external_id":"ea-hub:ea:99"}] | 301 /product/owned-v1 still: NO
+B set review sync by other ext: 200 | set review attached to product #5 (owned product is #5)
+C hub sync of 'discontinued' (ext 77): 200 | unrelated product external_id now: 'ea-hub:ea:77'
+D non-product: NULL | stale: NULL
+```
+- **Redirects to non-product paths and stale redirects:** safe. `productBehind` (`Redirect.php:44-50`) accepts only active rows whose target is `/product/{slug}` on our site. If no product has that slug, it returns null. It follows one hop only, which is enough because `productMoved` never leaves chains.
+- **Product sync, payload slug is an old path of a product owned by another external_id (A):** the owned product is **not** claimed (`ProductSyncController.php:91`). See R3 for a side effect.
+
+## Major
+
+**R1. The set review sync claims through a redirect with no ownership check.**
+- Where: `app/Http/Controllers/Api/SetReviewSyncController.php:37-39`.
+- Case B: a payload with `external_id=ea-hub:ea:98` and the old slug of a product owned by `ea-hub:ea:2` is attached to that product. Its unpublished set review is then overwritten (`h1=INJECTED`).
+- Fix: apply the same guard the product sync uses. Accept `productBehind(...)` only when its `external_id` is null or equal to the payload's. Add a test for case B.
+
+**R2. A manual redirect hands an unrelated product, with no external_id, to a hub EA permanently.**
+- Where: `ProductSyncController.php:88-91` and `Redirect.php:44`.
+- Case C: an admin redirects `/product/discontinued` to `/product/unrelated`, which is normal SEO practice for a retired EA. The hub then re-syncs the retired EA with slug `discontinued`.
+- What happens: the unrelated product gets `external_id=ea-hub:ea:77`, and its content is overwritten if it is a draft. Its real hub EA then gets a 422 on every sync.
+- Every product on the current dev data has no external_id after the migration, so the window covers the whole catalogue until each EA has re-synced once.
+- Fix: claim an unowned product through a redirect only when that redirect is the version-strip rename this change creates, that is `SlugVersion::strip($data['slug']) === $moved->slug`. Otherwise treat the case as no match. Apply the same rule in the set review sync. Add a test for case C.
+
+## Minor
+
+**R3. Another EA can take over an old URL by syncing its slug.**
+- Case A: when another external_id sends a slug that is the old path of an owned product, the sync treats it as "no match". It creates a new draft at that slug, and the M3 `created` hook deletes the owner's 301.
+- Impact: the old URL of a live product 404s until someone notices.
+- Fix: in `match()`, return `false` (422 with `suggested_slug`) when `productBehind` finds a product owned by a different external_id. It can share one guard with R2.
+
+## Still open, accepted as follow-ups
+m3, m4, m5, n1, n2 from cycle 1, and m-C and m-D from QA.
+
+## Not reviewed
+- No E2E or MariaDB re-run in this cycle.
+- `probe4.php` builds its payloads with a PHP array union, so every product in it is named "X". This does not affect the ownership results.
