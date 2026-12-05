@@ -12,8 +12,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
+use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class Ea extends Model implements HasMedia
 {
@@ -99,6 +101,18 @@ class Ea extends Model implements HasMedia
     {
         $this->attributes['vendor_link'] = $value;
         $this->attributes['vendor_url'] = $value;
+    }
+
+    public function registerMediaConversions(?Media $media = null): void
+    {
+        // Resized copy sent to the store; non-queued so it exists as soon as the upload finishes.
+        $this->addMediaConversion('web')->fit(Fit::Max, 1600, null)->keepOriginalImageFormat()->nonQueued();
+    }
+
+    /** URL sent to the store: the resized conversion when generated, else the original. */
+    public static function storeUrl(Media $m): string
+    {
+        return $m->hasGeneratedConversion('web') ? $m->getUrl('web') : $m->getUrl();
     }
 
     public function registerMediaCollections(): void
