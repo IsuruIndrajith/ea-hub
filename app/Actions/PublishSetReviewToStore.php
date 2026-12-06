@@ -21,7 +21,7 @@ class PublishSetReviewToStore
      *
      * @throws RuntimeException
      */
-    public function run(Ea $ea, bool $isPublished = false): array
+    public function run(Ea $ea): array
     {
         $ea->loadMissing([
             'setReview.images',

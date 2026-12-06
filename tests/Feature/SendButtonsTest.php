@@ -115,25 +115,24 @@ class SendButtonsTest extends TestCase
             ->assertSchemaStateSet(['price_cents' => 9900, 'sale_price_cents' => 4900, 'hue' => 120]);
     }
 
-    public function test_frozen_is_reported_as_not_changed_and_keeps_status(): void
+    public function test_pending_draft_is_success_and_never_says_move_back_to_draft(): void
     {
-        Http::fake(['*' => Http::response(['data' => ['id' => 7], 'frozen' => true])]);
+        Http::fake(['*' => Http::response(['pending_draft' => true, 'draft_id' => 3, 'data' => ['id' => 7]])]);
         $ea = $this->ea();
         $page = $this->page($ea);
         $this->open($ea)->callAction('send_product_page', self::PRICES);
         $n = $this->notification();
-        $this->assertSame('Not changed in Top10EA', $n['title']);
-        $this->assertStringContainsString('move it back to draft', $n['body']);
+        $this->assertSame('Sent as a new draft in the content editor', $n['title']);
+        $this->assertStringNotContainsString('move it back to draft', (string) ($n['body'] ?? ''));
         $page->refresh();
-        $this->assertSame(['generated', null], [$page->status, $page->last_send_ok]);
-        $this->open($ea)->assertSee('not changed (in review/published)')->assertDontSee('sent ✓');
+        $this->assertSame(['sent', true], [$page->status, $page->last_send_ok]);
 
         $review = SetReview::create(['ea_id' => $ea->id]);
         $this->open($ea->fresh())->callAction('send_set_review');
         $n = $this->notification();
-        $this->assertSame('Not changed in Top10EA', $n['title']);
+        $this->assertSame('Sent as a new draft in the content editor', $n['title']);
         $this->assertSame(self::STORE.'/admin/set-reviews/7/edit', $n['actions'][0]['url']);
-        $this->assertNull($review->fresh()->last_send_ok);
+        $this->assertTrue($review->fresh()->last_send_ok);
     }
 
     public function test_failed_image_copies_are_a_warning_not_a_success(): void

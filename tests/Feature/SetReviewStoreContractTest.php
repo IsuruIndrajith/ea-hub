@@ -59,17 +59,16 @@ class SetReviewStoreContractTest extends TestCase
             && ! array_key_exists('status', $r->data()));
     }
 
-    public function test_frozen_response_is_reported_as_not_changed(): void
+    public function test_pending_draft_response_is_reported_as_success(): void
     {
-        Http::fake(['*' => Http::response(['data' => ['id' => 7], 'frozen' => true])]);
+        Http::fake(['*' => Http::response(['data' => ['id' => 7], 'pending_draft' => true])]);
         $ea = Ea::factory()->create(['checkout_product_id' => '1261']);
         $review = SetReview::create(['ea_id' => $ea->id]);
 
         $this->send($ea);
 
-        $this->assertSame('Not changed in Top10EA', $this->notification()['title']);
-        $this->assertNull($review->fresh()->last_send_ok);
-        Livewire::test(ViewEa::class, ['record' => $ea->getRouteKey()])->assertSee('not changed (in review/published)');
+        $this->assertSame('Sent as a new draft in the content editor', $this->notification()['title']);
+        $this->assertTrue($review->fresh()->last_send_ok);
     }
 
     public function test_422_product_not_found_is_reported_with_the_store_message(): void

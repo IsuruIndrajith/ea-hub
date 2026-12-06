@@ -92,12 +92,9 @@ trait SendsToStore
         try {
             $result = $send();
 
-            $frozen = ! empty($result['frozen']);
+            $pending = ! empty($result['pending_draft']);
             $failedImages = (int) ($result['images']['failed'] ?? 0);
             $notes = [];
-            if ($frozen) {
-                $notes[] = 'It is already in review or published there; move it back to draft to update it.';
-            }
             if ($failedImages > 0) {
                 $notes[] = "Sent, but {$failedImages} image(s) could not be copied to Top10EA. The store still links to the hub copy. Resend after fixing image access.";
             }
@@ -105,17 +102,16 @@ trait SendsToStore
                 $notes[] = 'Ignored fields: '.implode(', ', (array) $result['ignored_fields']).'.';
             }
 
-            // Frozen: nothing changed in the store, so the hub status stays as it is (ok = null means "not changed").
             // Status becomes sent only if nobody edited the row while the send was running.
             $edited = $row && $row->newQuery()->whereKey($row->getKey())->value('updated_at') != $before;
             $row?->forceFill([
                 'last_sent_at' => now(),
-                'last_send_ok' => $frozen ? null : true,
+                'last_send_ok' => true,
                 'last_send_message' => mb_substr(implode(' ', $notes), 0, 500) ?: null,
-            ] + ($frozen || $edited ? [] : $onSuccess))->saveQuietly();
+            ] + ($edited ? [] : $onSuccess))->saveQuietly();
 
             $notification = Notification::make()
-                ->title($frozen ? 'Not changed in Top10EA' : ($failedImages > 0 ? "{$label} sent with a problem" : "{$label} sent to Top10EA"))
+                ->title($pending ? 'Sent as a new draft in the content editor' : ($failedImages > 0 ? "{$label} sent with a problem" : "{$label} sent to Top10EA"))
                 ->body($notes ? implode("\n", $notes) : null)
                 ->{$notes ? 'warning' : 'success'}()->persistent();
             if ($id = (int) ($result['data']['id'] ?? 0)) {
