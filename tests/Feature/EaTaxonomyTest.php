@@ -100,7 +100,7 @@ class EaTaxonomyTest extends TestCase
         $group = 'tax_group_'.EaCategory::where('slug', 'forex-ea')->value('id');
         $gold = CurrencyPair::where('slug', 'xauusd')->value('id');
         $eur = CurrencyPair::where('slug', 'eurusd')->value('id');
-        $new = CurrencyPair::create(['symbol' => 'USDJPY', 'slug' => 'usdjpy', 'sort_order' => 70]);
+        $new = CurrencyPair::create(['symbol' => 'USDCHF', 'slug' => 'usdchf', 'sort_order' => 70]);
 
         Livewire::test(EditEa::class, ['record' => $ea->getRouteKey()])
             ->fillForm([

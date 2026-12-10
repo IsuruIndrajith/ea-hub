@@ -73,7 +73,7 @@ return new class extends Migration
             ]);
         }
 
-        foreach (['XAUUSD' => 10, 'BTCUSD' => 20, 'EURUSD' => 30, 'GBPUSD' => 40, 'AUDCAD' => 50, 'XAGUSD' => 60] as $symbol => $sort) {
+        foreach (['XAUUSD' => 10, 'BTCUSD' => 20, 'EURUSD' => 30, 'GBPUSD' => 40, 'AUDCAD' => 50, 'USDJPY' => 60] as $symbol => $sort) {
             $slug = strtolower($symbol);
             if (! DB::table('currency_pairs')->where('slug', $slug)->exists()) {
                 DB::table('currency_pairs')->insert([
