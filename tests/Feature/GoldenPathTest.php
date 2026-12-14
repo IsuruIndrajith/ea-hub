@@ -68,6 +68,7 @@ class GoldenPathTest extends TestCase
     public function test_stage2a_generate_product_page_with_mocked_deepseek(): void
     {
         $ea = Ea::create([
+            'vendor_description' => 'Vendor page text.',
             'name' => 'QA Test EA 001',
             'version' => 'v1.0',
             'platform' => 'MT5',
@@ -121,6 +122,7 @@ class GoldenPathTest extends TestCase
             'supported_pairs' => ['XAUUSD'],
             'primary_keywords' => ['gold ea', 'qa test'],
         ]);
+        SetReview::create(['ea_id' => $ea->id, 'vendor_docs' => 'Lots=0.1']);
 
         $fixture = json_decode(
             file_get_contents(base_path('tests/fixtures/set_review_generated.json')),
@@ -317,7 +319,7 @@ class GoldenPathTest extends TestCase
 
     public function test_markdown_fences_are_stripped_before_json_decode(): void
     {
-        $ea = Ea::factory()->create();
+        $ea = Ea::factory()->create(['vendor_description' => 'Vendor page text.']);
 
         PromptTemplate::create([
             'type' => GeneratedContent::TYPE_PRODUCT_PAGE,
@@ -344,6 +346,7 @@ class GoldenPathTest extends TestCase
     public function test_placeholder_substitution_replaces_ea_name_and_keywords(): void
     {
         $ea = Ea::create([
+            'vendor_description' => 'Vendor page text.',
             'name' => 'Gold Titan EA',
             'version' => 'v2.0',
             'platform' => 'MT5',
@@ -383,7 +386,7 @@ class GoldenPathTest extends TestCase
 
     public function test_non_json_deepseek_response_throws_json_exception(): void
     {
-        $ea = Ea::factory()->create();
+        $ea = Ea::factory()->create(['vendor_description' => 'Vendor page text.']);
 
         PromptTemplate::create([
             'type' => GeneratedContent::TYPE_PRODUCT_PAGE,
@@ -406,7 +409,7 @@ class GoldenPathTest extends TestCase
 
     public function test_deepseek_connection_exception_propagates(): void
     {
-        $ea = Ea::factory()->create();
+        $ea = Ea::factory()->create(['vendor_description' => 'Vendor page text.']);
 
         PromptTemplate::create([
             'type' => GeneratedContent::TYPE_PRODUCT_PAGE,

@@ -17,7 +17,7 @@ class SetReviewForm
             ->components([
                 Section::make('EA and source evidence')->columns(2)->schema([
                     Select::make('ea_id')->relationship('ea', 'name')->searchable()->preload()->required()->unique(ignoreRecord: true),
-                    Textarea::make('vendor_docs'), Textarea::make('config_notes'),
+                    Textarea::make('vendor_docs')->helperText('Paste the .set file text or the vendor settings documentation here. Required (or Config notes) before generating.'), Textarea::make('config_notes'),
                     TextInput::make('focus_keyword'), TagsInput::make('secondary_keywords'), TextInput::make('search_intent'),
                     TextInput::make('meta_title_1'), TextInput::make('meta_title_2'), TextInput::make('meta_title_3'),
                     TextInput::make('recommended_meta_title'), Textarea::make('meta_description'),

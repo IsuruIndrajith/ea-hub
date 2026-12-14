@@ -54,6 +54,12 @@ class EaForm
                         TextInput::make('developer_profile_link')->label('Developer profile URL')->nullable()->url()->maxLength(255),
                         TagsInput::make('primary_keywords')->nullable()->rules(['nullable', 'array'])->columnSpanFull(),
                         TagsInput::make('secondary_keywords')->columnSpanFull(),
+                        Textarea::make('vendor_description')->label('Vendor description (paste from vendor page)')
+                            ->helperText('Required to generate the product page. The AI uses only what is written here.')
+                            ->rows(8)->nullable()->columnSpanFull(),
+                        Textarea::make('review_notes')->label('Top10EA review notes: own backtest/demo observations, verdict')
+                            ->helperText('Optional. Passed to the AI as our own findings.')
+                            ->rows(5)->nullable()->columnSpanFull(),
                     ]),
                 Section::make('Categories and pairs')
                     ->description('Tick every category and currency pair this EA belongs to. These are sent to Top10EA when you send the EA.')

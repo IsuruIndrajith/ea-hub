@@ -27,6 +27,8 @@ class GenerateEaContent
             throw new RuntimeException("No active prompt template found for type: {$type}.");
         }
 
+        $this->guardInputs($ea, $type);
+
         // Product pages show `generating` during the AI call and return to their previous status on failure.
         $page = $type === GeneratedContent::TYPE_PRODUCT_PAGE ? ProductPage::where('ea_id', $ea->id)->first() : null;
         $previous = $page?->status;
@@ -53,6 +55,12 @@ class GenerateEaContent
             throw $e;
         }
 
+        if (is_array($decoded) && array_key_exists('error', $decoded)) {
+            $page?->update(['status' => $previous]);
+
+            throw new RuntimeException('Generation refused by the model: '.(is_scalar($decoded['error']) ? $decoded['error'] : json_encode($decoded['error'])));
+        }
+
         $gen = GeneratedContent::updateOrCreate(
             ['ea_id' => $ea->id, 'type' => $type],
             ['content' => $decoded],
@@ -61,6 +69,64 @@ class GenerateEaContent
         $this->applyDraft($ea, $type, $decoded);
 
         return $gen;
+    }
+
+    private function guardInputs(Ea $ea, string $type): void
+    {
+        if ($type === GeneratedContent::TYPE_PRODUCT_PAGE && blank($ea->vendor_description)) {
+            throw new RuntimeException('Paste the vendor description first');
+        }
+
+        if ($type === GeneratedContent::TYPE_SET_REVIEW) {
+            $ea->loadMissing('setReview');
+
+            if (blank($this->setFileData($ea)) && blank($ea->setReview?->vendor_docs) && blank($ea->setReview?->config_notes)) {
+                throw new RuntimeException('Add SET file contents to Vendor docs or Config notes before generating');
+            }
+        }
+    }
+
+    private function setFileData(Ea $ea): string
+    {
+        if (! $ea->setReview) {
+            return '';
+        }
+
+        return $ea->setReview->setFiles()->get()->map(function ($f) {
+            $lines = ['SET file: '.$f->name];
+            foreach (['purpose', 'differences', 'limitations'] as $col) {
+                if (filled($f->$col)) {
+                    $lines[] = ucfirst($col).': '.$f->$col;
+                }
+            }
+            foreach (['values', 'groups', 'risk_params'] as $col) {
+                if (filled($f->$col)) {
+                    $lines[] = ucfirst(str_replace('_', ' ', $col)).': '.json_encode($f->$col, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+                }
+            }
+            foreach ($f->parameters as $p) {
+                $lines[] = "Parameter {$p->name} = {$p->value}".($p->group ? " (group: {$p->group})" : '');
+            }
+
+            return implode("\n", $lines);
+        })->join("\n\n");
+    }
+
+    private function eaSpecs(Ea $ea): string
+    {
+        $fields = [
+            'Supported pairs' => is_array($ea->supported_pairs) ? implode(', ', $ea->supported_pairs) : $ea->supported_pairs,
+            'Recommended timeframe' => $ea->recommended_timeframe,
+            'Strategy type' => $ea->strategy_type,
+            'Account type' => $ea->account_type,
+            'Minimum deposit' => $ea->min_deposit,
+            'Recommended deposit' => $ea->recommended_deposit,
+            'Recommended leverage' => $ea->recommended_leverage,
+            'VPS requirement' => $ea->vps_requirement,
+            'Version' => $ea->version,
+        ];
+
+        return collect($fields)->filter(fn ($v) => filled($v))->map(fn ($v, $k) => "{$k}: {$v}")->join("\n");
     }
 
     private function applyDraft(Ea $ea, string $type, array $decoded): void
@@ -134,10 +200,12 @@ class GenerateEaContent
             ->map(fn ($s) => 'URL: '.$s->url.($s->notes ? ' | Notes: '.$s->notes : ''))
             ->join("\n");
 
-        $suppliedImages = $ea->getMedia('live_signal_images')
-            ->merge($ea->getMedia('myfxbook_review_images'))
-            ->merge($ea->getMedia('other_result_images'))
-            ->map(fn ($m) => $m->getUrl())
+        $suppliedImages = collect([
+            'live_signal_images' => 'live_signal',
+            'myfxbook_review_images' => 'myfxbook_review',
+            'other_result_images' => 'other_result',
+        ])->flatMap(fn ($type, $collection) => $ea->getMedia($collection)
+            ->map(fn ($m) => $m->getUrl().' | type: '.$type.' | note: '))
             ->join("\n");
 
         $setFileScreenshots = $ea->getMedia('set_file_images')
@@ -145,7 +213,8 @@ class GenerateEaContent
             ->join("\n");
 
         $setFileNames = $ea->getMedia('set_file_images')
-            ->map(fn ($m) => $m->file_name)
+            // Spatie `name` is the uploaded original name without extension; `file_name` is hashed.
+            ->map(fn ($m) => $m->name.'.'.pathinfo($m->file_name, PATHINFO_EXTENSION))
             ->join(', ');
 
         $replacements = [
@@ -161,10 +230,12 @@ class GenerateEaContent
             '{{myfxbook_signals}}' => $myfxbookSignals,
             '{{mql5_signals}}' => $mql5Signals,
             '{{supplied_images}}' => $suppliedImages,
-            '{{supplied_contents}}' => '',
+            '{{supplied_contents}}' => $ea->vendor_description ?? '',
+            '{{ea_specs}}' => $this->eaSpecs($ea),
+            '{{review_notes}}' => $ea->review_notes ?? '',
             '{{set_file_screenshots}}' => $setFileScreenshots,
             '{{set_file_names}}' => $setFileNames,
-            '{{set_file_data}}' => '',
+            '{{set_file_data}}' => $this->setFileData($ea),
             '{{vendor_docs}}' => $ea->setReview?->vendor_docs ?? '',
             '{{config_notes}}' => $ea->setReview?->config_notes ?? '',
         ];

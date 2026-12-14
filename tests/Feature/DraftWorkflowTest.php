@@ -43,7 +43,7 @@ class DraftWorkflowTest extends TestCase
 
     private function page(string $status, array $o = []): ProductPage
     {
-        return ProductPage::create($o + ['ea_id' => Ea::factory()->create(['checkout_product_id' => '1261'])->id, 'status' => $status]);
+        return ProductPage::create($o + ['ea_id' => Ea::factory()->create(['checkout_product_id' => '1261', 'vendor_description' => 'Vendor page text.'])->id, 'status' => $status]);
     }
 
     // ─── AC2 migration ───────────────────────────────────────────────────────
