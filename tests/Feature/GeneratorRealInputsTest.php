@@ -66,6 +66,36 @@ class GeneratorRealInputsTest extends TestCase
         $this->assertMatchesRegularExpression('/\| type: live_signal \| note: \n.*\| type: myfxbook_review \| note: \n.*\| type: other_result \| note: \]/', $box->prompt);
     }
 
+    public function test_image_notes_use_names_and_skip_unnamed_and_sanitise(): void
+    {
+        $this->template('product_page', 'I[{{supplied_images}}]');
+        $ea = Ea::factory()->create(['vendor_description' => 'x']);
+        $ea->addMedia(UploadedFile::fake()->image('a.png'))->usingName('Fixed Lot Backtest')->toMediaCollection('live_signal_images');
+        $ea->addMedia(UploadedFile::fake()->image('b.png'))->toMediaCollection('live_signal_images');
+        $ea->addMedia(UploadedFile::fake()->image('c.png'))->usingName("Bad | name\r\nsecond line")->toMediaCollection('other_result_images');
+        $box = $this->capture();
+
+        app(GenerateEaContent::class)->run($ea, 'product_page');
+
+        $lines = explode("\n", trim(substr($box->prompt, 2, -1)));
+        $this->assertCount(3, $lines);
+        $this->assertStringEndsWith('| type: live_signal | note: Fixed Lot Backtest', $lines[0]);
+        $this->assertStringEndsWith('| type: live_signal | note: ', $lines[1]);
+        $this->assertStringEndsWith('| type: other_result | note: Bad name second line', $lines[2]);
+    }
+
+    public function test_vendor_description_placeholder_text_is_passed_literally(): void
+    {
+        $this->template('product_page', 'C[{{supplied_contents}}] S[{{ea_specs}}]');
+        $ea = Ea::factory()->create(['vendor_description' => 'see {{ea_specs}}', 'supported_pairs' => ['XAUUSD']]);
+        $box = $this->capture();
+
+        app(GenerateEaContent::class)->run($ea, 'product_page');
+
+        $this->assertStringContainsString('C[see {{ea_specs}}]', $box->prompt);
+        $this->assertStringContainsString('Supported pairs: XAUUSD', $box->prompt);
+    }
+
     public function test_set_review_placeholders_use_original_names_and_set_file_rows(): void
     {
         $this->template('set_review', 'N[{{set_file_names}}] D[{{set_file_data}}]');
