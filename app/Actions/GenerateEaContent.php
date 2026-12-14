@@ -9,6 +9,7 @@ use App\Models\PromptTemplate;
 use App\Models\SetReview;
 use App\Services\DeepSeekClient;
 use RuntimeException;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class GenerateEaContent
 {
@@ -205,7 +206,7 @@ class GenerateEaContent
             'myfxbook_review_images' => 'myfxbook_review',
             'other_result_images' => 'other_result',
         ])->flatMap(fn ($type, $collection) => $ea->getMedia($collection)
-            ->map(fn ($m) => $m->getUrl().' | type: '.$type.' | note: '))
+            ->map(fn ($m) => $m->getUrl().' | type: '.$type.' | note: '.$this->imageNote($m)))
             ->join("\n");
 
         $setFileScreenshots = $ea->getMedia('set_file_images')
@@ -240,6 +241,19 @@ class GenerateEaContent
             '{{config_notes}}' => $ea->setReview?->config_notes ?? '',
         ];
 
-        return str_replace(array_keys($replacements), array_values($replacements), $template);
+        return strtr($template, $replacements);
+    }
+
+    /** The editor-given media name; empty when never renamed (name == file base name) or blank. */
+    private function imageNote(Media $m): string
+    {
+        $name = trim($m->name);
+
+        if ($name === pathinfo($m->file_name, PATHINFO_FILENAME)) {
+            return '';
+        }
+
+        // `|` and line breaks would break the `URL | type | note` line format.
+        return trim(preg_replace('/\s+/', ' ', str_replace('|', ' ', $name)));
     }
 }
