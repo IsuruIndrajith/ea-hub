@@ -33,6 +33,7 @@ class Ea extends Model implements HasMedia
         'developer_background', 'myfxbook_link', 'myfxbook_gain', 'product_type',
         'primary_keywords', 'secondary_keywords', 'developer_profile_link', 'created_by', 'updated_by',
         'checkout_product_id', 'checkout_variation_id', 'checkout_notes',
+        'vendor_description', 'review_notes',
     ];
 
     protected $casts = [
