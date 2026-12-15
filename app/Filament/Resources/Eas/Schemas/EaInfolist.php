@@ -17,6 +17,8 @@ class EaInfolist
                 TextEntry::make('developer_name'),
                 TextEntry::make('developer_profile_link')->label('Developer profile')->url(fn ($record) => $record->developer_profile_link)->openUrlInNewTab()->hidden(fn ($record) => blank($record->developer_profile_link)),
                 TextEntry::make('platform'),
+                TextEntry::make('vendor_description')->hidden(fn ($record) => blank($record->vendor_description)),
+                TextEntry::make('review_notes')->hidden(fn ($record) => blank($record->review_notes)),
                 TextEntry::make('primary_keywords')->badge(),
                 TextEntry::make('secondary_keywords')->badge(),
                 TextEntry::make('signals.url')->label('Signals')->listWithLineBreaks(),
