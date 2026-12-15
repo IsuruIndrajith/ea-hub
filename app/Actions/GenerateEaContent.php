@@ -228,6 +228,7 @@ class GenerateEaContent
             '{{developer_background}}' => $ea->developer_background ?? '',
             '{{platform}}' => $ea->platform ?? '',
             '{{product_page_url}}' => $ea->product_page_url ?? '',
+            '{{top10ea_product_url}}' => rtrim(config('services.frontend.url'), '/').'/product/'.$ea->slug,
             '{{myfxbook_signals}}' => $myfxbookSignals,
             '{{mql5_signals}}' => $mql5Signals,
             '{{supplied_images}}' => $suppliedImages,
