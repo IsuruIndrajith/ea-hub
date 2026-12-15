@@ -41,6 +41,10 @@ return [
         'model' => env('DEEPSEEK_MODEL', 'deepseek-chat'),
     ],
 
+    'frontend' => [
+        'url' => env('FRONTEND_URL', 'https://top10ea.com'),
+    ],
+
     'ea_store' => [
         'url' => env('STORE_API_URL', ''),
         'token' => env('STORE_API_TOKEN', ''),

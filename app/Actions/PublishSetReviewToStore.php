@@ -59,6 +59,8 @@ class PublishSetReviewToStore
             'load_set_steps' => $this->normalizeLoadSetSteps($setReview->load_set_steps),
             // detailed_parameter_analysis is not stored on the model; read from generated draft.
             'detailed_parameter_analysis' => $genCt['detailed_parameter_analysis'] ?? null,
+            // Editor value wins; fall back to the generated draft (list of objects, sent raw).
+            'important_parameters' => $setReview->important_parameters ?: ($genCt['important_parameters'] ?? null),
             'set_files' => $this->resolveSetFiles($setReview, $genCt),
             'faqs' => $this->resolveFaqs($setReview, $genCt),
             'images' => $this->resolveImages($setReview, $ea),
