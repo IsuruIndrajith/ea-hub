@@ -78,4 +78,22 @@ class SetReviewParamsProductUrlTest extends TestCase
 
         $this->assertStringContainsString('T[https://top10ea.com/product/'.$ea->slug.'] P[https://vendor.test/p]', $box->prompt);
     }
+
+    public function test_empty_frontend_url_falls_back_to_top10ea(): void
+    {
+        config(['services.frontend.url' => '']);
+        PromptTemplate::create(['type' => 'product_page', 'name' => 'default', 'body' => 'T[{{top10ea_product_url}}]', 'is_active' => true]);
+        $ea = Ea::factory()->create(['vendor_description' => 'x']);
+        $box = new \stdClass;
+        $this->mock(DeepSeekClient::class)->shouldReceive('chat')->once()
+            ->andReturnUsing(function ($p) use ($box) {
+                $box->prompt = $p;
+
+                return '{"short_description":"x"}';
+            });
+
+        app(GenerateEaContent::class)->run($ea, 'product_page');
+
+        $this->assertStringContainsString('T[https://top10ea.com/product/'.$ea->slug.']', $box->prompt);
+    }
 }
