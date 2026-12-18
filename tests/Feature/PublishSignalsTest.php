@@ -26,4 +26,17 @@ class PublishSignalsTest extends TestCase
 
         Http::assertSent(fn ($r) => $r['signals'] === [['mql5_signal_id' => 2395236], ['mql5_signal_id' => 2351091]]);
     }
+
+    public function test_unparseable_urls_give_empty_signals(): void
+    {
+        config(['services.ea_store.url' => 'https://store.test', 'services.ea_store.token' => 't', 'checkout.enabled' => false]);
+        Http::fake(['*' => Http::response(['data' => ['id' => 1]], 201)]);
+        $ea = Ea::factory()->create();
+        $ea->signals()->create(['type' => 'mql5', 'url' => 'https://www.mql5.com/en/users/someone']);
+        $ea->signals()->create(['type' => 'mql5', 'url' => 'https://www.mql5.com/en/signals/12345678901234567890']);
+
+        app(PublishToStore::class)->run($ea, ['price_cents' => 100, 'sale_price_cents' => 100]);
+
+        Http::assertSent(fn ($r) => $r['signals'] === []);
+    }
 }

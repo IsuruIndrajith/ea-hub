@@ -110,7 +110,7 @@ class PublishToStore
     private function mql5Signals(Ea $ea): array
     {
         return $ea->signals()->where('type', 'mql5')->pluck('url')
-            ->map(fn ($u) => preg_match('#/signals/(\d+)#', (string) $u, $m) ? (int) $m[1] : null)
+            ->map(fn ($u) => preg_match('#/signals/(\d{1,12})(?!\d)#', (string) $u, $m) ? (int) $m[1] : null)
             ->filter()->unique()->map(fn ($id) => ['mql5_signal_id' => $id])->values()->all();
     }
 
