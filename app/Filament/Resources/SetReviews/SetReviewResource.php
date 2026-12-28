@@ -8,7 +8,6 @@ use App\Filament\Resources\SetReviews\Pages\ListSetReviews;
 use App\Filament\Resources\SetReviews\Pages\ViewSetReview;
 use App\Filament\Resources\SetReviews\RelationManagers\FaqsRelationManager;
 use App\Filament\Resources\SetReviews\RelationManagers\ImagesRelationManager;
-use App\Filament\Resources\SetReviews\RelationManagers\InternalLinksRelationManager;
 use App\Filament\Resources\SetReviews\RelationManagers\SetFilesRelationManager;
 use App\Filament\Resources\SetReviews\Schemas\SetReviewForm;
 use App\Filament\Resources\SetReviews\Schemas\SetReviewInfolist;
@@ -51,7 +50,6 @@ class SetReviewResource extends Resource
             FaqsRelationManager::class,
             SetFilesRelationManager::class,
             ImagesRelationManager::class,
-            InternalLinksRelationManager::class,
         ];
     }
 

@@ -70,7 +70,7 @@ class EaForm
                             ->columns(3)->columnSpanFull(),
                     ]),
                 Section::make('Signals')->schema([
-                    Repeater::make('signals')->relationship()->deletable(fn () => auth()->user()?->hasRole('admin') ?? false)->schema([
+                    Repeater::make('signals')->relationship()->defaultItems(0)->deletable(fn () => auth()->user()?->hasRole('admin') ?? false)->schema([
                         Select::make('type')->options(['mql5' => 'MQL5', 'myfxbook' => 'MyFxBook'])->required(),
                         TextInput::make('url')->url()->required()->rules([
                             function (Get $get) {

@@ -16,6 +16,7 @@ class SetReviewInfolist
                 TextEntry::make('seo_introduction')->columnSpanFull(), TextEntry::make('final_verdict')->columnSpanFull(),
                 TextEntry::make('status')->badge()->color(fn ($state) => match ($state) {
                     'generated' => 'info',
+                    'sent' => 'success',
                     'in_review' => 'warning',
                     'published' => 'success',
                     default => 'gray',
