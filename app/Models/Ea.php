@@ -57,6 +57,12 @@ class Ea extends Model implements HasMedia
         return $this->belongsToMany(CurrencyPair::class, 'currency_pair_ea');
     }
 
+    /** Symbols ticked on the form; EAs from before the tick boxes fall back to the old text column. */
+    public function pairSymbols(): array
+    {
+        return $this->currencyPairs->where('is_active', true)->sortBy('sort_order')->pluck('symbol')->values()->all() ?: ($this->supported_pairs ?? []);
+    }
+
     public function setReview(): HasOne
     {
         return $this->hasOne(SetReview::class);

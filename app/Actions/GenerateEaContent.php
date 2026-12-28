@@ -8,6 +8,7 @@ use App\Models\ProductPage;
 use App\Models\PromptTemplate;
 use App\Models\SetReview;
 use App\Services\DeepSeekClient;
+use App\Support\DraftImages;
 use RuntimeException;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
@@ -61,6 +62,8 @@ class GenerateEaContent
 
             throw new RuntimeException('Generation refused by the model: '.(is_scalar($decoded['error']) ? $decoded['error'] : json_encode($decoded['error'])));
         }
+
+        $decoded = DraftImages::onlyFrom($decoded, $ea->media()->get());
 
         $gen = GeneratedContent::updateOrCreate(
             ['ea_id' => $ea->id, 'type' => $type],
@@ -116,7 +119,7 @@ class GenerateEaContent
     private function eaSpecs(Ea $ea): string
     {
         $fields = [
-            'Supported pairs' => is_array($ea->supported_pairs) ? implode(', ', $ea->supported_pairs) : $ea->supported_pairs,
+            'Supported pairs' => implode(', ', $ea->pairSymbols()),
             'Recommended timeframe' => $ea->recommended_timeframe,
             'Strategy type' => $ea->strategy_type,
             'Account type' => $ea->account_type,

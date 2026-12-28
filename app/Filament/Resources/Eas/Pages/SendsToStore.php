@@ -15,6 +15,8 @@ use Illuminate\Validation\ValidationException;
 /** The two synchronous "send to Top10EA" header actions, shared by the EA View and Edit pages. */
 trait SendsToStore
 {
+    private const REPLACES = 'If a draft is already waiting there, this replaces its text, including edits made in Top10EA. Pictures added there are kept.';
+
     /** @return array<int, Action> */
     protected function sendActions(): array
     {
@@ -28,25 +30,19 @@ trait SendsToStore
                 ->color('success')
                 ->disabled($noPage)
                 ->tooltip(fn () => $noPage() ? 'Generate the product page first' : null)
-                ->modalDescription('Sends the product page (content, SEO title, meta description, images and suggested slug) to Top10EA as a draft. It is reviewed and published there.')
+                ->modalDescription('Sends the product page (content, SEO title, meta description, images and suggested slug) to Top10EA as a draft. It is reviewed and published there. '.self::REPLACES)
                 ->fillForm(fn () => [
                     'price_cents' => $this->record->productPage?->last_send_price_cents,
                     'sale_price_cents' => $this->record->productPage?->last_send_sale_price_cents,
-                    'hue' => $this->record->productPage?->last_send_hue ?? 60,
                 ])
                 ->form([
-                    TextInput::make('price_cents')->label('Original price (cents)')
-                        ->helperText('e.g. 84900 = $849.00')->numeric()->required()->minValue(0)->maxValue(99999999),
-                    TextInput::make('sale_price_cents')->label('Sale price (cents)')
-                        ->helperText('e.g. 4999 = $49.99')->numeric()->required()->minValue(0)->maxValue(99999999),
-                    TextInput::make('hue')->label('Card colour hue (0–360)')
-                        ->numeric()->minValue(0)->maxValue(360)->default(60),
+                    self::price('price_cents', 'Original price (USD)'),
+                    self::price('sale_price_cents', 'Sale price (USD)'),
                 ])
                 ->action(function (array $data): void {
                     $overrides = [
                         'price_cents' => (int) $data['price_cents'],
                         'sale_price_cents' => (int) $data['sale_price_cents'],
-                        'hue' => (int) $data['hue'],
                     ];
                     $this->sendToStore(
                         'Product page',
@@ -57,7 +53,6 @@ trait SendsToStore
                             'status' => 'sent', // only on success
                             'last_send_price_cents' => $overrides['price_cents'],
                             'last_send_sale_price_cents' => $overrides['sale_price_cents'],
-                            'last_send_hue' => $overrides['hue'],
                         ],
                     );
                 }),
@@ -69,14 +64,23 @@ trait SendsToStore
                 ->disabled($noReview)
                 ->tooltip(fn () => $noReview() ? 'Generate the set review first' : null)
                 ->requiresConfirmation()
-                ->modalDescription('Sends the set review with its set files and profiles to Top10EA as a draft. It is reviewed and published there.')
+                ->modalDescription('Sends the set review with its set files and profiles to Top10EA as a draft. It is reviewed and published there. '.self::REPLACES)
                 ->action(fn () => $this->sendToStore(
                     'Set review',
                     $this->record->setReview,
                     fn () => app(PublishSetReviewToStore::class)->run($this->record),
                     'set-reviews',
+                    ['status' => 'sent'], // only on success
                 )),
         ];
+    }
+
+    /** Typed in dollars, stored and sent in cents (same as the bundle form). */
+    private static function price(string $name, string $label): TextInput
+    {
+        return TextInput::make($name)->label($label)->prefix('$')->numeric()->required()->minValue(0)->maxValue(999999.99)
+            ->formatStateUsing(fn ($state) => $state === null ? null : $state / 100)
+            ->dehydrateStateUsing(fn ($state) => (int) round($state * 100));
     }
 
     /** Hook: the Edit page saves the form first (a validation error stops the send). */
@@ -96,7 +100,7 @@ trait SendsToStore
             $failedImages = (int) ($result['images']['failed'] ?? 0);
             $notes = [];
             if ($failedImages > 0) {
-                $notes[] = "Sent, but {$failedImages} image(s) could not be copied to Top10EA. The store still links to the hub copy. Resend after fixing image access.";
+                $notes[] = "Sent, but {$failedImages} image(s) could not be copied to Top10EA. The store still links to the hub copy. Top10EA will not publish until each one is replaced there, or fixed here and resent.";
             }
             if (! empty($result['ignored_fields'])) {
                 $notes[] = 'Ignored fields: '.implode(', ', (array) $result['ignored_fields']).'.';

@@ -49,6 +49,10 @@ class SetReview extends Model
             if ($model->getOriginal('status') === 'published' && ! $model->isDirty('status')) {
                 $model->status = 'in_review';
             }
+            // Editing a sent review makes it a draft again; it must be re-sent to Top10EA.
+            if ($model->getOriginal('status') === 'sent' && ! $model->isDirty('status')) {
+                $model->status = 'generated';
+            }
         });
     }
 

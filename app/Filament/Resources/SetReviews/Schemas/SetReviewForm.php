@@ -7,6 +7,7 @@ use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 
 class SetReviewForm
@@ -25,19 +26,30 @@ class SetReviewForm
                 ]),
                 Section::make('Review content')->columns(2)->schema([
                     Textarea::make('seo_introduction')->columnSpanFull(),
-                    Textarea::make('specs_table')->formatStateUsing(fn ($state) => is_array($state) ? json_encode($state, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) : $state)->dehydrateStateUsing(fn ($state) => $state ? json_decode($state, true, 512, JSON_THROW_ON_ERROR) : null)->rules(['nullable', 'json']),
-                    Textarea::make('set_comparison_table')->formatStateUsing(fn ($state) => is_array($state) ? json_encode($state, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) : $state)->dehydrateStateUsing(fn ($state) => $state ? json_decode($state, true, 512, JSON_THROW_ON_ERROR) : null)->rules(['nullable', 'json']),
+                    self::textOrJson('specs_table'),
+                    self::textOrJson('set_comparison_table'),
                     Textarea::make('parameter_classification_summary')->formatStateUsing(fn ($state) => is_array($state) ? json_encode($state, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) : $state)->dehydrateStateUsing(fn ($state) => $state ? json_decode($state, true, 512, JSON_THROW_ON_ERROR) : null)->rules(['nullable', 'json']),
                     Textarea::make('important_parameters')->formatStateUsing(fn ($state) => is_array($state) ? json_encode($state, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) : $state)->dehydrateStateUsing(fn ($state) => $state ? json_decode($state, true, 512, JSON_THROW_ON_ERROR) : null)->rules(['nullable', 'json']),
-                    Textarea::make('requirements_table')->formatStateUsing(fn ($state) => is_array($state) ? json_encode($state, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) : $state)->dehydrateStateUsing(fn ($state) => $state ? json_decode($state, true, 512, JSON_THROW_ON_ERROR) : null)->rules(['nullable', 'json']),
+                    self::textOrJson('requirements_table'),
                     Textarea::make('load_set_steps')->formatStateUsing(fn ($state) => is_array($state) ? json_encode($state, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) : $state)->dehydrateStateUsing(fn ($state) => $state ? json_decode($state, true, 512, JSON_THROW_ON_ERROR) : null)->rules(['nullable', 'json']),
-                    Textarea::make('customization_guidance')->formatStateUsing(fn ($state) => is_array($state) ? json_encode($state, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) : $state)->dehydrateStateUsing(fn ($state) => $state ? json_decode($state, true, 512, JSON_THROW_ON_ERROR) : null)->rules(['nullable', 'json']),
-                    Textarea::make('customization_cautions')->formatStateUsing(fn ($state) => is_array($state) ? json_encode($state, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) : $state)->dehydrateStateUsing(fn ($state) => $state ? json_decode($state, true, 512, JSON_THROW_ON_ERROR) : null)->rules(['nullable', 'json']),
+                    self::textOrJson('customization_guidance'),
+                    self::textOrJson('customization_cautions'),
                     Textarea::make('config_strengths_limitations')->columnSpanFull(),
-                    Textarea::make('who_should_use')->formatStateUsing(fn ($state) => is_array($state) ? json_encode($state, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) : $state)->dehydrateStateUsing(fn ($state) => $state ? json_decode($state, true, 512, JSON_THROW_ON_ERROR) : null)->rules(['nullable', 'json']),
+                    self::textOrJson('who_should_use'),
                     Textarea::make('final_verdict')->columnSpanFull(), Textarea::make('product_page_cta'),
                     Textarea::make('review_methodology'), Textarea::make('risk_disclaimer'), Textarea::make('editorial_notes'),
                 ]),
             ]);
+    }
+
+    /** The generator writes Markdown here, older reviews hold JSON: both can be edited and saved. */
+    private static function textOrJson(string $name): Textarea
+    {
+        $isJson = fn ($state) => in_array(trim((string) $state)[0] ?? '', ['[', '{'], true);
+
+        return Textarea::make($name)
+            ->formatStateUsing(fn ($state) => is_array($state) ? json_encode($state, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) : $state)
+            ->dehydrateStateUsing(fn ($state) => blank($state) ? null : ($isJson($state) ? json_decode($state, true, 512, JSON_THROW_ON_ERROR) : $state))
+            ->rules(fn (Get $get) => $isJson($get($name)) ? ['json'] : []);
     }
 }

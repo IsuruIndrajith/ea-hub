@@ -8,7 +8,6 @@ use App\Filament\Resources\ProductPages\Pages\ListProductPages;
 use App\Filament\Resources\ProductPages\Pages\ViewProductPage;
 use App\Filament\Resources\ProductPages\RelationManagers\FaqsRelationManager;
 use App\Filament\Resources\ProductPages\RelationManagers\ImagesRelationManager;
-use App\Filament\Resources\ProductPages\RelationManagers\InternalLinksRelationManager;
 use App\Filament\Resources\ProductPages\Schemas\ProductPageForm;
 use App\Filament\Resources\ProductPages\Schemas\ProductPageInfolist;
 use App\Filament\Resources\ProductPages\Tables\ProductPagesTable;
@@ -49,7 +48,6 @@ class ProductPageResource extends Resource
         return [
             FaqsRelationManager::class,
             ImagesRelationManager::class,
-            InternalLinksRelationManager::class,
         ];
     }
 

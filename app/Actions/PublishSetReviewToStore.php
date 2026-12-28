@@ -5,6 +5,7 @@ namespace App\Actions;
 use App\Models\Ea;
 use App\Models\SetReview;
 use App\Services\EaStoreClient;
+use App\Support\DraftImages;
 use Illuminate\Support\Str;
 use RuntimeException;
 
@@ -65,6 +66,9 @@ class PublishSetReviewToStore
             'faqs' => $this->resolveFaqs($setReview, $genCt),
             'images' => $this->resolveImages($setReview, $ea),
         ], fn ($v) => $v !== null);
+
+        // The page shows every screenshot once, in its own section: not in the text as well.
+        $content = ['images' => $content['images']] + DraftImages::strip($content, $ea->getMedia('set_file_images'));
 
         $payload = [
             'external_id' => 'ea-hub:ea:'.$ea->id,
