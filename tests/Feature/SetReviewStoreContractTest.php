@@ -68,7 +68,7 @@ class SetReviewStoreContractTest extends TestCase
         $this->send($ea);
 
         $this->assertSame('Sent as a new draft in the content editor', $this->notification()['title']);
-        $this->assertTrue($review->fresh()->last_send_ok);
+        $this->assertSame([true, 'sent'], [$review->fresh()->last_send_ok, $review->fresh()->status]);
     }
 
     public function test_422_product_not_found_is_reported_with_the_store_message(): void

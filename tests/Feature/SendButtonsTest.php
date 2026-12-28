@@ -51,7 +51,7 @@ class SendButtonsTest extends TestCase
         return Livewire::test(ViewEa::class, ['record' => $ea->getRouteKey()]);
     }
 
-    private const PRICES = ['price_cents' => 9900, 'sale_price_cents' => 4900, 'hue' => 120];
+    private const PRICES = ['price_cents' => '99', 'sale_price_cents' => '49.99']; // typed in dollars
 
     private function notification(): array
     {
@@ -99,20 +99,20 @@ class SendButtonsTest extends TestCase
         $this->assertSame('sent', $page->status);
         $this->assertTrue($page->last_send_ok);
         $this->assertNotNull($page->last_sent_at);
-        $this->assertSame([9900, 4900, 120], [$page->last_send_price_cents, $page->last_send_sale_price_cents, $page->last_send_hue]);
+        $this->assertSame([9900, 4999], [$page->last_send_price_cents, $page->last_send_sale_price_cents]);
         $n = $this->notification();
         $this->assertSame('Product page sent to Top10EA', $n['title']);
         $this->assertStringContainsString('is_active', $n['body']);
         $this->assertSame(self::STORE.'/admin/products/31/edit', $n['actions'][0]['url']);
-        Http::assertSent(fn ($r) => $r['price_cents'] === 9900 && $r['external_id'] === 'ea-hub:ea:'.$ea->id);
+        Http::assertSent(fn ($r) => $r['price_cents'] === 9900 && $r['sale_price_cents'] === 4999 && $r['external_id'] === 'ea-hub:ea:'.$ea->id);
     }
 
     public function test_form_is_prefilled_from_last_successful_send(): void
     {
         $ea = $this->ea();
-        $this->page($ea)->forceFill(['last_send_price_cents' => 9900, 'last_send_sale_price_cents' => 4900, 'last_send_hue' => 120])->save();
+        $this->page($ea)->forceFill(['last_send_price_cents' => 9900, 'last_send_sale_price_cents' => 4999])->save();
         $this->open($ea)->mountAction('send_product_page')
-            ->assertSchemaStateSet(['price_cents' => 9900, 'sale_price_cents' => 4900, 'hue' => 120]);
+            ->assertSchemaStateSet(['price_cents' => 99, 'sale_price_cents' => 49.99]);
     }
 
     public function test_pending_draft_is_success_and_never_says_move_back_to_draft(): void
@@ -145,7 +145,7 @@ class SendButtonsTest extends TestCase
 
         $n = $this->notification();
         $this->assertSame('warning', $n['status']);
-        $this->assertStringContainsString('Sent, but 2 image(s) could not be copied to Top10EA. The store still links to the hub copy. Resend after fixing image access.', $n['body']);
+        $this->assertStringContainsString('Sent, but 2 image(s) could not be copied to Top10EA. The store still links to the hub copy. Top10EA will not publish until each one is replaced there, or fixed here and resent.', $n['body']);
         $this->assertStringContainsString('Sent, but 2 image(s)', $page->fresh()->last_send_message);
     }
 
@@ -202,7 +202,7 @@ class SendButtonsTest extends TestCase
         $ea = $this->ea();
         $this->page($ea);
         Http::fake();
-        $this->open($ea)->callAction('send_product_page', ['price_cents' => 100000000] + self::PRICES)->assertHasActionErrors(['price_cents']);
+        $this->open($ea)->callAction('send_product_page', ['price_cents' => 1000000] + self::PRICES)->assertHasActionErrors(['price_cents']);
         Http::assertNothingSent();
     }
 
@@ -211,7 +211,7 @@ class SendButtonsTest extends TestCase
         $ea = $this->ea();
         $this->page($ea);
         Http::fake(['*' => Http::response(['data' => ['id' => 3]])]);
-        Schema::table('product_pages', fn ($t) => $t->dropColumn('last_send_hue')); // makes the bookkeeping write fail
+        Schema::table('product_pages', fn ($t) => $t->dropColumn('last_send_price_cents')); // makes the bookkeeping write fail
 
         $this->open($ea)->callAction('send_product_page', self::PRICES);
 
