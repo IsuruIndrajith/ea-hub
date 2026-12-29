@@ -66,6 +66,32 @@ class GeneratorRealInputsTest extends TestCase
         $this->assertMatchesRegularExpression('/\| type: live_signal \| note: \n.*\| type: myfxbook_review \| note: \n.*\| type: other_result \| note: \]/', $box->prompt);
     }
 
+    public function test_recent_titles_are_those_of_other_eas_for_the_same_page_type(): void
+    {
+        $this->template('product_page', 'T[{{recent_titles}}]');
+        $this->template('set_review', 'T[{{recent_titles}}]');
+        $ea = Ea::factory()->create(['vendor_description' => 'x']);
+        ProductPage::create(['ea_id' => $ea->id, 'meta_title_1' => 'Own title']);
+        SetReview::create(['ea_id' => $ea->id, 'config_notes' => 'x', 'recommended_meta_title' => 'Own settings']);
+        $other = Ea::factory()->create();
+        ProductPage::create(['ea_id' => $other->id, 'meta_title_1' => 'Other title', 'meta_description' => 'Other text']);
+        SetReview::create(['ea_id' => $other->id, 'recommended_meta_title' => 'Other settings']);
+
+        $box = $this->capture('{"rank_math_title":"N","rank_math_focus_keyword":"gold ea, gold ea mt5"}');
+        app(GenerateEaContent::class)->run($ea, 'product_page');
+        $this->assertSame('T[Other title | Other text]', $box->prompt);
+        $this->assertSame('gold ea', $ea->productPage()->first()->focus_keyword);
+
+        $box = $this->capture('{"content":{}}');
+        app(GenerateEaContent::class)->run($ea->fresh(), 'set_review');
+        $this->assertSame('T[Other settings]', $box->prompt);
+
+        // A list instead of a string must not break the draft.
+        $this->capture('{"rank_math_title":"N2","rank_math_focus_keyword":["a","b"]}');
+        app(GenerateEaContent::class)->run($ea->fresh(), 'product_page');
+        $this->assertSame(['N2', 'gold ea', 'generated'], array_values($ea->productPage()->first()->only(['meta_title_1', 'focus_keyword', 'status'])));
+    }
+
     public function test_image_notes_use_names_and_skip_unnamed_and_sanitise(): void
     {
         $this->template('product_page', 'I[{{supplied_images}}]');

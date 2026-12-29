@@ -37,7 +37,7 @@ class GenerateEaContent
         $page?->update(['status' => 'generating']);
 
         try {
-            $prompt = $this->substitute($template->body, $ea);
+            $prompt = $this->substitute($template->body, $ea, $type);
             $rawJson = $this->client->chat($prompt);
         } catch (\Throwable $e) {
             $page?->update(['status' => $previous]);
@@ -145,6 +145,7 @@ class GenerateEaContent
     private function applyProductPageDraft(Ea $ea, array $content): void
     {
         $tg = $content['tg_message'] ?? null;
+        $keywords = $content['rank_math_focus_keyword'] ?? null;
 
         $fields = array_filter([
             'short_description' => $content['short_description'] ?? null,
@@ -153,7 +154,8 @@ class GenerateEaContent
             'intro' => $content['description'] ?? null,
             'key_features' => is_array($tg['key_features'] ?? null) ? $tg['key_features'] : null,
             'telegram_support_line' => is_string($tg) ? $tg : ($tg['description'] ?? null),
-            'focus_keyword' => $content['focus_keyword'] ?? null,
+            // The prompt returns all keywords comma-joined, the primary one first.
+            'focus_keyword' => $content['focus_keyword'] ?? (is_string($keywords) ? (trim(explode(',', $keywords)[0]) ?: null) : null),
             'status' => 'generated',
         ], fn ($v) => $v !== null);
 
@@ -190,7 +192,19 @@ class GenerateEaContent
         SetReview::updateOrCreate(['ea_id' => $ea->id], $fields);
     }
 
-    private function substitute(string $template, Ea $ea): string
+    /** Titles of the other EAs' newest pages of this type, so the AI does not repeat them. */
+    private function recentTitles(Ea $ea, string $type): string
+    {
+        [$model, $title] = $type === GeneratedContent::TYPE_SET_REVIEW
+            ? [SetReview::class, 'recommended_meta_title']
+            : [ProductPage::class, 'meta_title_1'];
+
+        return $model::where('ea_id', '!=', $ea->id)->whereNotNull($title)->latest('updated_at')->limit(20)->get()
+            ->map(fn ($p) => $p->$title.(filled($p->meta_description) ? ' | '.$p->meta_description : ''))
+            ->join("\n");
+    }
+
+    private function substitute(string $template, Ea $ea, string $type): string
     {
         $ea->loadMissing(['signals', 'setReview']);
 
@@ -243,6 +257,7 @@ class GenerateEaContent
             '{{set_file_data}}' => $this->setFileData($ea),
             '{{vendor_docs}}' => $ea->setReview?->vendor_docs ?? '',
             '{{config_notes}}' => $ea->setReview?->config_notes ?? '',
+            '{{recent_titles}}' => $this->recentTitles($ea, $type),
         ];
 
         return strtr($template, $replacements);
