@@ -49,6 +49,8 @@ class EaForm
                         TextInput::make('version')->nullable()->maxLength(255)->live(onBlur: true),
                         TextInput::make('vendor_url')->label('Vendor site URL')->nullable()->url()->maxLength(255),
                         TextInput::make('platform')->placeholder('MT4, MT5, or Both'),
+                        TextInput::make('strategy_type')->placeholder('Breakout, grid, trend following...')
+                            ->helperText('Used by the AI in the page title. Write what the EA really does.')->maxLength(255),
                         TextInput::make('product_page_url')->url(),
                         TextInput::make('developer_name'),
                         TextInput::make('developer_profile_link')->label('Developer profile URL')->nullable()->url()->maxLength(255),
